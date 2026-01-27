@@ -61,7 +61,7 @@ WeatherData::HourlyForecastInfo::HourlyForecastInfo()
 }
 
 EnvCanadaIon::EnvCanadaIon(QObject *parent, const QVariantList &args)
-    : Ion(parent)
+    : Ion(QUrl("https://weather.gc.ca"_L1), parent)
 {
     Q_UNUSED(args);
 }

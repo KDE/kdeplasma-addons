@@ -6,19 +6,56 @@
 
 #include "ion.h"
 
+#include <QNetworkAccessManager>
+#include <QNetworkReply>
+#include <QNetworkRequest>
+
 #include <KHolidays/SunEvents>
 
 #include <QIcon>
 
 using namespace Qt::StringLiterals;
 
-Ion::Ion(QObject *parent)
+Ion::Ion(const QUrl &providerUrl, QObject *parent)
     : QObject(parent)
+    , m_providerUrl(providerUrl)
 {
 }
 
 Ion::~Ion()
 {
+}
+
+void Ion::checkProviderAvailability(std::shared_ptr<QPromise<bool>> promise)
+{
+    promise->start();
+
+    if (m_providerUrl.isEmpty()) {
+        promise->addResult(true);
+        promise->finish();
+        return;
+    }
+
+    if (!m_manager) {
+        m_manager = std::make_unique<QNetworkAccessManager>();
+    }
+
+    auto availabilityRequest = std::make_unique<QNetworkRequest>(m_providerUrl);
+
+    QNetworkReply *reply = m_manager->head(*availabilityRequest); // HEAD is fast, no body
+
+    connect(reply, &QNetworkReply::finished, [reply, promise]() {
+        // We only need to check whether we can connect to the provider,
+        // so ContentNotFoundError is not a problem here because the server
+        // was successfully reached.
+        if (reply->error() == QNetworkReply::NoError || reply->error() == QNetworkReply::ContentNotFoundError) {
+            promise->addResult(true);
+        } else {
+            promise->addResult(false);
+        }
+        promise->finish();
+        reply->deleteLater();
+    });
 }
 
 /**
