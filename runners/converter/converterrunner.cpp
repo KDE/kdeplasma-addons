@@ -131,7 +131,13 @@ void ConverterRunner::match(RunnerContext &context)
             match.setText(QStringLiteral("%1 (%2)").arg(outputValue.toString(), outputUnit.symbol()));
         }
         match.setData(QVariant::fromValue(outputValue));
-        match.setRelevance(1.0 - std::abs(std::log10(outputValue.number())) / 50.0);
+        if (outputUnit.categoryId() == KUnitConversion::CurrencyCategory) {
+            match.setRelevance(1.0 / (matches.length() + 1.0));
+        } else if (outputValue.number() == 0) {
+            match.setRelevance(1);
+        } else {
+            match.setRelevance(1.0 / (std::abs(std::log10(std::abs(outputValue.number()))) + 1.0));
+        }
         match.setActions(actionList);
         matches.append(match);
     }
@@ -252,15 +258,21 @@ QList<KUnitConversion::Unit> ConverterRunner::createResultUnits(QString &outputU
             }
         }
     } else {
-        units = category.mostCommonUnits();
-        // suggest converting to the user's local currency
+        // suggest converting to the user's local currency, put the local currency at the top
         if (category.id() == KUnitConversion::CurrencyCategory) {
+            const QList<KUnitConversion::Unit> commonUnits = category.mostCommonUnits();
             const QString &currencyIsoCode = QLocale().currencySymbol(QLocale::CurrencyIsoCode);
-
             const KUnitConversion::Unit localCurrency = category.unit(currencyIsoCode);
-            if (localCurrency.isValid() && !units.contains(localCurrency)) {
+            if (localCurrency.isValid()) {
                 units << localCurrency;
             }
+            for (const auto &commonUnit : commonUnits) {
+                if (commonUnit != localCurrency) {
+                    units << commonUnit;
+                }
+            }
+        } else {
+            units = category.mostCommonUnits();
         }
     }
 
