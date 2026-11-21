@@ -257,6 +257,7 @@ PlasmoidItem {
                 anchors.fill: parent
                 settings.javascriptCanAccessClipboard: true
                 settings.javascriptCanPaste: true
+                settings.localContentCanAccessRemoteUrls: true
                 onUrlChanged: Plasmoid.configuration.url = url;
                 Component.onCompleted: url = Plasmoid.configuration.useDefaultUrl ? Plasmoid.configuration.defaultUrl : Plasmoid.configuration.url;
                 settings.fullScreenSupportEnabled: true
