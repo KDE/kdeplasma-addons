@@ -185,7 +185,6 @@ PlasmoidItem {
         status: root.status
 
         showHourlyTemperatureGraph: Plasmoid.configuration.showHourlyTemperatureGraph
-        showDayTemperatureGraph: Plasmoid.configuration.showDayTemperatureGraph
 
         invalidUnit: root.invalidUnit
         displaySpeedUnit: root.displaySpeedUnit
