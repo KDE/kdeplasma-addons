@@ -418,7 +418,7 @@ void OpenMeteoIon::fetchForecast(std::shared_ptr<QPromise<std::shared_ptr<Foreca
                 const int weatherCode = hourlyForecast[u"weather_code"_s].toArray()[hour].toInt();
                 futureHourForecast.setConditionIcon(getWeatherIcon(d->weatherCodeToIconCode(weatherCode, isDay)));
                 futureHourForecast.setCondition(d->weatherCodeToStr(weatherCode, isDay));
-                futureHourForecast.setGeneralTemp(hourlyForecast[u"temperature_2m"_s].toArray()[hour].toDouble());
+                futureHourForecast.setTemperature(hourlyForecast[u"temperature_2m"_s].toArray()[hour].toDouble());
                 futureHourForecast.setConditionProbability(hourlyForecast[u"precipitation_probability"_s].toArray()[hour].toDouble());
                 futureHours->addHour(futureHourForecast);
             }

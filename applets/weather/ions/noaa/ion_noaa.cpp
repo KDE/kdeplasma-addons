@@ -534,8 +534,8 @@ void NOAAIon::updateWeather()
         FutureHourForecast futureHourForecast(hour.timestamp);
         futureHourForecast.setConditionIcon(iconName);
         futureHourForecast.setCondition(i18nForecast(it->summary));
-        if (!qIsNaN(hour.temp)) {
-            futureHourForecast.setGeneralTemp(hour.temp);
+        if (!qIsNaN(it->temp)) {
+            futureHourForecast.setTemperature(it->temp);
         }
         futureHourForecast.setConditionProbability(hour.precipitation);
         futureHours->addHour(futureHourForecast);

@@ -1760,7 +1760,7 @@ void EnvCanadaIon::updateWeather()
 
         futureHour.setConditionIcon(hourlyForecast->iconName);
         futureHour.setCondition(hourlyForecast->forecastSummary);
-        futureHour.setGeneralTemp(hourlyForecast->temp);
+        futureHour.setTemperature(hourlyForecast->temp);
 
         futureHours->addHour(futureHour);
     }
