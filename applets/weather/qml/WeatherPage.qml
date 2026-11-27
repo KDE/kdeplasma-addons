@@ -48,58 +48,6 @@ Kirigami.ScrollablePage {
 
     readonly property bool hasHourlyForecast: !!futureHours && futureHours.hoursNumber > 0 && !!futureHoursPoints
 
-    function hourlyForecastHeading(currentIndex, hoursPerDay, shortFormat) {
-        if (!root.futureHours || !root.futureHoursPoints) {
-            return "";
-        }
-
-        const firstIndex = currentIndex;
-        if (firstIndex < 0 || firstIndex >= root.futureHours.rowCount()) {
-            return "";
-        }
-
-        const lastIndex = Math.min(root.futureHours.rowCount() - 1, firstIndex + hoursPerDay - 1);
-
-        const firstDate = root.futureHours.data(root.futureHours.index(firstIndex, 0), WeatherData.FutureHours.Timestamp);
-        const lastDate = root.futureHours.data(root.futureHours.index(lastIndex, 0), WeatherData.FutureHours.Timestamp);
-
-        if (!firstDate || !lastDate) {
-            return "";
-        }
-
-        function isSameDay(a, b) {
-            return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
-        }
-
-        function getDayName(date) {
-            return Qt.locale().dayName(date.getDay(), !shortFormat ? Locale.LongFormat : Locale.ShortFormat);
-        }
-
-        const today = new Date();
-        const tomorrow = new Date(today);
-        tomorrow.setDate(today.getDate() + 1);
-
-        if (isSameDay(firstDate, lastDate)) {
-            if (isSameDay(firstDate, today)) {
-                return i18nc("@label", "Today");
-            } else if (isSameDay(firstDate, tomorrow)) {
-                return i18nc("@label", "Tomorrow");
-            }
-            return getDayName(firstDate);
-        } else {
-            if (isSameDay(firstDate, today)) {
-                if (isSameDay(lastDate, tomorrow)) {
-                    return i18nc("@label", "Today to Tomorrow");
-                } else {
-                    return i18nc("@label %1 is a day of the week", "Today to %1", getDayName(lastDate));
-                }
-            }
-            return i18nc("@label %1 and %2 are days of the week", getDayName(firstDate), getDayName(lastDate));
-        }
-
-        return "";
-    }
-
     ColumnLayout {
         id: hourlyLayout
 
@@ -136,71 +84,37 @@ Kirigami.ScrollablePage {
             Layout.fillWidth: true
         }
 
-        ColumnLayout {
-            id: hourlyForecast
+        Loader {
+            id: hourlyGraphLoader
             Layout.fillWidth: true
-            visible: root.hasHourlyForecast
+            visible: status == Loader.Ready
+            active: root.hasHourlyForecast
+            sourceComponent: Component {
+                HourlyForecastGraph {
 
-            RowLayout {
-                spacing: Kirigami.Units.mediumSpacing
+                    Layout.fillWidth: true
 
-                Kirigami.Heading {
-                    level: 3
-                    text: i18nc("@title", "Hourly Forecast")
-                }
+                    visible: root.hasHourlyForecast
 
-                Kirigami.Heading {
-                    level: 3
-                    text: !!hourlyGraphLoader.item ? root.hourlyForecastHeading(hourlyGraphLoader.item.currentIndex, hourlyGraphLoader.item.hoursPerPage) : ""
-                    opacity: 0.75
-                }
-            }
+                    futureHoursPoints: root.futureHoursPoints
+                    metaData: root.metaData
 
-            Loader {
-                id: hourlyGraphLoader
-                Layout.fillWidth: true
-                visible: status == Loader.Ready
-                active: root.hasHourlyForecast
-                sourceComponent: Component {
-                    HourlyForecastGraph {
-
-                        Layout.fillWidth: true
-
-                        visible: root.hasHourlyForecast
-
-                        futureHoursPoints: root.futureHoursPoints
-                        metaData: root.metaData
-
-                        invalidUnit: root.invalidUnit
-                        displayTemperatureUnit: root.displayTemperatureUnit
-                    }
+                    invalidUnit: root.invalidUnit
+                    displayTemperatureUnit: root.displayTemperatureUnit
                 }
             }
         }
 
-        ColumnLayout {
-            id: dayForecast
+        DayForecastCards {
+            id: daysCards
+
             Layout.fillWidth: true
 
-            spacing: Kirigami.Units.mediumSpacing
+            futureDays: root.futureDays
+            metaData: root.metaData
 
-            Kirigami.Heading {
-                Layout.fillWidth: true
-                level: 3
-                text: i18nc("@title %1 is a number of days", "%1-Day Forecast", daysCards.daysCount ?? 0)
-            }
-
-            DayForecastCards {
-                id: daysCards
-
-                Layout.fillWidth: true
-
-                futureDays: root.futureDays
-                metaData: root.metaData
-
-                invalidUnit: root.invalidUnit
-                displayTemperatureUnit: root.displayTemperatureUnit
-            }
+            invalidUnit: root.invalidUnit
+            displayTemperatureUnit: root.displayTemperatureUnit
         }
 
         Kirigami.UrlButton {
