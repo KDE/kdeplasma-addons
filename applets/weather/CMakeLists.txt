@@ -42,8 +42,6 @@ plasma_add_applet(org.kde.plasma.weather
         qml/IconAndTextItem.qml
         qml/main.qml
         qml/WeatherPage.qml
-        qml/StackedView.qml
-        qml/TabbedView.qml
         qml/WarningsPage.qml
         qml/LocationHeader.qml
         qml/TopPanel.qml
