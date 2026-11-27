@@ -53,23 +53,23 @@ ColumnLayout {
                 return Util.temperatureToDisplayString(root.displayTemperatureUnit, temperature, root.metaData.temperatureUnit);
             }
         },
-        ForecastGraph.SeriesDefinition {
-            name: "probability"
-            visible: root.futureHoursPoints?.hasProbability ?? false
-            color: "deepskyblue"
-            ySection: WeatherData.FutureHoursPoints.ConditionProbability
-            legendText: i18nc("@label", "Chance of precipitation")
-            labelTextFunc: function (pointIndex) {
-                if (!root.futureHoursPoints) {
-                    return "";
-                }
-                const conditionProbability = root.futureHoursPoints.displayConditionProbability(pointIndex);
-                if (isNaN(conditionProbability)) {
-                    return "";
-                }
-                return Util.percentToDisplayString(conditionProbability);
-            }
-        }
+        // ForecastGraph.SeriesDefinition {
+        //     name: "probability"
+        //     visible: root.futureHoursPoints?.hasProbability ?? false
+        //     color: "deepskyblue"
+        //     ySection: WeatherData.FutureHoursPoints.ConditionProbability
+        //     legendText: i18nc("@label", "Chance of precipitation")
+        //     labelTextFunc: function (pointIndex) {
+        //         if (!root.futureHoursPoints) {
+        //             return "";
+        //         }
+        //         const conditionProbability = root.futureHoursPoints.displayConditionProbability(pointIndex);
+        //         if (isNaN(conditionProbability)) {
+        //             return "";
+        //         }
+        //         return Util.percentToDisplayString(conditionProbability);
+        //     }
+        // }
     ]
 
     spacing: 0
