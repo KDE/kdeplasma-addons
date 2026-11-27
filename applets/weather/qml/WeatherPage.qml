@@ -37,9 +37,9 @@ Kirigami.ScrollablePage {
 
     background: null
 
-    implicitWidth: Math.max(stackedView.implicitWidth, tabbedView.implicitWidth) + rightPadding + leftPadding
+    implicitWidth: hourlyLayout.implicitWidth + rightPadding + leftPadding
 
-    implicitHeight: tabbedView.implicitHeight + topPadding + bottomPadding
+    implicitHeight: hourlyLayout.implicitHeight + topPadding + bottomPadding
 
     topPadding: 0
     bottomPadding: 0
@@ -47,15 +47,6 @@ Kirigami.ScrollablePage {
     leftPadding: Kirigami.Units.smallSpacing
 
     readonly property bool hasHourlyForecast: !!futureHours && futureHours.hoursNumber > 0 && !!futureHoursPoints
-
-    readonly property bool hasDayForecast: !!futureDays && futureDays.daysNumber > 0 && !!futureDaysPoints
-
-    readonly property bool useTabs: {
-        if (!hasHourlyForecast || !hasDayForecast) {
-            return false;
-        }
-        return stackedView.implicitHeight > availableHeight;
-    }
 
     function hourlyForecastHeading(currentIndex, hoursPerDay, shortFormat) {
         if (!root.futureHours || !root.futureHoursPoints) {
@@ -109,49 +100,14 @@ Kirigami.ScrollablePage {
         return "";
     }
 
-    StackedView {
-        id: stackedView
-
-        visible: !root.useTabs
+    ColumnLayout {
+        id: hourlyLayout
 
         anchors.fill: parent
 
-        locationHeaderComponent: locationHeader
-        currentConditionsComponent: currentConditions
-
-        hourlySubHeaderText: !!hourlyItem ? root.hourlyForecastHeading(hourlyItem.currentIndex, hourlyItem.hoursPerPage) : ""
-        showHourlyForecast: root.hasHourlyForecast
-        hourlyComponent: hourlyForecastGraph
-
-        showDayForecast: root.hasDayForecast
-        dayComponent: dayForecastView
-
-        sourceLabelComponent: sourceLabel
-    }
-
-    TabbedView {
-        id: tabbedView
-
-        visible: root.useTabs
-
-        anchors.fill: parent
-
-        locationHeaderComponent: locationHeader
-        currentConditionsComponent: currentConditions
-
-        showHourlyForecast: root.hasHourlyForecast
-        hourlySubHeaderText: !!hourlyItem ? root.hourlyForecastHeading(hourlyItem.currentIndex, hourlyItem.hoursPerPage) : ""
-        hourlyComponent: hourlyForecastGraph
-
-        dayComponent: dayForecastView
-        showDayForecast: root.hasDayForecast
-
-        sourceLabelComponent: sourceLabel
-    }
-
-    Component {
-        id: locationHeader
         LocationHeader {
+            id: locationHeaderLoader
+
             visible: !!root.station
 
             station: root.station
@@ -159,13 +115,10 @@ Kirigami.ScrollablePage {
 
             onOpenWarnings: root.openWarnings()
 
-            Layout.fillWidth: true
             Layout.alignment: Qt.AlignTop
+            Layout.fillWidth: true
         }
-    }
 
-    Component {
-        id: currentConditions
         TopPanel {
             visible: !!root.lastObservation
 
@@ -182,36 +135,74 @@ Kirigami.ScrollablePage {
 
             Layout.fillWidth: true
         }
-    }
 
-    Component {
-        id: hourlyForecastGraph
-        HourlyForecastGraph {
+        ColumnLayout {
+            id: hourlyForecast
+            Layout.fillWidth: true
+            visible: root.hasHourlyForecast
+
+            RowLayout {
+                spacing: Kirigami.Units.mediumSpacing
+
+                Kirigami.Heading {
+                    level: 3
+                    text: i18nc("@title", "Hourly Forecast")
+                }
+
+                Kirigami.Heading {
+                    level: 3
+                    text: !!hourlyGraphLoader.item ? root.hourlyForecastHeading(hourlyGraphLoader.item.currentIndex, hourlyGraphLoader.item.hoursPerPage) : ""
+                    opacity: 0.75
+                }
+            }
+
+            Loader {
+                id: hourlyGraphLoader
+                Layout.fillWidth: true
+                visible: status == Loader.Ready
+                active: root.hasHourlyForecast
+                sourceComponent: Component {
+                    HourlyForecastGraph {
+
+                        Layout.fillWidth: true
+
+                        visible: root.hasHourlyForecast
+
+                        futureHoursPoints: root.futureHoursPoints
+                        metaData: root.metaData
+
+                        invalidUnit: root.invalidUnit
+                        displayTemperatureUnit: root.displayTemperatureUnit
+                    }
+                }
+            }
+        }
+
+        ColumnLayout {
+            id: dayForecast
             Layout.fillWidth: true
 
-            futureHoursPoints: root.futureHoursPoints
-            metaData: root.metaData
+            spacing: Kirigami.Units.mediumSpacing
 
-            invalidUnit: root.invalidUnit
-            displayTemperatureUnit: root.displayTemperatureUnit
+            Kirigami.Heading {
+                Layout.fillWidth: true
+                level: 3
+                text: i18nc("@title %1 is a number of days", "%1-Day Forecast", daysCards.daysCount ?? 0)
+            }
+
+            DayForecastCards {
+                id: daysCards
+
+                Layout.fillWidth: true
+
+                futureDays: root.futureDays
+                metaData: root.metaData
+
+                invalidUnit: root.invalidUnit
+                displayTemperatureUnit: root.displayTemperatureUnit
+            }
         }
-    }
 
-    Component {
-        id: dayForecastView
-        DayForecastCards {
-            Layout.fillWidth: true
-
-            futureDays: root.futureDays
-            metaData: root.metaData
-
-            invalidUnit: root.invalidUnit
-            displayTemperatureUnit: root.displayTemperatureUnit
-        }
-    }
-
-    Component {
-        id: sourceLabel
         Kirigami.UrlButton {
             Layout.alignment: Qt.AlignBottom | Qt.AlignLeft
 
