@@ -50,7 +50,7 @@ Rectangle {
         return hasConditionIcon || hasCondition || hasHighTemp || hasLowTemp || hasPrecipitation || hasConditionProbability;
     }
 
-    color: Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.05)
+    color: "transparent"
     radius: Kirigami.Units.cornerRadius
 
     // calculate manually instead of dayDelegate.imlicitHeight so all delegates have the same height regardless of the available data
