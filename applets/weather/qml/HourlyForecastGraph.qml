@@ -37,54 +37,20 @@ ColumnLayout {
 
     property list<ForecastGraph.SeriesDefinition> seriesDefinitions: [
         ForecastGraph.SeriesDefinition {
-            name: "generalTemp"
+            name: "temperature"
             visible: !root.futureHoursPoints?.highLowTempPresent
             color: "red"
-            ySection: WeatherData.FutureHoursPoints.GeneralTemp
+            ySection: WeatherData.FutureHoursPoints.Temperature
             legendText: i18nc("@label", "Temperature")
             labelTextFunc: function (pointIndex) {
                 if (!root.futureHoursPoints) {
                     return "";
                 }
-                const generalTemp = root.futureHoursPoints.displayTemperature(pointIndex, ySection);
-                if (isNaN(generalTemp)) {
+                const temperature = root.futureHoursPoints.displayTemperature(pointIndex, ySection);
+                if (isNaN(temperature)) {
                     return "";
                 }
-                return Util.temperatureToDisplayString(root.displayTemperatureUnit, generalTemp, root.metaData.temperatureUnit);
-            }
-        },
-        ForecastGraph.SeriesDefinition {
-            name: "highTemp"
-            visible: root.futureHoursPoints?.highLowTempPresent ?? false
-            color: "red"
-            ySection: WeatherData.FutureHoursPoints.HighTemp
-            legendText: i18nc("@label", "High Temperature")
-            labelTextFunc: function (pointIndex) {
-                if (!root.futureHoursPoints) {
-                    return "";
-                }
-                const highTemp = root.futureHoursPoints.displayTemperature(pointIndex, ySection);
-                if (isNaN(highTemp)) {
-                    return "";
-                }
-                return Util.temperatureToDisplayString(root.displayTemperatureUnit, highTemp, root.metaData.temperatureUnit);
-            }
-        },
-        ForecastGraph.SeriesDefinition {
-            name: "lowTemp"
-            visible: root.futureHoursPoints?.highLowTempPresent ?? false
-            color: "orange"
-            ySection: WeatherData.FutureHoursPoints.LowTemp
-            legendText: i18nc("@label", "Low Temperature")
-            labelTextFunc: function (pointIndex) {
-                if (!root.futureHoursPoints) {
-                    return "";
-                }
-                const lowTemp = root.futureHoursPoints.displayTemperature(pointIndex, ySection);
-                if (isNaN(lowTemp)) {
-                    return "";
-                }
-                return Util.temperatureToDisplayString(root.displayTemperatureUnit, lowTemp, root.metaData.temperatureUnit);
+                return Util.temperatureToDisplayString(root.displayTemperatureUnit, temperature, root.metaData.temperatureUnit);
             }
         },
         ForecastGraph.SeriesDefinition {
@@ -304,28 +270,6 @@ ColumnLayout {
             formatter: function (conditionProbability) {
                 return Util.percentToDisplayString(conditionProbability);
             }
-        }
-    }
-
-    ForecastGraphLegend {
-        Layout.alignment: Qt.AlignHCenter
-        Layout.bottomMargin: Kirigami.Units.largeSpacing
-
-        seriesDefinitions: root.seriesDefinitions
-    }
-
-    ForecastNavigation {
-        Layout.alignment: Qt.AlignHCenter
-
-        visible: root.futureHoursPoints?.totalDays > 1
-
-        currentIndex: root.currentPageIndex
-        pageSize: 1
-        count: root.futureHoursPoints?.totalDays ?? 0
-        maxWidth: parent.width
-
-        onGoToIndex: index => {
-            root.scrollToIndex(index);
         }
     }
 }

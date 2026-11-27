@@ -403,7 +403,7 @@ bool DWDIon::parseForecastData(const QByteArray &data)
         if (hourNumber < tempList.size()) {
             const auto temp = parseNumber(tempList[hourNumber]);
             if (temp.has_value()) {
-                futureForecast.setGeneralTemp(temp.value());
+                futureForecast.setTemperature(temp.value());
             }
         }
 

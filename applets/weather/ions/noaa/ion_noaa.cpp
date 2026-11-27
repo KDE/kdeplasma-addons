@@ -603,7 +603,7 @@ void NOAAIon::updateWeather()
         futureHourForecast.setCondition(i18nForecast(it->summary));
         // noaa does not provide high and low temperatures. Only general temperature.
         if (!qIsNaN(it->temp)) {
-            futureHourForecast.setGeneralTemp(it->temp);
+            futureHourForecast.setTemperature(it->temp);
         }
         futureHourForecast.setConditionProbability(it->precipitation);
         futureHours->addHour(futureHourForecast);

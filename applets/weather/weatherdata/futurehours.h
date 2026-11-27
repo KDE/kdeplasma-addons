@@ -28,25 +28,19 @@ public:
 
     std::optional<QString> conditionIcon() const;
     std::optional<QString> condition() const;
-    std::optional<qreal> highTemp() const;
-    std::optional<qreal> lowTemp() const;
-    std::optional<qreal> generalTemp() const;
+    std::optional<qreal> temperature() const;
     std::optional<qreal> conditionProbability() const;
 
     void setConditionIcon(const QString &conditionIcon);
     void setCondition(const QString &condition);
-    void setHighTemp(qreal highTemp);
-    void setLowTemp(qreal lowTemp);
-    void setGeneralTemp(qreal generalTemp);
+    void setTemperature(qreal generalTemp);
     void setConditionProbability(qreal conditionProbability);
 
 private:
     QDateTime m_timestamp;
     std::optional<QString> m_conditionIcon;
     std::optional<QString> m_condition;
-    std::optional<qreal> m_highTemp;
-    std::optional<qreal> m_lowTemp;
-    std::optional<qreal> m_generalTemp;
+    std::optional<qreal> m_temperature;
     std::optional<qreal> m_conditionProbability;
 };
 
@@ -58,9 +52,7 @@ private:
  * hour: hour of day, required,
  * conditionIcon: xdg icon name for current weather observation, optional,
  * condition: free text string for weather condition, optional
- * highTemp: number of highest temperature (using general unit), optional
- * lowTemp: number of lowest temperature (using general unit), optional
- * generalTemp: number of general temperature (use if separate low and high temp is not present) (using general unit).
+ * temperature: number of general temperature (using general unit).
  * conditionProbability: chance of conditions to happen, optional
  */
 class PLASMAWEATHERDATA_EXPORT FutureHours : public QAbstractListModel
@@ -76,9 +68,7 @@ public:
         Timestamp = Qt::UserRole + 1,
         ConditionIcon,
         Condition,
-        HighTemp,
-        LowTemp,
-        GeneralTemp,
+        Temperature,
         ConditionProbability,
     };
 
@@ -135,9 +125,7 @@ class PLASMAWEATHERDATA_EXPORT FutureHoursPoints : public QAbstractTableModel
 public:
     enum RowsData {
         Timestamp = 0,
-        GeneralTemp,
-        HighTemp,
-        LowTemp,
+        Temperature,
         ConditionProbability,
         EndRow,
     };

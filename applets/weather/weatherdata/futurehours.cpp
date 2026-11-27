@@ -20,26 +20,11 @@ FutureHoursPoints::FutureHoursPoints(const std::shared_ptr<FutureHours> &futureH
     qreal minTemp = std::numeric_limits<qreal>::max();
     qreal maxTemp = std::numeric_limits<qreal>::min();
     for (int hourIndex = 0; hourIndex < m_futureHours->rowCount(); ++hourIndex) {
-        QVariant minTempVariant = m_futureHours->data(m_futureHours->index(hourIndex), FutureHours::LowTemp);
-        QVariant maxTempVariant = m_futureHours->data(m_futureHours->index(hourIndex), FutureHours::HighTemp);
-        QVariant generalTempVariant = m_futureHours->data(m_futureHours->index(hourIndex), FutureHours::GeneralTemp);
+        QVariant TempVariant = m_futureHours->data(m_futureHours->index(hourIndex), FutureHours::Temperature);
 
-        // Calculate min and max values according to what data ion provides
-        if (minTempVariant.canConvert<qreal>() && maxTempVariant.canConvert<qreal>()) {
-            minTemp = std::min(minTempVariant.toReal(), minTemp);
-            maxTemp = std::max(maxTempVariant.toReal(), maxTemp);
-            m_highLowTempPresent = true;
-        } else if (minTempVariant.canConvert<qreal>()) {
-            minTemp = std::min(minTempVariant.toReal(), minTemp);
-            maxTemp = std::max(minTempVariant.toReal(), maxTemp);
-            m_highLowTempPresent = true;
-        } else if (maxTempVariant.canConvert<qreal>()) {
-            minTemp = std::min(maxTempVariant.toReal(), minTemp);
-            maxTemp = std::max(maxTempVariant.toReal(), maxTemp);
-            m_highLowTempPresent = true;
-        } else if (generalTempVariant.canConvert<qreal>()) {
-            minTemp = std::min(generalTempVariant.toReal(), minTemp);
-            maxTemp = std::max(generalTempVariant.toReal(), maxTemp);
+        if (TempVariant.canConvert<qreal>()) {
+            minTemp = std::min(TempVariant.toReal(), minTemp);
+            maxTemp = std::max(TempVariant.toReal(), maxTemp);
         }
     }
 
@@ -83,18 +68,8 @@ QVariant FutureHoursPoints::data(const QModelIndex &index, int role) const
 
     if (index.row() == Timestamp) {
         return m_futureHours->data(futureHoursIndex, FutureHours::Timestamp).toDateTime();
-    } else if (index.row() == HighTemp) {
-        auto highTempVariant = m_futureHours->data(futureHoursIndex, FutureHours::HighTemp);
-        if (highTempVariant.canConvert<qreal>()) {
-            return (highTempVariant.toReal() - m_minTemp) / (m_maxTemp - m_minTemp) * 100;
-        }
-    } else if (index.row() == LowTemp) {
-        auto lowTempVariant = m_futureHours->data(futureHoursIndex, FutureHours::LowTemp);
-        if (lowTempVariant.canConvert<qreal>()) {
-            return (lowTempVariant.toReal() - m_minTemp) / (m_maxTemp - m_minTemp) * 100;
-        }
-    } else if (index.row() == GeneralTemp) {
-        auto generalTempVariant = m_futureHours->data(futureHoursIndex, FutureHours::GeneralTemp);
+    } else if (index.row() == Temperature) {
+        auto generalTempVariant = m_futureHours->data(futureHoursIndex, FutureHours::Temperature);
         if (generalTempVariant.canConvert<qreal>()) {
             return (generalTempVariant.toReal() - m_minTemp) / (m_maxTemp - m_minTemp) * 100;
         }
@@ -110,13 +85,8 @@ QVariant FutureHoursPoints::displayTemperature(int dayIndex, RowsData row) const
     auto futureHoursIndex = m_futureHours->index(dayIndex);
 
     switch (row) {
-    case GeneralTemp:
-        return m_futureHours->data(futureHoursIndex, FutureHours::GeneralTemp);
-    case HighTemp:
-        return m_futureHours->data(futureHoursIndex, FutureHours::HighTemp);
-    case LowTemp:
-        return m_futureHours->data(futureHoursIndex, FutureHours::LowTemp);
-
+    case Temperature:
+        return m_futureHours->data(futureHoursIndex, FutureHours::Temperature);
     default:
         return {};
     }
@@ -242,9 +212,7 @@ QHash<int, QByteArray> FutureHours::roleNames() const
     roles[Timestamp] = "timestamp";
     roles[ConditionIcon] = "conditionIcon";
     roles[Condition] = "condition";
-    roles[HighTemp] = "highTemp";
-    roles[LowTemp] = "lowTemp";
-    roles[GeneralTemp] = "generalTemp";
+    roles[Temperature] = "temperature";
     roles[ConditionProbability] = "conditionProbability";
     return roles;
 }
@@ -295,12 +263,8 @@ QVariant FutureHours::data(const QModelIndex &index, int role) const
         return forecast->conditionIcon().has_value() ? *forecast->conditionIcon() : QVariant();
     case Condition:
         return forecast->condition().has_value() ? *forecast->condition() : QVariant();
-    case HighTemp:
-        return forecast->highTemp().has_value() ? *forecast->highTemp() : QVariant();
-    case LowTemp:
-        return forecast->lowTemp().has_value() ? *forecast->lowTemp() : QVariant();
-    case GeneralTemp:
-        return forecast->generalTemp().has_value() ? *forecast->generalTemp() : QVariant();
+    case Temperature:
+        return forecast->temperature().has_value() ? *forecast->temperature() : QVariant();
     case ConditionProbability:
         return forecast->conditionProbability().has_value() ? *forecast->conditionProbability() : QVariant();
     }
@@ -372,19 +336,9 @@ std::optional<QString> FutureHourForecast::condition() const
     return m_condition;
 }
 
-std::optional<qreal> FutureHourForecast::highTemp() const
+std::optional<qreal> FutureHourForecast::temperature() const
 {
-    return m_highTemp;
-}
-
-std::optional<qreal> FutureHourForecast::lowTemp() const
-{
-    return m_lowTemp;
-}
-
-std::optional<qreal> FutureHourForecast::generalTemp() const
-{
-    return m_generalTemp;
+    return m_temperature;
 }
 
 std::optional<qreal> FutureHourForecast::conditionProbability() const
@@ -402,19 +356,9 @@ void FutureHourForecast::setCondition(const QString &condition)
     m_condition = condition;
 }
 
-void FutureHourForecast::setHighTemp(qreal highTemp)
+void FutureHourForecast::setTemperature(qreal generalTemp)
 {
-    m_highTemp = highTemp;
-}
-
-void FutureHourForecast::setLowTemp(qreal lowTemp)
-{
-    m_lowTemp = lowTemp;
-}
-
-void FutureHourForecast::setGeneralTemp(qreal generalTemp)
-{
-    m_generalTemp = generalTemp;
+    m_temperature = generalTemp;
 }
 
 void FutureHourForecast::setConditionProbability(qreal conditionProbability)
