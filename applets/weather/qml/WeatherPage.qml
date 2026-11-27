@@ -18,8 +18,6 @@ Kirigami.ScrollablePage {
 
     property int status: 0
 
-    required property bool showHourlyTemperatureGraph
-
     property int invalidUnit: 0
     property int displaySpeedUnit: 0
     property int displayPressureUnit: 0
@@ -124,7 +122,7 @@ Kirigami.ScrollablePage {
 
         hourlySubHeaderText: !!hourlyItem ? root.hourlyForecastHeading(hourlyItem.currentIndex, hourlyItem.hoursPerPage) : ""
         showHourlyForecast: root.hasHourlyForecast
-        hourlyComponent: root.showHourlyTemperatureGraph ? hourlyForecastGraph : hourlyForecastView
+        hourlyComponent: hourlyForecastGraph
 
         showDayForecast: root.hasDayForecast
         dayComponent: dayForecastView
@@ -144,7 +142,7 @@ Kirigami.ScrollablePage {
 
         showHourlyForecast: root.hasHourlyForecast
         hourlySubHeaderText: !!hourlyItem ? root.hourlyForecastHeading(hourlyItem.currentIndex, hourlyItem.hoursPerPage) : ""
-        hourlyComponent: root.showHourlyTemperatureGraph ? hourlyForecastGraph : hourlyForecastView
+        hourlyComponent: hourlyForecastGraph
 
         dayComponent: dayForecastView
         showDayForecast: root.hasDayForecast
@@ -184,20 +182,6 @@ Kirigami.ScrollablePage {
             displayTemperatureUnit: root.displayTemperatureUnit
 
             Layout.fillWidth: true
-        }
-    }
-
-    Component {
-        id: hourlyForecastView
-        HourlyForecastCards {
-            Layout.fillWidth: true
-
-            futureHours: root.futureHours
-            metaData: root.metaData
-
-            invalidUnit: root.invalidUnit
-            displayTemperatureUnit: root.displayTemperatureUnit
-            displayPrecipitationUnit: root.displayPrecipitationUnit
         }
     }
 
