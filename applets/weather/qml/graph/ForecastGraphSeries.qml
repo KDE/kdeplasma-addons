@@ -32,17 +32,10 @@ Graphs.SplineSeries {
         property real pointValueY
         property int pointIndex
 
-        Rectangle {
-            anchors.centerIn: parent
-            width: Kirigami.Units.gridUnit * 0.5
-            height: width
-            radius: Math.round(width / 2)
-            color: root.seriesColor
-
-            visible: root.selectedIndex === delegate.pointIndex && root.graphHovered
-
-            onVisibleChanged: {
-                if (visible) {
+        Connections {
+            target: root
+            function onSelectedIndexChanged() {
+                if (root.selectedIndex === delegate.pointIndex) {
                     root.pointSelected(delegate.pointValueX, delegate.pointValueY);
                 }
             }

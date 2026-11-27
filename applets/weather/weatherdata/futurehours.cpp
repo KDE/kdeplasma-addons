@@ -142,54 +142,30 @@ int FutureHoursPoints::totalHours() const
     return m_futureHours->rowCount();
 }
 
-int FutureHoursPoints::hoursPerDay() const
-{
-    QVariant startDateVariant = m_futureHours->data(m_futureHours->index(0), FutureHours::Timestamp);
-    if (!startDateVariant.canConvert<QDateTime>()) {
-        return 0;
-    }
-
-    QDateTime startDate = startDateVariant.toDateTime();
-
-    int hourCount = 1;
-    while (hourCount < m_futureHours->rowCount()) {
-        QVariant dateVariant = m_futureHours->data(m_futureHours->index(hourCount), FutureHours::Timestamp);
-        if (!dateVariant.canConvert<QDateTime>()) {
-            return hourCount;
-        }
-
-        QDateTime date = dateVariant.toDateTime();
-
-        // Use a fixed 24-hour window, even across daylight-saving transitions.
-        const QDateTime nextDay = startDate.addSecs(24 * 60 * 60);
-        if (date >= nextDay) {
-            break;
-        }
-
-        ++hourCount;
-    }
-
-    return hourCount;
-}
-
 int FutureHoursPoints::totalDays() const
 {
-    if (m_futureHours->rowCount() == 0)
+    const int count = m_futureHours->rowCount();
+    if (count == 0) {
         return 0;
+    }
+
+    const QDateTime firstTimestamp = m_futureHours->data(m_futureHours->index(0), FutureHours::Timestamp).toDateTime();
+    if (!firstTimestamp.isValid()) {
+        return 0;
+    }
 
     int days = 1;
+    QDate currentDay = firstTimestamp.date();
 
-    QDateTime startDate = m_futureHours->data(m_futureHours->index(0), FutureHours::Timestamp).toDateTime();
-
-    for (int hourPosition = 1; hourPosition < m_futureHours->rowCount(); ++hourPosition) {
-        QDateTime date = m_futureHours->data(m_futureHours->index(hourPosition), FutureHours::Timestamp).toDateTime();
-
-        if (!date.isValid()) {
+    for (int hourPosition = 1; hourPosition < count; ++hourPosition) {
+        const QDateTime timestamp = m_futureHours->data(m_futureHours->index(hourPosition), FutureHours::Timestamp).toDateTime();
+        if (!timestamp.isValid()) {
             break;
         }
 
-        if (date >= startDate.addDays(1)) {
-            startDate = date;
+        const QDate pointDay = timestamp.date();
+        if (pointDay != currentDay) {
+            currentDay = pointDay;
             ++days;
         }
     }
@@ -215,6 +191,20 @@ QDateTime FutureHoursPoints::maxDate() const
     return {};
 }
 
+QDateTime FutureHoursPoints::firstDayDate() const
+{
+    auto date = minDate();
+    date.setTime(QTime(0, 0));
+    return date;
+}
+
+QDateTime FutureHoursPoints::lastDayDate() const
+{
+    auto date = maxDate();
+    date.setTime(QTime(0, 0));
+    return date;
+}
+
 qreal FutureHoursPoints::minTemp() const
 {
     return m_minTemp;
@@ -233,6 +223,67 @@ qreal FutureHoursPoints::minPrecipitation() const
 qreal FutureHoursPoints::maxPrecipitation() const
 {
     return m_maxPrecipitation;
+}
+
+QVariant FutureHoursPoints::valueIndexInRange(const QDateTime &min, const QDateTime &max, RowsData rowsData, bool findMaximum) const
+{
+    if (!min.isValid() || !max.isValid() || min > max) {
+        return {};
+    }
+
+    int role;
+
+    switch (rowsData) {
+    case Temperature:
+        role = FutureHours::Temperature;
+        break;
+    case ConditionProbability:
+        role = FutureHours::ConditionProbability;
+        break;
+    default:
+        return {};
+    }
+
+    int bestIndex = -1;
+    qreal bestValue = 0;
+
+    for (int i = 0; i < m_futureHours->rowCount(); ++i) {
+        const QModelIndex index = m_futureHours->index(i);
+
+        const QDateTime timestamp = m_futureHours->data(index, FutureHours::Timestamp).toDateTime();
+
+        if (!timestamp.isValid() || timestamp < min || timestamp > max) {
+            continue;
+        }
+
+        bool ok = false;
+        const qreal value = m_futureHours->data(index, role).toReal(&ok);
+
+        if (!ok || qIsNaN(value)) {
+            continue;
+        }
+
+        if (bestIndex == -1 || (findMaximum ? value > bestValue : value < bestValue)) {
+            bestIndex = i;
+            bestValue = value;
+        }
+    }
+
+    if (bestIndex == -1) {
+        return {};
+    }
+
+    return bestIndex;
+}
+
+QVariant FutureHoursPoints::minValueIndexInRange(const QDateTime &min, const QDateTime &max, RowsData rowsData) const
+{
+    return valueIndexInRange(min, max, rowsData, false);
+}
+
+QVariant FutureHoursPoints::maxValueIndexInRange(const QDateTime &min, const QDateTime &max, RowsData rowsData) const
+{
+    return valueIndexInRange(min, max, rowsData, true);
 }
 
 FutureHours::FutureHours(QObject *parent)

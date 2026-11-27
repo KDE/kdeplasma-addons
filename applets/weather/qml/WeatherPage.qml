@@ -88,11 +88,14 @@ Kirigami.ScrollablePage {
         Loader {
             id: hourlyGraphLoader
             Layout.fillWidth: true
+            Layout.fillHeight: true
+            Layout.maximumHeight: Kirigami.Units.gridUnit * 12
             visible: status == Loader.Ready
             active: root.hasHourlyForecast
             sourceComponent: Component {
                 HourlyForecastGraph {
                     Layout.fillWidth: true
+                    Layout.fillHeight: true
 
                     visible: root.hasHourlyForecast
 
@@ -120,6 +123,14 @@ Kirigami.ScrollablePage {
                 invalidUnit: root.invalidUnit
                 displayTemperatureUnit: root.displayTemperatureUnit
                 displayPrecipitationUnit: root.displayPrecipitationUnit
+
+                onCurrentIndexChanged: {
+                    if (!hourlyGraphLoader.item) {
+                        return;
+                    }
+
+                    hourlyGraphLoader.item.scrollToIndex(currentIndex);
+                }
             }
         }
 
