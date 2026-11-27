@@ -52,7 +52,7 @@ ColumnLayout {
                 }
                 return Util.temperatureToDisplayString(root.displayTemperatureUnit, temperature, root.metaData.temperatureUnit);
             }
-        },
+        }
         // ForecastGraph.SeriesDefinition {
         //     name: "probability"
         //     visible: root.futureHoursPoints?.hasProbability ?? false
@@ -70,6 +70,7 @@ ColumnLayout {
         //         return Util.percentToDisplayString(conditionProbability);
         //     }
         // }
+
     ]
 
     spacing: 0
@@ -157,17 +158,6 @@ ColumnLayout {
                     const format = Qt.locale().timeFormat(Locale.ShortFormat);
                     return Qt.formatDateTime(date, format);
                 }
-            }
-
-            // Use a custom graph grid because DateTimeAxis does not allow
-            // arbitrary tick positioning, causing labels to not align with the grid.
-            ForecastGraphGrid {
-                anchors.fill: forecastGraph
-                anchors.topMargin: forecastGraph.marginTop
-                anchors.bottomMargin: forecastGraph.marginBottom
-
-                horizontalLinesNumber: root.verticalLabelsCount
-                verticalLinesNumber: root.horizontalLabelsCount
             }
 
             ForecastGraph {

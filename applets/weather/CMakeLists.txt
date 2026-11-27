@@ -53,7 +53,6 @@ plasma_add_applet(org.kde.plasma.weather
         qml/graph/ForecastGraph.qml
         qml/graph/ForecastGraphLine.qml
         qml/graph/ForecastGraphLabels.qml
-        qml/graph/ForecastGraphGrid.qml
         qml/graph/ForecastGraphSeries.qml
     CPP_SOURCES
         util.cpp
