@@ -23,13 +23,7 @@ ColumnLayout {
 
     readonly property int minimalSpacing: Kirigami.Units.largeSpacing
 
-    readonly property int preferredGraphHeight: Kirigami.Units.gridUnit * 6
-
     readonly property int dateTimeSection: WeatherData.FutureHoursPoints.Timestamp
-
-    readonly property int hoursPerPage: root.futureHoursPoints?.hoursPerDay ?? 0
-
-    readonly property int currentIndex: hoursPerPage * currentPageIndex
 
     readonly property int horizontalLabelsCount: 5
     readonly property int verticalLabelsCount: 4
@@ -44,7 +38,7 @@ ColumnLayout {
             ySection: WeatherData.FutureHoursPoints.Temperature
             legendText: i18nc("@label", "Temperature")
             labelTextFunc: function (pointIndex) {
-                if (!root.futureHoursPoints) {
+                if (!root.futureHoursPoints || !root.metaData) {
                     return "";
                 }
                 const temperature = root.futureHoursPoints.displayTemperature(pointIndex, ySection);
@@ -78,7 +72,7 @@ ColumnLayout {
             ySection: WeatherData.FutureHoursPoints.Precipitation
             legendText: i18nc("@label", "Precipitation")
             labelTextFunc: function (pointIndex) {
-                if (!root.futureHoursPoints) {
+                if (!root.futureHoursPoints || !root.metaData) {
                     return "";
                 }
                 const precipitation = root.futureHoursPoints.displayPrecipitation(pointIndex);
@@ -116,12 +110,6 @@ ColumnLayout {
             const totalWidth = forecastGraph.axisX.max - forecastGraph.axisX.min;
             const visibleWidth = forecastGraph.axisX.visualMax - forecastGraph.axisX.visualMin;
             forecastGraph.axisX.pan = -(totalWidth - visibleWidth) / 2;
-            const pointSpacing = visibleWidth / root.hoursPerPage;
-            // Shift the viewport by half a point spacing so points from the
-            // next day are not partially visible at the right edge and the leftmost
-            // point is not clipped.
-            forecastGraph.axisX.pan -= pointSpacing / 2;
-            currentPageIndex = 0;
         });
     }
 
@@ -214,25 +202,27 @@ ColumnLayout {
 
                 metaData: root.metaData
 
-                minDate: root.futureHoursPoints?.minDate ?? new Date()
+                minDate: root.futureHoursPoints?.firstDayDate ?? new Date()
 
                 // Use the end of the last day rather than futureHoursPoints.maxDate so each page displays a full day.
                 // This also preserves the layout of the graph.
                 maxDate: {
-                    if (!root.futureHoursPoints?.minDate) {
+                    if (!root.futureHoursPoints?.lastDayDate) {
                         return new Date();
                     }
-                    const maxDate = new Date(root.futureHoursPoints.minDate);
+
+                    const maxDate = root.futureHoursPoints.lastDayDate;
+                    maxDate.setHours(maxDate.getHours() + 24);
 
                     // The UTC offset can change between minDate and maxDate due to daylight
                     // saving time. Compensate for this difference to keep the graph's date
                     // range aligned with the expected number of hours.
-                    const minDateOffset = root.futureHoursPoints.minDate.getTimezoneOffset();
-                    const maxDateOffset = root.futureHoursPoints.maxDate.getTimezoneOffset();
+                    const minDateOffset = minDate.getTimezoneOffset();
+                    const maxDateOffset = maxDate.getTimezoneOffset();
 
                     const dstDifferenceHours = (minDateOffset - maxDateOffset) / 60;
 
-                    maxDate.setHours(maxDate.getHours() + root.futureHoursPoints.totalDays * 24 + dstDifferenceHours);
+                    maxDate.setHours(maxDate.getHours() + dstDifferenceHours);
 
                     return maxDate;
                 }
@@ -317,5 +307,12 @@ ColumnLayout {
                 return "";
             }
         }
+    }
+
+    ForecastGraphLegend {
+        Layout.alignment: Qt.AlignHCenter
+        Layout.bottomMargin: Kirigami.Units.largeSpacing
+
+        seriesDefinitions: root.seriesDefinitions
     }
 }
