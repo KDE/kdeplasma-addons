@@ -20,8 +20,6 @@ PlasmaExtras.Representation {
 
     property int status: 0
 
-    required property bool showHourlyTemperatureGraph
-
     property int invalidUnit: 0
     property int displaySpeedUnit: 0
     property int displayPressureUnit: 0
@@ -131,8 +129,6 @@ PlasmaExtras.Representation {
             id: weatherPage
 
             status: root.status
-
-            showHourlyTemperatureGraph: root.showHourlyTemperatureGraph
 
             invalidUnit: root.invalidUnit
             displaySpeedUnit: root.displaySpeedUnit

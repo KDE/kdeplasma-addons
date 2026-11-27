@@ -183,8 +183,6 @@ PlasmoidItem {
     fullRepresentation: FullRepresentation {
         status: root.status
 
-        showHourlyTemperatureGraph: Plasmoid.configuration.showHourlyTemperatureGraph
-
         invalidUnit: root.invalidUnit
         displaySpeedUnit: root.displaySpeedUnit
         displayPressureUnit: root.displayPressureUnit

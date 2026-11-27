@@ -17,7 +17,6 @@ import org.kde.kcmutils as KCM
 KCM.SimpleKCM {
     id: root
     readonly property bool needsToBeSquare: (Plasmoid.containmentType & PlasmaCore.Types.CustomEmbeddedContainment) || (Plasmoid.containmentDisplayHints & PlasmaCore.Types.ContainmentForcesSquarePlasmoids)
-    readonly property bool isInPanel: [PlasmaCore.Types.TopEdge, PlasmaCore.Types.BottomEdge, PlasmaCore.Types.LeftEdge, PlasmaCore.Types.RightEdge,].includes(Plasmoid.location)
 
     property bool cfg_showTemperatureInCompactMode
     property bool cfg_showTemperatureInBadge
@@ -26,8 +25,6 @@ KCM.SimpleKCM {
     property alias cfg_showWindInTooltip: showWindInTooltipCheckBox.checked
     property alias cfg_showPressureInTooltip: showPressureInTooltipCheckBox.checked
     property alias cfg_showHumidityInTooltip: showHumidityInTooltipCheckBox.checked
-
-    property alias cfg_showHourlyTemperatureGraph: showHourlyTemperatureGraph.checked
 
     function setShowTemperature(inCompactMode, inBadge) {
         cfg_showTemperatureInCompactMode = inCompactMode;
@@ -52,7 +49,6 @@ KCM.SimpleKCM {
             Kirigami.FormGroup {
                 // TODO: enable title once there are also settings for non-compact mode
                 // title: i18nc("@title:group", "Compact Mode")
-                visible: root.isInPanel
                 QQC2.ButtonGroup {
                     id: temperatureButtonGroup
                 }
@@ -67,9 +63,9 @@ KCM.SimpleKCM {
                     }
                 }
                 Kirigami.FormEntry {
+                    visible: !root.needsToBeSquare
                     contentItem: QQC2.RadioButton {
                         id: radioTempBesideIcon
-                        visible: !root.needsToBeSquare
                         QQC2.ButtonGroup.group: temperatureButtonGroup
                         checked: root.cfg_showTemperatureInCompactMode && !root.cfg_showTemperatureInBadge && !root.needsToBeSquare
                         onToggled: root.setShowTemperature(true, false)
@@ -80,7 +76,7 @@ KCM.SimpleKCM {
                     contentItem: QQC2.RadioButton {
                         id: radioTempHide
                         QQC2.ButtonGroup.group: temperatureButtonGroup
-                        checked: !root.cfg_showTemperatureInCompactMode && root.isInPanel
+                        checked: !root.cfg_showTemperatureInCompactMode
                         onToggled: root.setShowTemperature(false, false)
                         text: i18nc("@option:radio Show temperature:", "Do not show")
                     }
@@ -88,7 +84,6 @@ KCM.SimpleKCM {
             }
 
             Kirigami.FormGroup {
-                visible: root.isInPanel
                 Kirigami.FormEntry {
                     title: i18nc("@label", "Show in tooltip:")
                     contentItem: QQC2.CheckBox {
@@ -112,16 +107,6 @@ KCM.SimpleKCM {
                     contentItem: QQC2.CheckBox {
                         id: showHumidityInTooltipCheckBox
                         text: i18nc("@option:check Show in tooltip: humidity", "Humidity")
-                    }
-                }
-            }
-
-            Kirigami.FormGroup {
-                Kirigami.FormEntry {
-                    title: i18nc("@label", "Show temperature graph:")
-                    contentItem: QQC2.CheckBox {
-                        id: showHourlyTemperatureGraph
-                        text: i18nc("@option:check", "Hourly Forecast")
                     }
                 }
             }
