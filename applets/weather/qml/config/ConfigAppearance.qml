@@ -28,7 +28,6 @@ KCM.SimpleKCM {
     property alias cfg_showHumidityInTooltip: showHumidityInTooltipCheckBox.checked
 
     property alias cfg_showHourlyTemperatureGraph: showHourlyTemperatureGraph.checked
-    property alias cfg_showDayTemperatureGraph: showDayTemperatureGraph.checked
 
     function setShowTemperature(inCompactMode, inBadge) {
         cfg_showTemperatureInCompactMode = inCompactMode;
@@ -54,7 +53,9 @@ KCM.SimpleKCM {
                 // TODO: enable title once there are also settings for non-compact mode
                 // title: i18nc("@title:group", "Compact Mode")
                 visible: root.isInPanel
-                QQC2.ButtonGroup { id: temperatureButtonGroup }
+                QQC2.ButtonGroup {
+                    id: temperatureButtonGroup
+                }
                 Kirigami.FormEntry {
                     title: i18nc("@label", "Show temperature:")
                     contentItem: QQC2.RadioButton {
@@ -121,13 +122,6 @@ KCM.SimpleKCM {
                     contentItem: QQC2.CheckBox {
                         id: showHourlyTemperatureGraph
                         text: i18nc("@option:check", "Hourly Forecast")
-                    }
-                }
-
-                Kirigami.FormEntry {
-                    contentItem: QQC2.CheckBox {
-                        id: showDayTemperatureGraph
-                        text: i18nc("@option:check", "Day Forecast")
                     }
                 }
             }

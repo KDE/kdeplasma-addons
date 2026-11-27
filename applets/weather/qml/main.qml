@@ -115,7 +115,7 @@ PlasmoidItem {
         }
 
         if (Plasmoid.icon === symbolicizeIconName(Util.unknownWeatherIcon)) {
-            return i18nc("@info:placeholder", "Unable to load weather forecast")
+            return i18nc("@info:placeholder", "Unable to load weather forecast");
         }
 
         if (!forecastControl.forecast?.station?.place) {
@@ -177,14 +177,13 @@ PlasmoidItem {
         metaData: forecastControl.forecast?.metaData
         lastObservation: forecastControl.forecast?.lastObservation
         displayTemperatureUnit: root.displayTemperatureUnit
-        onToggleExpandedRequested: root.expanded = !root.expanded;
+        onToggleExpandedRequested: root.expanded = !root.expanded
     }
 
     fullRepresentation: FullRepresentation {
         status: root.status
 
         showHourlyTemperatureGraph: Plasmoid.configuration.showHourlyTemperatureGraph
-        showDayTemperatureGraph: Plasmoid.configuration.showDayTemperatureGraph
 
         invalidUnit: root.invalidUnit
         displaySpeedUnit: root.displaySpeedUnit

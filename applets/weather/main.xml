@@ -51,9 +51,6 @@ SPDX-License-Identifier: GPL-2.0-or-later
     <entry name="showHourlyTemperatureGraph" type="bool">
       <default>true</default>
     </entry>
-    <entry name="showDayTemperatureGraph" type="bool">
-      <default>false</default>
-    </entry>
   </group>
 
   <group name="Units">
