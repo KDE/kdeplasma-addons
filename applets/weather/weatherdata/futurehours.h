@@ -28,17 +28,13 @@ public:
 
     std::optional<QString> conditionIcon() const;
     std::optional<QString> condition() const;
-    std::optional<qreal> highTemp() const;
-    std::optional<qreal> lowTemp() const;
-    std::optional<qreal> generalTemp() const;
+    std::optional<qreal> temperature() const;
     std::optional<qreal> precipitation() const;
     std::optional<qreal> conditionProbability() const;
 
     void setConditionIcon(const QString &conditionIcon);
     void setCondition(const QString &condition);
-    void setHighTemp(qreal highTemp);
-    void setLowTemp(qreal lowTemp);
-    void setGeneralTemp(qreal generalTemp);
+    void setTemperature(qreal generalTemp);
     void setPrecipitation(qreal precipitation);
     void setConditionProbability(qreal conditionProbability);
 
@@ -46,9 +42,7 @@ private:
     QDateTime m_timestamp;
     std::optional<QString> m_conditionIcon;
     std::optional<QString> m_condition;
-    std::optional<qreal> m_highTemp;
-    std::optional<qreal> m_lowTemp;
-    std::optional<qreal> m_generalTemp;
+    std::optional<qreal> m_temperature;
     std::optional<qreal> m_precipitation;
     std::optional<qreal> m_conditionProbability;
 };
@@ -61,9 +55,7 @@ private:
  * hour: hour of day, required,
  * conditionIcon: xdg icon name for current weather observation, optional,
  * condition: free text string for weather condition, optional
- * highTemp: number of highest temperature (using general unit), optional
- * lowTemp: number of lowest temperature (using general unit), optional
- * generalTemp: number of general temperature (use if separate low and high temp is not present) (using general unit).
+ * temperature: number of general temperature (using general unit).
  * precipitation: the amount of precipitation, optional
  * conditionProbability: chance of conditions to happen, optional
  */
@@ -81,9 +73,7 @@ public:
         Timestamp = Qt::UserRole + 1,
         ConditionIcon,
         Condition,
-        HighTemp,
-        LowTemp,
-        GeneralTemp,
+        Temperature,
         Precipitation,
         ConditionProbability,
     };
@@ -130,7 +120,6 @@ class PLASMAWEATHERDATA_EXPORT FutureHoursPoints : public QAbstractTableModel
     Q_OBJECT
     QML_ANONYMOUS
 
-    Q_PROPERTY(bool highLowTempPresent READ highLowTempPresent CONSTANT)
     Q_PROPERTY(bool hasProbability READ hasProbability CONSTANT)
     Q_PROPERTY(bool hasPrecipitation READ hasPrecipitation CONSTANT)
     Q_PROPERTY(int totalHours READ totalHours CONSTANT)
@@ -146,9 +135,7 @@ class PLASMAWEATHERDATA_EXPORT FutureHoursPoints : public QAbstractTableModel
 public:
     enum RowsData {
         Timestamp = 0,
-        GeneralTemp,
-        HighTemp,
-        LowTemp,
+        Temperature,
         Precipitation,
         ConditionProbability,
         EndRow,
@@ -171,7 +158,6 @@ public:
 private:
     qreal normalize(qreal value, qreal min, qreal max) const;
 
-    bool highLowTempPresent() const;
     bool hasPrecipitation() const;
     bool hasProbability() const;
     int totalHours() const;
@@ -185,8 +171,6 @@ private:
     qreal maxPrecipitation() const;
 
 private:
-    bool m_highLowTempPresent;
-
     qreal m_minTemp;
     qreal m_maxTemp;
 
