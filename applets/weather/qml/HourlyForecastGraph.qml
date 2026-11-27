@@ -53,59 +53,15 @@ ColumnLayout {
                 return Util.temperatureToDisplayString(root.displayTemperatureUnit, temperature, root.metaData.temperatureUnit);
             }
         }
-        // ForecastGraph.SeriesDefinition {
-        //     name: "probability"
-        //     visible: root.futureHoursPoints?.hasProbability ?? false
-        //     color: "deepskyblue"
-        //     ySection: WeatherData.FutureHoursPoints.ConditionProbability
-        //     legendText: i18nc("@label", "Chance of precipitation")
-        //     labelTextFunc: function (pointIndex) {
-        //         if (!root.futureHoursPoints) {
-        //             return "";
-        //         }
-        //         const conditionProbability = root.futureHoursPoints.displayConditionProbability(pointIndex);
-        //         if (isNaN(conditionProbability)) {
-        //             return "";
-        //         }
-        //         return Util.percentToDisplayString(conditionProbability);
-        //     }
-        // }
-
     ]
 
     spacing: 0
 
     function scrollToIndex(dayIndex) {
-        const totalSpan = forecastGraph.axisX.max - forecastGraph.axisX.min;
-
-        // Calculate the width of the visible window based on zoom level
-        // (Zoom is totalDays, making the window exactly 1 day wide)
-        const windowWidth = totalSpan / forecastGraph.axisX.zoom;
-
-        // Shift left by dayIndex to bring subsequent days into the view window
-        forecastGraph.axisX.pan = forecastGraph.axisX.pan - (currentPageIndex - dayIndex) * windowWidth;
-
+        let minDate = new Date(root.futureHoursPoints.minDate);
+        minDate.setHours(0, 0, 0, 0);
+        forecastGraph.minDate = minDate.setHours(24 * dayIndex);
         currentPageIndex = dayIndex;
-    }
-
-    // Initialize the position when the data model maps its min and max bounds
-    onFutureHoursPointsChanged: {
-        if (!root.futureHoursPoints) {
-            return;
-        }
-        // Wait for properties to bind, then align to the first index (0)
-        Qt.callLater(() => {
-            // Shift the viewport so its left edge aligns with axisX.min.
-            const totalWidth = forecastGraph.axisX.max - forecastGraph.axisX.min;
-            const visibleWidth = forecastGraph.axisX.visualMax - forecastGraph.axisX.visualMin;
-            forecastGraph.axisX.pan = -(totalWidth - visibleWidth) / 2;
-            const pointSpacing = visibleWidth / root.hoursPerPage;
-            // Shift the viewport by half a point spacing so points from the
-            // next day are not partially visible at the right edge and the leftmost
-            // point is not clipped.
-            forecastGraph.axisX.pan -= pointSpacing / 2;
-            currentPageIndex = 0;
-        });
     }
 
     RowLayout {
@@ -177,30 +133,34 @@ ColumnLayout {
 
                 metaData: root.metaData
 
-                minDate: root.futureHoursPoints?.minDate ?? new Date()
+                minDate: {
+                    if (!root.futureHoursPoints?.minDate) {
+                        return new Date();
+                    }
+
+                    const date = new Date(root.futureHoursPoints.minDate);
+                    date.setHours(0, 0, 0, 0);
+                    return date;
+                }
 
                 // Use the end of the last day rather than futureHoursPoints.maxDate so each page displays a full day.
                 // This also preserves the layout of the graph.
                 maxDate: {
-                    if (!root.futureHoursPoints?.minDate) {
-                        return new Date();
-                    }
-                    const maxDate = new Date(root.futureHoursPoints.minDate);
+                    const maxDate = new Date(minDate);
+                    maxDate.setHours(23);
 
                     // The UTC offset can change between minDate and maxDate due to daylight
                     // saving time. Compensate for this difference to keep the graph's date
                     // range aligned with the expected number of hours.
-                    const minDateOffset = root.futureHoursPoints.minDate.getTimezoneOffset();
-                    const maxDateOffset = root.futureHoursPoints.maxDate.getTimezoneOffset();
+                    const minDateOffset = minDate.getTimezoneOffset();
+                    const maxDateOffset = maxDate.getTimezoneOffset();
 
                     const dstDifferenceHours = (minDateOffset - maxDateOffset) / 60;
 
-                    maxDate.setHours(maxDate.getHours() + root.futureHoursPoints.totalDays * 24 + dstDifferenceHours);
+                    maxDate.setHours(maxDate.getHours() + dstDifferenceHours);
 
                     return maxDate;
                 }
-
-                zoom: root.futureHoursPoints?.totalDays ?? 0
 
                 invalidUnit: root.invalidUnit
                 displayTemperatureUnit: root.displayTemperatureUnit
