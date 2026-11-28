@@ -430,8 +430,7 @@ void OpenMeteoIon::fetchForecast(std::shared_ptr<QPromise<std::shared_ptr<Foreca
             const qsizetype numDays = dailyForecast[u"time"_s].toArray().size();
             for (qsizetype day = 0; day < numDays; ++day) {
                 auto forecastDate = parseTimestamp(dailyForecast[u"time"_s].toArray()[day].toInteger(), timezone);
-                FutureDayForecast futureDayForecast(forecastDate);
-                FutureForecast futureForecast;
+                FutureForecast futureForecast(forecastDate);
                 const bool isDay = true;
                 const int weatherCode = dailyForecast[u"weather_code"_s].toArray()[day].toInt();
                 futureForecast.setConditionIcon(getWeatherIcon(d->weatherCodeToIconCode(weatherCode, isDay)));
@@ -439,8 +438,7 @@ void OpenMeteoIon::fetchForecast(std::shared_ptr<QPromise<std::shared_ptr<Foreca
                 futureForecast.setHighTemp(dailyForecast[u"temperature_2m_max"_s].toArray()[day].toDouble());
                 futureForecast.setLowTemp(dailyForecast[u"temperature_2m_min"_s].toArray()[day].toDouble());
                 futureForecast.setConditionProbability(dailyForecast[u"precipitation_probability_mean"_s].toArray()[day].toDouble());
-                futureDayForecast.setDaytime(futureForecast);
-                futureDays->addDay(futureDayForecast);
+                futureDays->addDay(futureForecast);
             }
             data->setFutureDays(futureDays);
 

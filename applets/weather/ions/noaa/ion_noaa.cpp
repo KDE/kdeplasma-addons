@@ -48,8 +48,7 @@ NOAAIon::NOAAIon(QObject *parent, const QVariantList &args)
     qCDebug(WEATHER::ION::NOAA) << "Start initializing";
 
     // Schedule the API calls according to the previous information required
-    connect(this, &NOAAIon::observationUpdated, this, &NOAAIon::getDayForecast);
-    connect(this, &NOAAIon::observationUpdated, this, &NOAAIon::getHourlyForecast);
+    connect(this, &NOAAIon::observationUpdated, this, &NOAAIon::getForecast);
     connect(this, &NOAAIon::observationUpdated, this, &NOAAIon::getAlerts);
 
     // Get the list of stations for search, location and observation data
@@ -509,107 +508,93 @@ void NOAAIon::updateWeather()
 
     returnForecast->setLastObservation(lastObservation);
 
-    auto futureDays = std::make_shared<FutureDays>();
-
-    // Daily forecasts
-    const auto &forecasts = m_weatherData->dayForecasts;
-
-    // forecasts is a list with mixed day and night forecasts. Convert them to
-    // FutureDays which have day and night spit.
-    int dayPosition = 0;
-    while (dayPosition < forecasts.size()) {
-        const auto &current = forecasts[dayPosition];
-
-        // Sometimes the forecast for the later days is unavailable, so skip
-        // remaining days since their forecast data is probably unavailable.
-        if (current.summary.isEmpty()) {
-            break;
-        }
-
-        FutureDayForecast futureDayForecast(current.timestamp);
-
-        if (current.isDayTime) {
-            // Valid daytime
-            ConditionIcons icon = getConditionIcon(current.summary.toLower(), current.isDayTime);
-            QString iconName = getWeatherIcon(icon);
-            FutureForecast futureDaytimeForecast;
-            futureDaytimeForecast.setConditionIcon(iconName);
-            futureDaytimeForecast.setCondition(i18nForecast(current.summary));
-            if (!qIsNaN(current.temp)) {
-                futureDaytimeForecast.setGeneralTemp(current.temp);
-            }
-            futureDaytimeForecast.setConditionProbability(current.precipitation);
-
-            futureDayForecast.setDaytime(futureDaytimeForecast);
-
-            ++dayPosition;
-
-            // Check the next forecast for a valid night with the same day
-            if (dayPosition < forecasts.size()) {
-                const auto &next = forecasts[dayPosition];
-
-                // if the next forecast is an empty forecast then so skip
-                // remaining days since their forecast data is probably unavailable.
-                if (next.summary.isEmpty()) {
-                    futureDays->addDay(futureDayForecast);
-                    break;
-                }
-
-                // if we have day and night forecasts of the same month day then add it to the full day forecast
-                if (!next.isDayTime && next.timestamp.date().day() == current.timestamp.date().day()) {
-                    ConditionIcons icon = getConditionIcon(next.summary.toLower(), next.isDayTime);
-                    QString iconName = getWeatherIcon(icon);
-                    FutureForecast futureNightForecast;
-                    futureNightForecast.setConditionIcon(iconName);
-                    futureNightForecast.setCondition(i18nForecast(next.summary));
-                    if (!qIsNaN(current.temp)) {
-                        futureNightForecast.setGeneralTemp(current.temp);
-                    }
-                    futureNightForecast.setConditionProbability(next.precipitation);
-                    futureDayForecast.setNight(futureNightForecast);
-                    ++dayPosition;
-                }
-            }
-        } else {
-            // Valid night forecast without a paired daytime
-            ConditionIcons icon = getConditionIcon(current.summary.toLower(), current.isDayTime);
-            QString iconName = getWeatherIcon(icon);
-            FutureForecast futureNightForecast;
-            futureNightForecast.setConditionIcon(iconName);
-            futureNightForecast.setCondition(i18nForecast(current.summary));
-            if (!qIsNaN(current.temp)) {
-                futureNightForecast.setGeneralTemp(current.temp);
-            }
-            futureNightForecast.setConditionProbability(current.precipitation);
-
-            futureDayForecast.setNight(futureNightForecast);
-            ++dayPosition;
-        }
-
-        futureDays->addDay(futureDayForecast);
-    }
-
-    returnForecast->setFutureDays(futureDays);
-
     auto futureHours = std::make_shared<FutureHours>();
+    const auto &hourlyForecasts = m_weatherData->hourlyForecasts;
 
-    const auto &hourlyForecats = m_weatherData->hourlyForecasts;
+    // Aggregate daily forecasts from the 00:00–23:59 hourly data instead of pairing
+    // NOAA's 12-hour day/night periods. The 12-hour endpoint splits days across
+    // 06:00–18:00 and 18:00–06:00 windows—which shifts overnight periods across
+    // calendar dates, leaves the first/last day as partial half-days, and misaligns
+    // daily tiles with the 00:00–23:59 hourly graph.
+    struct DailyBucket {
+        double tempSum = 0.0;
+        int tempCount = 0;
+        double maxPrecip = qQNaN();
+        const WeatherData::HourlyForecast *bestConditionHour = nullptr;
+        int bestSeverity = -1;
+    };
 
-    for (auto it = hourlyForecats.begin(); it != hourlyForecats.cend(); ++it) {
-        ConditionIcons icon = getConditionIcon(it->summary.toLower(), it->isDayTime);
+    QMap<QDate, DailyBucket> dailyBuckets;
+
+    for (auto it = hourlyForecasts.cbegin(); it != hourlyForecasts.cend(); ++it) {
+        const auto &hour = *it;
+
+        ConditionIcons icon = getConditionIcon(hour.summary.toLower(), hour.isDayTime);
         QString iconName = getWeatherIcon(icon);
-        FutureHourForecast futureHourForecast(it->timestamp);
+        FutureHourForecast futureHourForecast(hour.timestamp);
         futureHourForecast.setConditionIcon(iconName);
         futureHourForecast.setCondition(i18nForecast(it->summary));
-        // noaa does not provide high and low temperatures. Only general temperature.
-        if (!qIsNaN(it->temp)) {
-            futureHourForecast.setGeneralTemp(it->temp);
+        if (!qIsNaN(hour.temp)) {
+            futureHourForecast.setGeneralTemp(hour.temp);
         }
-        futureHourForecast.setConditionProbability(it->precipitation);
+        futureHourForecast.setConditionProbability(hour.precipitation);
         futureHours->addHour(futureHourForecast);
+
+        if (!hour.timestamp.isValid() || hour.summary.isEmpty()) {
+            continue;
+        }
+
+        // Group hours by the forecast's own local calendar date (00:00–23:59)
+        // to produce a day forecast.
+        const QDate dayDate = hour.timestamp.date();
+        auto &bucket = dailyBuckets[dayDate];
+
+        if (!qIsNaN(hour.temp)) {
+            bucket.tempSum += hour.temp;
+            ++bucket.tempCount;
+        }
+
+        if (!qIsNaN(hour.precipitation)) {
+            bucket.maxPrecip =
+                qIsNaN(bucket.maxPrecip) ? static_cast<double>(hour.precipitation) : std::max(bucket.maxPrecip, static_cast<double>(hour.precipitation));
+        }
+
+        if (isBetterConditionHour(hour, bucket.bestConditionHour, bucket.bestSeverity)) {
+            bucket.bestConditionHour = &hour;
+            bucket.bestSeverity = conditionSeverity(hour.summary);
+        }
     }
 
     returnForecast->setFutureHours(futureHours);
+
+    auto futureDays = std::make_shared<FutureDays>();
+
+    // Build one FutureForecast entry per calendar day from the aggregated hourly buckets.
+    for (auto it = dailyBuckets.cbegin(); it != dailyBuckets.cend(); ++it) {
+        if (!it->bestConditionHour) {
+            continue;
+        }
+
+        auto timestamp = it->bestConditionHour->timestamp;
+        timestamp.setTime(QTime());
+        FutureForecast futureForecast(timestamp);
+
+        const ConditionIcons dayIcon = getConditionIcon(it->bestConditionHour->summary.toLower(), true);
+        futureForecast.setConditionIcon(getWeatherIcon(dayIcon));
+        futureForecast.setCondition(i18nForecast(it->bestConditionHour->summary));
+
+        if (it->tempCount > 0) {
+            futureForecast.setGeneralTemp(it->tempSum / it->tempCount);
+        }
+
+        if (!qIsNaN(it->maxPrecip)) {
+            futureForecast.setConditionProbability(it->maxPrecip);
+        }
+
+        futureDays->addDay(futureForecast);
+    }
+
+    returnForecast->setFutureDays(futureDays);
 
     if (!m_weatherData->isAlertsDataError) {
         auto warnings = std::make_shared<Warnings>();
@@ -751,6 +736,71 @@ Ion::ConditionIcons NOAAIon::getConditionIcon(const QString &weather, bool isDay
     return result;
 }
 
+int NOAAIon::conditionSeverity(const QString &weather) const
+{
+    const QString lower = weather.toLower();
+
+    if (lower.isEmpty()) {
+        return 0;
+    }
+
+    // 5: Thunderstorms and severe convective phenomena
+    if (lower.contains("thunderstorm"_L1) || lower.contains("tornado"_L1) || lower.contains("funnel"_L1) || lower.contains("storm"_L1)
+        || lower.contains("tstms"_L1)) {
+        return 5;
+    }
+
+    // 4: Snow, ice, hail, and wintry precipitation
+    if (lower.contains("freezing rain"_L1) || lower.contains("freezing drizzle"_L1) || lower.contains("wintry mix"_L1) || lower.contains("hail"_L1)
+        || lower.contains("pellets"_L1) || lower.contains("crystals"_L1) || lower.contains("flurries"_L1) || lower.contains("snow"_L1)
+        || lower.contains("sleet"_L1)) {
+        return 4;
+    }
+
+    // 3: Liquid precipitation (rain, showers, drizzle)
+    if (lower.contains("rain"_L1) || lower.contains("shower"_L1) || lower.contains("drizzle"_L1)) {
+        return 3;
+    }
+
+    // 2: Obscurations and full/predominant cloud cover
+    if (lower.contains("fog"_L1) || lower.contains("mist"_L1) || lower.contains("smoke"_L1) || lower.contains("haze"_L1) || lower.contains("dust"_L1)
+        || lower.contains("sand"_L1) || lower.contains("overcast"_L1) || lower.contains("cloudy"_L1)) {
+        return 2;
+    }
+
+    // 1: Partial/changing clouds or wind
+    if (lower.contains("partly"_L1) || lower.contains("mostly"_L1) || lower.contains("few clouds"_L1) || lower.contains("increasing clouds"_L1)
+        || lower.contains("becoming cloudy"_L1) || lower.contains("decreasing clouds"_L1) || lower.contains("clearing"_L1)
+        || lower.contains("becoming sunny"_L1) || lower.contains("breezy"_L1) || lower.contains("wind"_L1) || lower.contains("gust"_L1)) {
+        return 1;
+    }
+
+    // 0: Clear, sunny, fair, hot, or fallback
+    return 0;
+}
+
+/* Selects the most representative hour for a calendar day:
+ * 1. Higher weather severity wins (e.g., thunderstorms/rain beat clear skies).
+ * 2. On equal severity, daytime hours win over nighttime hours.
+ * 3. On remaining ties, the hour closest to midday (12:00) wins.
+ */
+bool NOAAIon::isBetterConditionHour(const WeatherData::HourlyForecast &candidate, const WeatherData::HourlyForecast *currentBest, int currentBestSeverity) const
+{
+    const int candidateSeverity = conditionSeverity(candidate.summary);
+    if (!currentBest) {
+        return true;
+    }
+    if (candidateSeverity != currentBestSeverity) {
+        return candidateSeverity > currentBestSeverity;
+    }
+    if (candidate.isDayTime != currentBest->isDayTime) {
+        return candidate.isDayTime;
+    }
+    const int candidateMiddayDist = std::abs(candidate.timestamp.time().hour() - 12);
+    const int bestMiddayDist = std::abs(currentBest->timestamp.time().hour() - 12);
+    return candidateMiddayDist < bestMiddayDist;
+}
+
 QString NOAAIon::i18nForecast(const QString &summary) const
 {
     const QStringList conditions = summary.split(u" then "_s, Qt::SkipEmptyParts, Qt::CaseInsensitive);
@@ -857,7 +907,7 @@ QString NOAAIon::windDirectionFromAngle(float degrees) const
     return directions.at(index);
 }
 
-void NOAAIon::getHourlyForecast()
+void NOAAIon::getForecast()
 {
     if (m_weatherData->forecastUrl.isEmpty()) {
         qCWarning(WEATHER::ION::NOAA) << "Cannot request forecast because the URL is missing";
@@ -868,16 +918,16 @@ void NOAAIon::getHourlyForecast()
             m_weatherData.reset();
         } else {
             // Otherwise set the forecast job error to the inform alerts job
-            m_weatherData->isHourlyForecastsDataError = true;
+            m_weatherData->isForecastsDataError = true;
         }
         return;
     }
 
-    auto job = requestAPIJob(QUrl(m_weatherData->forecastUrl + QStringLiteral("/hourly")), &NOAAIon::readHourlyForecast);
+    auto job = requestAPIJob(QUrl(m_weatherData->forecastUrl + QStringLiteral("/hourly")), &NOAAIon::readForecast);
     m_jobs.insert(job);
 }
 
-void NOAAIon::readHourlyForecast(KJob *job, const QByteArray &data)
+void NOAAIon::readForecast(KJob *job, const QByteArray &data)
 {
     m_jobs.remove(job);
 
@@ -903,7 +953,7 @@ void NOAAIon::readHourlyForecast(KJob *job, const QByteArray &data)
             m_forecastPromise.reset();
             m_weatherData.reset();
         } else {
-            m_weatherData->isHourlyForecastsDataError = true;
+            m_weatherData->isForecastsDataError = true;
         }
         return;
     }
@@ -918,7 +968,7 @@ void NOAAIon::readHourlyForecast(KJob *job, const QByteArray &data)
             m_forecastPromise.reset();
             m_weatherData.reset();
         } else {
-            m_weatherData->isHourlyForecastsDataError = true;
+            m_weatherData->isForecastsDataError = true;
         }
         return;
     }
@@ -931,7 +981,7 @@ void NOAAIon::readHourlyForecast(KJob *job, const QByteArray &data)
             m_forecastPromise.reset();
             m_weatherData.reset();
         } else {
-            m_weatherData->isHourlyForecastsDataError = true;
+            m_weatherData->isForecastsDataError = true;
         }
         return;
     }
@@ -973,128 +1023,6 @@ void NOAAIon::readHourlyForecast(KJob *job, const QByteArray &data)
     }
 
     qCDebug(WEATHER::ION::NOAA) << "Received hourly forecast data:" << forecasts.count() << "periods."
-                                << "Starts at night:" << (!forecasts.isEmpty() && !forecasts.first().isDayTime);
-
-    if (m_jobs.isEmpty()) {
-        updateWeather();
-    }
-}
-
-void NOAAIon::getDayForecast()
-{
-    if (m_weatherData->forecastUrl.isEmpty()) {
-        qCWarning(WEATHER::ION::NOAA) << "Cannot request forecast because the URL is missing";
-        // If the alerts or hourly forecasts job also ended with error finish the promise and return.
-        if (m_weatherData->isAlertsDataError || m_weatherData->isHourlyForecastsDataError) {
-            m_forecastPromise->finish();
-            m_forecastPromise.reset();
-            m_weatherData.reset();
-        } else {
-            // Otherwise set the forecast job error to the inform alerts job
-            m_weatherData->isForecastsDataError = true;
-        }
-        return;
-    }
-
-    auto job = requestAPIJob(QUrl(m_weatherData->forecastUrl), &NOAAIon::readDayForecast);
-    m_jobs.insert(job);
-}
-
-void NOAAIon::readDayForecast(KJob *job, const QByteArray &data)
-{
-    m_jobs.remove(job);
-
-    // we don't stop the forecast job if the warnings job are failed because we can show
-    // forecast even without warnings.
-
-    if (m_forecastPromise->isCanceled()) {
-        qCDebug(WEATHER::ION::NOAA) << "Forecast fetching cancelled. Return";
-        if (m_jobs.isEmpty()) {
-            // if cancelled then don't remove unneeded data until last job is finished because otherwise it
-            // can lead to not correct forecast data or even crash.
-            m_forecastPromise->finish();
-            m_forecastPromise.reset();
-            m_weatherData.reset();
-        }
-        return;
-    }
-
-    if (job->error()) {
-        qCWarning(WEATHER::ION::NOAA) << "Error retrieving data" << job->errorText();
-        if (m_jobs.isEmpty()) {
-            m_forecastPromise->finish();
-            m_forecastPromise.reset();
-            m_weatherData.reset();
-        } else {
-            m_weatherData->isForecastsDataError = true;
-        }
-        return;
-    }
-
-    QJsonParseError jsonError;
-    QJsonDocument doc = QJsonDocument::fromJson(data, &jsonError);
-
-    if (doc.isNull()) {
-        qCWarning(WEATHER::ION::NOAA) << "Received invalid JSON data:" << jsonError.errorString();
-        if (m_jobs.isEmpty()) {
-            m_forecastPromise->finish();
-            m_forecastPromise.reset();
-            m_weatherData.reset();
-        } else {
-            m_weatherData->isForecastsDataError = true;
-        }
-        return;
-    }
-
-    const QJsonValue properties = doc[u"properties"_s];
-    if (!properties.isObject()) {
-        qCWarning(WEATHER::ION::NOAA) << "Malformed forecast report" << doc;
-        if (m_jobs.isEmpty()) {
-            m_forecastPromise->finish();
-            m_forecastPromise.reset();
-            m_weatherData.reset();
-        } else {
-            m_weatherData->isForecastsDataError = true;
-        }
-        return;
-    }
-
-    auto &forecasts = m_weatherData->dayForecasts;
-    forecasts.clear();
-
-    const QJsonArray periods = properties[u"periods"_s].toArray();
-    forecasts.reserve(periods.count());
-
-    for (const auto &period : periods) {
-        WeatherData::DayForecast forecast;
-
-        forecast.timestamp = QDateTime::fromString(period[u"startTime"_s].toString(), Qt::ISODate);
-        forecast.isDayTime = period[u"isDaytime"_s].toBool();
-
-        // The temperature reported is daytime's highest or night's lowest
-        // "temperature" can be either an integer (to be deprecated) or a QuantitativeValue
-        // Let's use Fahrenheit for now as the default unit for the provider
-        const auto tempJson = period[u"temperature"_s];
-        float tempF = qQNaN();
-        if (tempJson.isObject()) {
-            tempF = parseQV(tempJson, Fahrenheit);
-        } else {
-            const auto temperature = Value(tempJson.toInt(), parseUnit(period[u"temperatureUnit"_s].toString()));
-            tempF = m_converter.convert(temperature, Fahrenheit).number();
-        }
-
-        forecast.temp = tempF;
-
-        // Precipitation (%)
-        forecast.precipitation = period[u"probabilityOfPrecipitation"_s][u"value"_s].toInt();
-
-        // Weather conditions
-        forecast.summary = period[u"shortForecast"].toString();
-
-        forecasts << forecast;
-    }
-
-    qCDebug(WEATHER::ION::NOAA) << "Received forecast data:" << forecasts.count() << "periods."
                                 << "Starts at night:" << (!forecasts.isEmpty() && !forecasts.first().isDayTime);
 
     if (m_jobs.isEmpty()) {
@@ -1195,7 +1123,7 @@ void NOAAIon::readPointsInfo(KJob *job, const QByteArray &data)
 
 void NOAAIon::getAlerts()
 {
-    if (m_weatherData->isForecastsDataError || m_weatherData->isHourlyForecastsDataError) {
+    if (m_weatherData->isForecastsDataError) {
         m_forecastPromise->finish();
         m_forecastPromise.reset();
         m_weatherData.reset();
@@ -1259,7 +1187,7 @@ void NOAAIon::readAlerts(KJob *job, const QByteArray &data)
 {
     m_jobs.remove(job);
 
-    if (m_weatherData->isForecastsDataError || m_weatherData->isHourlyForecastsDataError) {
+    if (m_weatherData->isForecastsDataError) {
         qCDebug(WEATHER::ION::NOAA) << "Error reading points info data. Stop reading observation data";
         m_forecastPromise->finish();
         m_forecastPromise.reset();

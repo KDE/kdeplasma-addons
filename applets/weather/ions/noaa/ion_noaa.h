@@ -84,7 +84,6 @@ public:
     bool isObservationDataError = false;
     bool isPointsInfoDataError = false;
     bool isForecastsDataError = false;
-    bool isHourlyForecastsDataError = false;
     bool isAlertsDataError = false;
 };
 
@@ -107,9 +106,10 @@ private:
     QMap<QString, ConditionIcons> setupConditionIconMappings() const;
     QMap<QString, ConditionIcons> const &conditionIcons() const;
 
-    // Current Conditions Weather info
-    // bool night(const QString& source);
+    // Miscellaneous helper methods
     ConditionIcons getConditionIcon(const QString &weather, bool isDayTime) const;
+    int conditionSeverity(const QString &weather) const;
+    bool isBetterConditionHour(const WeatherData::HourlyForecast &candidate, const WeatherData::HourlyForecast *currentBest, int currentBestSeverity) const;
 
     // Helper to make an API request
     using Callback = void (NOAAIon::*)(KJob *, const QByteArray &);
@@ -124,13 +124,9 @@ private:
     void getObservation();
     void readObservation(KJob *job, const QByteArray &data);
 
-    // Load and parse upcoming day forecast for the next N days
-    void getDayForecast();
-    void readDayForecast(KJob *job, const QByteArray &data);
-
     // Load and parse upcoming hourly forecast for the next N hours
-    void getHourlyForecast();
-    void readHourlyForecast(KJob *job, const QByteArray &data);
+    void getForecast();
+    void readForecast(KJob *job, const QByteArray &data);
 
     // The NOAA API is based on grid of points
     void getPointsInfo();
