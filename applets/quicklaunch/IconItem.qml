@@ -21,7 +21,7 @@ PlasmaComponents3.ItemDelegate {
     required property string url
     required property var actionList
     required property int index
-    required property var model
+    required property var model // display model role shadows ItemDelegates
 
     required property Kicker.SimpleFavoritesModel favoritesModel
 
@@ -59,87 +59,56 @@ PlasmaComponents3.ItemDelegate {
 
     activeFocusOnTab: true
 
-    Keys.onPressed: event => {
-        switch (event.key) {
-        case Qt.Key_Enter:
-        case Qt.Key_Return:
-        case Qt.Key_Select:
-            action.trigger();
-            break;
-        case Qt.Key_Menu:
-            ContextMenu.parentDelegate = iconItem
+    Keys.onReturnPressed: action.trigger()
+    Keys.onEnterPressed: event => Keys.returnPressed(event)
+    Keys.onSelectPressed: event => Keys.returnPressed(event)
+    Keys.onMenuPressed: {
+            ContextMenu.parentDelegate = iconItem;
             ContextMenu.open(0,0);
-            event.accepted = true;
-            break;
-        case Qt.Key_Backspace:
-        case Qt.Key_Delete:
-            removeLauncher();
-            event.accepted = true;
-            break;
-        }
+    }
 
-        // BEGIN Arrow keys
+    function removeLauncher() {
+        favoritesModel.removeFavorite(favoriteId);
+    }
+
+    Keys.onDeletePressed: removeLauncher()
+
+    Keys.onLeftPressed: event => handleArrowKeys(event)
+    Keys.onRightPressed: event => handleArrowKeys(event)
+    Keys.onUpPressed: event => handleArrowKeys(event)
+    Keys.onDownPressed: event => handleArrowKeys(event)
+
+    function handleArrowKeys(event: KeyEvent) : void {
         if (!(event.modifiers & Qt.ControlModifier) || !(event.modifiers & Qt.ShiftModifier)) {
+            event.accepted = false
             return;
         }
 
-        switch (event.key) {
-        case Qt.Key_Up: {
-            if (iconItem.isPopupItem && iconItem.itemIndex === 0 && Plasmoid.location === PlasmaCore.Types.TopEdge) {
-                iconItem.moveToOtherModelRequested(iconItem.favoriteId);
-                break;
-            } else if (!iconItem.isPopupItem && Plasmoid.location === PlasmaCore.Types.BottomEdge) {
-                iconItem.moveToOtherModelRequested(iconItem.favoriteId);
-                break;
-            }
+        const isPopupMoveAtEnd = isPopupItem &&
+            ((event.key === Qt.Key_Up && iconItem.itemIndex === 0) ||
+             (event.key === Qt.Key_Down && iconItem.itemIndex === favoritesModel.count -1));
+        const topEdge = Plasmoid.location === PlasmaCore.Types.TopEdge;
+        const leftEdge = Plasmoid.location === PlasmaCore.Types.LeftEdge;
+        const rightEdge = Plasmoid.location === PlasmaCore.Types.RightEdge;
+        const bottomEdge = Plasmoid.location === PlasmaCore.Types.BottomEdge;
 
-            decreaseIndex();
-            break;
+        const moveBetweenModels =
+            (event.key === Qt.Key_Up &&
+                ((isPopupMoveAtEnd && topEdge) || (!iconItem.isPopupItem && bottomEdge))) ||
+            (event.key === Qt.Key_Down &&
+                ((isPopupMoveAtEnd && bottomEdge) || (!iconItem.isPopupItem && topEdge))) ||
+            (event.key === Qt.Key_Left &&
+                ((iconItem.isPopupItem && leftEdge) || (!iconItem.isPopupItem && rightEdge))) ||
+            (event.key === Qt.Key_Right &&
+                ((iconItem.isPopupItem && rightEdge) || (!iconItem.isPopupItem && leftEdge)));
+
+        if (moveBetweenModels) {
+            moveToOtherModelRequested(iconItem.favoriteId);
+        } else if (event.key === Qt.Key_Up || event.key === Qt.Key_Left) {
+            favoritesModel.moveRow(iconItem.itemIndex, Math.max(iconItem.itemIndex - 1, 0))
+        } else if (event.key === Qt.Key_Down || event.key === Qt.Key_Right) {
+            favoritesModel.moveRow(iconItem.itemIndex, Math.max(iconItem.itemIndex + 1))
         }
-
-        case Qt.Key_Down: {
-            if (iconItem.isPopupItem && iconItem.itemIndex === iconItem.ListView.view.count - 1 && Plasmoid.location === PlasmaCore.Types.BottomEdge) {
-                iconItem.moveToOtherModelRequested(iconItem.favoriteId);
-                break;
-            } else if (!iconItem.isPopupItem && Plasmoid.location === PlasmaCore.Types.TopEdge) {
-                iconItem.moveToOtherModelRequested(iconItem.favoriteId);
-                break;
-            }
-
-            increaseIndex();
-            break;
-        }
-
-        case Qt.Key_Left: {
-            if (iconItem.isPopupItem && Plasmoid.location === PlasmaCore.Types.LeftEdge) {
-                iconItem.moveToOtherModelRequested(iconItem.favoriteId);
-                break;
-            } else if (!iconItem.isPopupItem && Plasmoid.location === PlasmaCore.Types.RightEdge) {
-                iconItem.moveToOtherModelRequested(iconItem.favoriteId);
-                break;
-            }
-
-            decreaseIndex();
-            break;
-        }
-        case Qt.Key_Right: {
-            if (iconItem.isPopupItem && Plasmoid.location === PlasmaCore.Types.RightEdge) {
-                iconItem.moveToOtherModelRequested(iconItem.favoriteId);
-                break;
-            } else if (!iconItem.isPopupItem && Plasmoid.location === PlasmaCore.Types.LeftEdge) {
-                iconItem.moveToOtherModelRequested(iconItem.favoriteId);
-                break;
-            }
-
-            increaseIndex();
-            break;
-        }
-        default:
-            return;
-        }
-
-        event.accepted = true;
-        // END Arrow keys
     }
 
     DragHandler {
@@ -162,37 +131,6 @@ PlasmaComponents3.ItemDelegate {
             // needs callLater or the menu closes immediately
             ContextMenu.parentDelegate = iconItem
             Qt.callLater(() => ContextMenu.open(point.pressPosition.x, point.pressPosition.y))
-        }
-    }
-
-    function removeLauncher()
-    {
-        favoritesModel.removeFavorite(favoriteId);
-    }
-
-    function decreaseIndex() {
-        const newIndex = iconItem.itemIndex - 1;
-        if (newIndex < 0) {
-            return;
-        }
-        favoritesModel.moveRow(iconItem.itemIndex, newIndex)
-        if (iconItem.isPopupItem) {
-            iconItem.ListView.view.currentIndex = newIndex;
-        } else {
-            iconItem.GridView.view.currentIndex = newIndex;
-        }
-    }
-
-    function increaseIndex() {
-        const newIndex = iconItem.itemIndex + 1;
-        if (newIndex === favoritesModel.count) {
-            return;
-        }
-        favoritesModel.moveRow(iconItem.itemIndex, newIndex)
-        if (iconItem.isPopupItem) {
-            iconItem.ListView.view.currentIndex = newIndex;
-        } else {
-            iconItem.GridView.view.currentIndex = newIndex;
         }
     }
 

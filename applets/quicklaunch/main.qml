@@ -140,7 +140,8 @@ PlasmoidItem {
                     popup.visible = true;
                     popupModel.addFavorite(id)
                     widgetModel.removeFavorite(id)
-                    (popup.mainItem as Popup).listView.currentIndex = popupModel.count -1
+                    const popupMainItem = popup.mainItem as Popup
+                    popupMainItem.listView.currentIndex = popupModel.count -1
                 }
             }
 
