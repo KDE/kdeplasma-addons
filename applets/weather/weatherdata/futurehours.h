@@ -119,6 +119,8 @@ class PLASMAWEATHERDATA_EXPORT FutureHoursPoints : public QAbstractTableModel
     Q_PROPERTY(int totalDays READ totalDays CONSTANT)
     Q_PROPERTY(QDateTime minDate READ minDate CONSTANT)
     Q_PROPERTY(QDateTime maxDate READ maxDate CONSTANT)
+    Q_PROPERTY(QDateTime firstDayDate READ firstDayDate CONSTANT)
+    Q_PROPERTY(QDateTime lastDayDate READ lastDayDate CONSTANT)
     Q_PROPERTY(qreal minTemp READ minTemp CONSTANT)
     Q_PROPERTY(qreal maxTemp READ maxTemp CONSTANT)
 
@@ -151,6 +153,8 @@ private:
     int totalDays() const;
     QDateTime minDate() const;
     QDateTime maxDate() const;
+    QDateTime firstDayDate() const;
+    QDateTime lastDayDate() const;
     qreal minTemp() const;
     qreal maxTemp() const;
 

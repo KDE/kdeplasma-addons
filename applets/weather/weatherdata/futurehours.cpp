@@ -186,6 +186,20 @@ QDateTime FutureHoursPoints::maxDate() const
     return {};
 }
 
+QDateTime FutureHoursPoints::firstDayDate() const
+{
+    auto date = minDate();
+    date.setTime(QTime(0, 0));
+    return date;
+}
+
+QDateTime FutureHoursPoints::lastDayDate() const
+{
+    auto date = maxDate();
+    date.setTime(QTime(0, 0));
+    return date;
+}
+
 qreal FutureHoursPoints::minTemp() const
 {
     return m_minTemp;

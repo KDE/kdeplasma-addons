@@ -153,25 +153,17 @@ ColumnLayout {
 
                 metaData: root.metaData
 
-                minDate: {
-                    if (!root.futureHoursPoints?.minDate) {
-                        return new Date();
-                    }
-
-                    const date = new Date(root.futureHoursPoints.minDate);
-                    date.setHours(0);
-                    return date;
-                }
+                minDate: root.futureHoursPoints?.firstDayDate ?? new Date()
 
                 // Use the end of the last day rather than futureHoursPoints.maxDate so each page displays a full day.
                 // This also preserves the layout of the graph.
                 maxDate: {
-                    if (!root.futureHoursPoints?.maxDate) {
+                    if (!root.futureHoursPoints?.lastDayDate) {
                         return new Date();
                     }
 
-                    const maxDate = new Date(root.futureHoursPoints.maxDate);
-                    maxDate.setHours(24);
+                    const maxDate = root.futureHoursPoints.lastDayDate;
+                    maxDate.setHours(maxDate.getHours() + 24);
 
                     // The UTC offset can change between minDate and maxDate due to daylight
                     // saving time. Compensate for this difference to keep the graph's date
