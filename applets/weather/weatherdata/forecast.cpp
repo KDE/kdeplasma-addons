@@ -127,7 +127,7 @@ void Forecast::setLastObservation(const LastObservation &lastObservation)
 
 void Forecast::setFutureDays(std::shared_ptr<FutureDays> futureDays)
 {
-    if (futureDays->columnCount()) {
+    if (futureDays->rowCount()) {
         m_futureDays = futureDays;
         m_futureDaysPoints = std::make_shared<FutureDaysPoints>(futureDays);
     }

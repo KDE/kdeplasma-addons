@@ -646,8 +646,8 @@ bool UKMETIon::readForecast(const QJsonDocument &doc)
             continue;
         }
 
-        FutureDayForecast futureDayForecast(forecastTimestamp);
-        FutureForecast futureForecast;
+        FutureForecast futureForecast(forecastTimestamp);
+
         const auto condition = report[u"weatherTypeText"_s].toString().toLower();
         if (!condition.isEmpty()) {
             futureForecast.setCondition(i18nc("weather forecast", condition.toUtf8().data()));
@@ -664,9 +664,7 @@ bool UKMETIon::readForecast(const QJsonDocument &doc)
             futureForecast.setConditionProbability(precipitationProbability);
         }
 
-        futureDayForecast.setDaytime(futureForecast);
-
-        futureDays->addDay(futureDayForecast);
+        futureDays->addDay(futureForecast);
 
         isNight = false; // Just use it on the first report
         ++day;
