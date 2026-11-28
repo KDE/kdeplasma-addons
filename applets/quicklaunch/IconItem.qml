@@ -10,7 +10,6 @@ import org.kde.plasma.core as PlasmaCore
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents3
 import org.kde.plasma.plasmoid
-import org.kde.plasma.extras as PlasmaExtras
 import org.kde.plasma.private.kicker as Kicker
 
 PlasmaComponents3.ItemDelegate {
@@ -68,7 +67,8 @@ PlasmaComponents3.ItemDelegate {
             action.trigger();
             break;
         case Qt.Key_Menu:
-            contextMenu.open(0,0);
+            ContextMenu.parentDelegate = iconItem
+            ContextMenu.open(0,0);
             event.accepted = true;
             break;
         case Qt.Key_Backspace:
@@ -160,7 +160,8 @@ PlasmaComponents3.ItemDelegate {
         acceptedButtons: Qt.RightButton
         onPressedChanged: if (pressed) {
             // needs callLater or the menu closes immediately
-            Qt.callLater(() => contextMenu.open(point.pressPosition.x, point.pressPosition.y))
+            ContextMenu.parentDelegate = iconItem
+            Qt.callLater(() => ContextMenu.open(point.pressPosition.x, point.pressPosition.y))
         }
     }
 
@@ -201,64 +202,5 @@ PlasmaComponents3.ItemDelegate {
         mainText: iconItem.text ?? ""
         subText: iconItem.description ?? ""
         icon: iconItem.icon.name
-    }
-
-    PlasmaExtras.Menu {
-        id: contextMenu
-
-        visualParent: iconItem
-
-        property Instantiator _children: Instantiator {
-            id: instantiator
-
-            model: iconItem.actionList
-            delegate: PlasmaExtras.MenuItem {
-                required property var model // can't be more specific, model may not provide them
-
-                text      : model.text ?? ""
-                enabled   : model.type !== "title" && (model.enabled ?? true)
-                separator : model.type === "separator"
-                section   : model.type === "title"
-                icon      : model.icon ?? null
-                checkable : model.checkable ?? false
-                checked   : model.checked ?? false
-
-                onClicked: {
-                    iconItem.favoritesModel.trigger(iconItem.index, model.actionId, model.actionArgument);
-                }
-            }
-
-            onObjectAdded: (index, object) => contextMenu.addMenuItem(object, jumpListSeparator)
-            onObjectRemoved: (index, object) => contextMenu.removeMenuItem(object)
-        }
-
-        PlasmaExtras.MenuItem {
-            id: jumpListSeparator
-            separator: true
-        }
-
-        PlasmaExtras.MenuItem {
-            text: i18nc("@action:inmenu", "Add Launcher…")
-            icon: "list-add"
-            onClicked: iconItem.launcherDialogRequested()
-        }
-
-        PlasmaExtras.MenuItem {
-            text: i18nc("@action:inmenu", "Remove Launcher")
-            icon: "list-remove"
-            onClicked: iconItem.removeLauncher()
-        }
-
-        PlasmaExtras.MenuItem {
-            separator: true
-        }
-
-        PlasmaExtras.MenuItem {
-            action: Plasmoid.internalAction("configure")
-        }
-
-        PlasmaExtras.MenuItem {
-            action: Plasmoid.internalAction("remove")
-        }
     }
 }
