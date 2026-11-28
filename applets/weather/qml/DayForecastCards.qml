@@ -20,8 +20,6 @@ ListView {
     property var metaData: null
     property var futureDays: null
 
-    snapMode: ListView.SnapToItem
-
     interactive: false
 
     model: futureDays

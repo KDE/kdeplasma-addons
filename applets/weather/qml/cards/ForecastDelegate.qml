@@ -18,6 +18,8 @@ Rectangle {
 
     property var metaData: null
 
+    required property int index
+
     required property bool hasProbability
     required property string timeFormat
     required property int displayTemperatureUnit
@@ -38,21 +40,42 @@ Rectangle {
     visible: {
         const hasConditionIcon = !!conditionIcon && conditionIcon !== "" && conditionIcon !== "weather-none-available";
         const hasCondition = !!condition && condition !== "";
+        const hasGeneralTemp = !isNaN(generalTemp);
         const hasHighTemp = !isNaN(highTemp);
         const hasLowTemp = !isNaN(lowTemp);
         const hasConditionProbability = !isNaN(conditionProbability);
 
-        return hasConditionIcon || hasCondition || hasHighTemp || hasLowTemp || hasConditionProbability;
+        return hasConditionIcon || hasCondition || hasGeneralTemp || hasHighTemp || hasLowTemp || hasConditionProbability;
     }
 
-    color: "transparent"
+    color: highlightColor(0.15)
+    border.color: highlightColor(1)
+
     radius: Kirigami.Units.cornerRadius
 
     // calculate manually instead of dayDelegate.imlicitHeight so all delegates have the same height regardless of the available data
-    implicitHeight: Kirigami.Units.iconSizes.medium + labelFontMetrics.height * (showTimeHeader ? 2 : 1) + labelFontMetrics.height * (hasProbability ? 1 : 0) + minimalSpacing * (showTimeHeader ? 3 : 2) + verticalPadding
+    implicitHeight: {
+        const contentHeight = Kirigami.Units.iconSizes.medium + labelFontMetrics.height * (showTimeHeader ? 2 : 1) + labelFontMetrics.height * (hasProbability ? 1 : 0);
+
+        const spacingCount = 1 + (showTimeHeader ? 1 : 0) + (hasProbability ? 1 : 0);
+
+        return contentHeight + minimalSpacing * spacingCount + verticalPadding;
+    }
 
     // equalize the vertical spacing and the horizontal spacing for the default System Tray popup size with slider
     implicitWidth: Kirigami.Units.iconSizes.large + 3
+
+    function highlightColor(opacity) {
+        if (ListView.isCurrentItem) {
+            return Qt.alpha(Kirigami.Theme.highlightColor, opacity);
+        }
+
+        if (delegateHoverHandler.hovered) {
+            return Qt.alpha(Kirigami.Theme.hoverColor, opacity);
+        }
+
+        return "transparent";
+    }
 
     TextMetrics {
         id: labelFontMetrics
@@ -137,6 +160,17 @@ Rectangle {
             textFormat: Text.PlainText
             visible: root.hasProbability
             opacity: 0.75
+        }
+    }
+
+    HoverHandler {
+        id: delegateHoverHandler
+    }
+
+    TapHandler {
+        id: delegateTapHandler
+        onTapped: {
+            root.ListView.view.currentIndex = root.index;
         }
     }
 }
