@@ -120,6 +120,14 @@ Kirigami.ScrollablePage {
 
                 invalidUnit: root.invalidUnit
                 displayTemperatureUnit: root.displayTemperatureUnit
+
+                onCurrentIndexChanged: {
+                    if (!hourlyGraphLoader.item) {
+                        return;
+                    }
+
+                    hourlyGraphLoader.item.scrollToIndex(currentIndex);
+                }
             }
         }
 
