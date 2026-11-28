@@ -738,8 +738,7 @@ void UKMETIon::updateWeather()
 
     int day = 0;
     for (const WeatherData::ForecastInfo &forecast : std::as_const(m_weatherData->forecasts)) {
-        FutureDayForecast futureDayForecast(forecast.period);
-        FutureForecast futureForecast;
+        FutureForecast futureForecast(forecast.period);
         futureForecast.setConditionIcon(forecast.iconName);
         futureForecast.setCondition(i18nc("weather forecast", forecast.summary.toUtf8().data()));
         if (!qIsNaN(forecast.tempHigh)) {
@@ -751,9 +750,7 @@ void UKMETIon::updateWeather()
         futureForecast.setConditionProbability(forecast.precipitationPct);
         ++day;
 
-        futureDayForecast.setDaytime(futureForecast);
-
-        futureDays->addDay(futureDayForecast);
+        futureDays->addDay(futureForecast);
         // Limit the forecast days to 7 days (the applet is not ready for more)
         if (day >= 7) {
             break;

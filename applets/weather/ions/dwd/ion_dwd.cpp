@@ -446,9 +446,7 @@ bool DWDIon::parseForecastData(const QByteArray &data)
         QMap dayMap = day.toMap();
         QString period = dayMap[u"dayDate"_s].toString();
 
-        FutureDayForecast futureDayForecast(QDateTime::fromString(period, u"yyyy-MM-dd"_s));
-
-        FutureForecast futureForecast;
+        FutureForecast futureForecast(QDateTime::fromString(period, u"yyyy-MM-dd"_s));
 
         const auto tempHigh = parseNumber(dayMap[u"temperatureMax"_s]);
         if (tempHigh.has_value()) {
@@ -484,8 +482,7 @@ bool DWDIon::parseForecastData(const QByteArray &data)
             }
         }
 
-        futureDayForecast.setDaytime(futureForecast);
-        futureDays->addDay(futureDayForecast);
+        futureDays->addDay(futureForecast);
 
         dayNumber++;
         // Only get the next 7 days (including today)

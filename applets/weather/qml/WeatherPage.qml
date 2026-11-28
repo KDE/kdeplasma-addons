@@ -47,6 +47,7 @@ Kirigami.ScrollablePage {
     leftPadding: Kirigami.Units.smallSpacing
 
     readonly property bool hasHourlyForecast: !!futureHours && futureHours.hoursNumber > 0 && !!futureHoursPoints
+    readonly property bool hasDaysForecast: !!futureDays && futureDays.daysNumber > 0 && !!futureDaysPoints
 
     ColumnLayout {
         id: hourlyLayout
@@ -105,16 +106,21 @@ Kirigami.ScrollablePage {
             }
         }
 
-        DayForecastCards {
-            id: daysCards
-
+        Loader {
+            id: dayCardsLoader
             Layout.fillWidth: true
+            visible: status == Loader.Ready
+            active: root.hasDaysForecast
+            sourceComponent: DayForecastCards {
 
-            futureDays: root.futureDays
-            metaData: root.metaData
+                Layout.fillWidth: true
 
-            invalidUnit: root.invalidUnit
-            displayTemperatureUnit: root.displayTemperatureUnit
+                futureDays: root.futureDays
+                metaData: root.metaData
+
+                invalidUnit: root.invalidUnit
+                displayTemperatureUnit: root.displayTemperatureUnit
+            }
         }
 
         Kirigami.UrlButton {

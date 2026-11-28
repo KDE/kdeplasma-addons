@@ -21,9 +21,10 @@
 class PLASMAWEATHERDATA_EXPORT FutureForecast
 {
 public:
-    explicit FutureForecast();
+    explicit FutureForecast(const QDateTime &timestamp);
     ~FutureForecast();
 
+    QDateTime timestamp() const;
     std::optional<QString> conditionIcon() const;
     std::optional<QString> condition() const;
     std::optional<qreal> highTemp() const;
@@ -39,37 +40,13 @@ public:
     void setConditionProbability(qreal conditionProbability);
 
 private:
+    QDateTime m_timestamp;
     std::optional<QString> m_conditionIcon;
     std::optional<QString> m_condition;
     std::optional<qreal> m_highTemp;
     std::optional<qreal> m_lowTemp;
     std::optional<qreal> m_generalTemp;
     std::optional<qreal> m_conditionProbability;
-};
-
-/*!
- * \class FutureDayForecast
- *
- * \brief Data about full day
- */
-class PLASMAWEATHERDATA_EXPORT FutureDayForecast
-{
-public:
-    explicit FutureDayForecast(const QDateTime &timestamp);
-    ~FutureDayForecast();
-
-    QDateTime timestamp() const;
-
-    std::optional<FutureForecast> daytime() const;
-    std::optional<FutureForecast> night() const;
-
-    void setDaytime(const FutureForecast &daytime);
-    void setNight(const FutureForecast &night);
-
-private:
-    QDateTime m_timestamp;
-    std::optional<FutureForecast> m_daytime;
-    std::optional<FutureForecast> m_night;
 };
 
 /*!
@@ -86,15 +63,13 @@ private:
  * generalTemp: number of general temperature (use if separate low and high temp is not present) (using general unit).
  * conditionProbability: chance of conditions to happen, optional
  */
-class PLASMAWEATHERDATA_EXPORT FutureDays : public QAbstractTableModel
+class PLASMAWEATHERDATA_EXPORT FutureDays : public QAbstractListModel
 {
     Q_OBJECT
     QML_ANONYMOUS
 
     Q_PROPERTY(QString firstDayIcon READ firstDayIcon CONSTANT)
-    Q_PROPERTY(bool isNightPresent READ isNightPresent CONSTANT)
     Q_PROPERTY(bool hasProbability READ hasProbability CONSTANT)
-    Q_PROPERTY(bool firstDayExist READ firstDayExist CONSTANT)
     Q_PROPERTY(int daysNumber READ daysNumber CONSTANT)
 
 public:
@@ -111,43 +86,27 @@ public:
 
     Q_ENUM(NextDaysModels)
 
-    enum Columns {
-        Day = 0,
-        Night,
-    };
-
-    Q_ENUM(Columns)
-
     explicit FutureDays(QObject *parent = nullptr);
     ~FutureDays() override;
 
-    void addDay(const FutureDayForecast &forecast);
+    void addDay(const FutureForecast &forecast);
 
-    void addDays(const QList<FutureDayForecast> &forecasts);
+    void addDays(const QList<FutureForecast> &forecasts);
 
     int rowCount(const QModelIndex &parent = QModelIndex()) const override;
-    int columnCount(const QModelIndex &parent = QModelIndex()) const override;
-    QVariant headerData(int section, Qt::Orientation orientation, int role) const override;
     QVariant data(const QModelIndex &index, int role) const override;
     QHash<int, QByteArray> roleNames() const override;
 
-    bool isNightPresent() const;
     bool hasProbability() const;
     int daysNumber() const;
 
 private:
     QString firstDayIcon() const;
-    bool firstDayExist() const;
 
 private:
-    QList<FutureDayForecast> m_nextDays;
+    QList<FutureForecast> m_nextDays;
 
-    bool m_isNightPresent;
     bool m_hasProbability;
-    bool m_firstDayExist;
-    int m_daysNumber;
-
-    int m_totalRows;
 };
 
 struct FutureDaysForeign {
@@ -190,12 +149,7 @@ public:
 
     QVariant data(const QModelIndex &index, int role) const override;
 
-    Q_INVOKABLE QVariant displayTemperature(int dayIndex, RowsData row) const;
-    Q_INVOKABLE QVariant displayConditionProbability(int dayIndex) const;
-
 private:
-    QVariant aggregatedValue(int dayIndex, RowsData row) const;
-
     bool hasProbability() const;
     bool highLowTempPresent() const;
     QDateTime minDate() const;

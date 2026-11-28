@@ -1511,7 +1511,7 @@ QDateTime EnvCanadaIon::dateTimeForForecastPeriod(const QString &periodName, con
 
 FutureForecast EnvCanadaIon::forecastInfoToFutureForecast(const std::shared_ptr<WeatherData::DayForecastInfo> &info)
 {
-    FutureForecast futureForecast;
+    FutureForecast futureForecast(info->forecastTimestamp);
 
     futureForecast.setConditionIcon(info->iconName);
     if (info->shortForecast.isEmpty()) {
@@ -1528,6 +1528,54 @@ FutureForecast EnvCanadaIon::forecastInfoToFutureForecast(const std::shared_ptr<
     }
 
     return futureForecast;
+}
+
+std::optional<qreal> EnvCanadaIon::meanValue(const std::optional<qreal> &dayValue, const std::optional<qreal> &nightValue)
+{
+    if (dayValue && nightValue) {
+        return (*dayValue + *nightValue) / 2.0;
+    }
+
+    return dayValue ? dayValue : nightValue;
+}
+
+FutureForecast EnvCanadaIon::combineForecasts(const FutureForecast &dayForecast, const std::optional<FutureForecast> &nightForecast)
+{
+    FutureForecast forecast(dayForecast.timestamp());
+
+    // Use the daytime condition and icon.
+    if (dayForecast.condition()) {
+        forecast.setCondition(*dayForecast.condition());
+    }
+
+    if (dayForecast.conditionIcon()) {
+        forecast.setConditionIcon(*dayForecast.conditionIcon());
+    }
+
+    // Average numeric values when both forecasts provide them.
+    // If only one forecast provides a value, use that value.
+    const auto highTemp = meanValue(dayForecast.highTemp(), nightForecast ? nightForecast->highTemp() : std::nullopt);
+    if (highTemp) {
+        forecast.setHighTemp(*highTemp);
+    }
+
+    const auto lowTemp = meanValue(dayForecast.lowTemp(), nightForecast ? nightForecast->lowTemp() : std::nullopt);
+    if (lowTemp) {
+        forecast.setLowTemp(*lowTemp);
+    }
+
+    const auto generalTemp = meanValue(dayForecast.generalTemp(), nightForecast ? nightForecast->generalTemp() : std::nullopt);
+    if (generalTemp) {
+        forecast.setGeneralTemp(*generalTemp);
+    }
+
+    const auto conditionProbability = meanValue(dayForecast.conditionProbability(), nightForecast ? nightForecast->conditionProbability() : std::nullopt);
+
+    if (conditionProbability) {
+        forecast.setConditionProbability(*conditionProbability);
+    }
+
+    return forecast;
 }
 
 void EnvCanadaIon::updateWeather()
@@ -1716,56 +1764,34 @@ void EnvCanadaIon::updateWeather()
             next = forecasts[i + 1];
         }
 
-        // The first two forecasts are named "Today" and "Tonight". It's possible that "Today" is omitted.
-        // If the first day is a "Today" forecast add it to a full day forecast
+        std::optional<FutureForecast> nightForecast;
+
+        // The first two forecasts are named "Today" and "Tonight".
+        // It's possible that "Today" is omitted.
         if (current->forecastPeriod == QStringLiteral("Today")) {
-            // if the second day is a "Tonight" forecast add it too
+            // If the second forecast is "Tonight", combine them.
             if (next && next->forecastPeriod == QStringLiteral("Tonight")) {
-                FutureDayForecast futureDayForecast(current->forecastTimestamp);
-                futureDayForecast.setDaytime(forecastInfoToFutureForecast(current));
-                futureDayForecast.setNight(forecastInfoToFutureForecast(next));
-                futureDays->addDay(futureDayForecast);
+                nightForecast = forecastInfoToFutureForecast(next);
                 ++i;
-            } else {
-                // else just create a full day forecast only with a "Today" forecast
-                FutureDayForecast futureDayForecast(current->forecastTimestamp);
-                futureDayForecast.setDaytime(forecastInfoToFutureForecast(current));
-                futureDays->addDay(futureDayForecast);
             }
-            // if the forecast starts with night then create a full day forecast only with "Tonight"
-        } else if (current->forecastPeriod == QStringLiteral("Tonight")) {
-            FutureDayForecast futureDayForecast(current->forecastTimestamp);
-            futureDayForecast.setNight(forecastInfoToFutureForecast(current));
-            futureDays->addDay(futureDayForecast);
-        } else {
-            // Then check for next days. Next days are named according to the week days, but with exception
-            // that in the night forecasts added "night" at the end of the name.
-            // check if the forecast is a daytime forecast
+        } else if (current->forecastPeriod != QStringLiteral("Tonight")) {
+            // Next days are named according to weekdays, with "night"
+            // appended to the name of nighttime forecasts.
             if (!current->forecastPeriod.contains(QStringLiteral("night"))) {
-                // if yes then check the next forecast for night
+                // Check whether the next forecast is the matching nighttime forecast.
                 if (next && next->forecastPeriod.contains(QStringLiteral("night")) && next->forecastPeriod.contains(current->forecastPeriod)) {
-                    // if the next forecast is a night forecast then create full day forecast with day and night forecasts accordingly
-                    FutureDayForecast futureDayForecast(current->forecastTimestamp);
-                    futureDayForecast.setDaytime(forecastInfoToFutureForecast(current));
-                    futureDayForecast.setNight(forecastInfoToFutureForecast(next));
-                    futureDays->addDay(futureDayForecast);
+                    nightForecast = forecastInfoToFutureForecast(next);
                     ++i;
-                } else {
-                    // if the next forecast is not a night forecast then add only the daytime forecast
-                    FutureDayForecast futureDayForecast(current->forecastTimestamp);
-                    futureDayForecast.setDaytime(forecastInfoToFutureForecast(current));
-                    futureDays->addDay(futureDayForecast);
                 }
-            } else {
-                // if no then create a full day forecast just with the night forecast
-                FutureDayForecast futureDayForecast(current->forecastTimestamp);
-                futureDayForecast.setNight(forecastInfoToFutureForecast(current));
-                futureDays->addDay(futureDayForecast);
             }
         }
+
+        const FutureForecast dayForecast = forecastInfoToFutureForecast(current);
+
+        futureDays->addDay(combineForecasts(dayForecast, nightForecast));
     }
 
-    qCDebug(WEATHER::ION::ENVCAN) << "Day forecasts added. Total: " << futureDays->columnCount();
+    qCDebug(WEATHER::ION::ENVCAN) << "Day forecasts added. Total: " << futureDays->rowCount();
 
     forecast->setFutureDays(futureDays);
 

@@ -175,6 +175,8 @@ private:
     // helper functions used to update forecast days in updateWeather
     FutureForecast forecastInfoToFutureForecast(const std::shared_ptr<WeatherData::DayForecastInfo> &info);
     QDateTime dateTimeForForecastPeriod(const QString &periodName, const QDate &issueDate) const;
+    std::optional<qreal> meanValue(const std::optional<qreal> &dayValue, const std::optional<qreal> &nightValue);
+    FutureForecast combineForecasts(const FutureForecast &dayForecast, const std::optional<FutureForecast> &nightForecast);
 
     ConditionIcons conditionIconFromCode(int code) const;
     ConditionIcons forecastIconFromCode(int code) const;

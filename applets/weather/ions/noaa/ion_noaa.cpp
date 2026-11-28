@@ -514,9 +514,8 @@ void NOAAIon::updateWeather()
     // Daily forecasts
     const auto &forecasts = m_weatherData->dayForecasts;
 
-    // forecasts is a list with mixed day and night forecasts. Convert them to
-    // FutureDays which have day and night spit.
     int dayPosition = 0;
+
     while (dayPosition < forecasts.size()) {
         const auto &current = forecasts[dayPosition];
 
@@ -526,67 +525,81 @@ void NOAAIon::updateWeather()
             break;
         }
 
-        FutureDayForecast futureDayForecast(current.timestamp);
+        const auto *dayForecast = current.isDayTime ? &current : nullptr;
+        const auto *nightForecast = current.isDayTime ? nullptr : &current;
 
-        if (current.isDayTime) {
-            // Valid daytime
-            ConditionIcons icon = getConditionIcon(current.summary.toLower(), current.isDayTime);
-            QString iconName = getWeatherIcon(icon);
-            FutureForecast futureDaytimeForecast;
-            futureDaytimeForecast.setConditionIcon(iconName);
-            futureDaytimeForecast.setCondition(i18nForecast(current.summary));
-            if (!qIsNaN(current.temp)) {
-                futureDaytimeForecast.setGeneralTemp(current.temp);
-            }
-            futureDaytimeForecast.setConditionProbability(current.precipitation);
+        ++dayPosition;
 
-            futureDayForecast.setDaytime(futureDaytimeForecast);
+        // Check the next forecast for a daytime/nighttime forecast of the same day.
+        if (dayPosition < forecasts.size()) {
+            const auto &next = forecasts[dayPosition];
 
-            ++dayPosition;
-
-            // Check the next forecast for a valid night with the same day
-            if (dayPosition < forecasts.size()) {
-                const auto &next = forecasts[dayPosition];
-
-                // if the next forecast is an empty forecast then so skip
-                // remaining days since their forecast data is probably unavailable.
-                if (next.summary.isEmpty()) {
-                    futureDays->addDay(futureDayForecast);
-                    break;
+            if (next.summary.isEmpty()) {
+                // The current forecast is still valid, even if the next one is not.
+                // Stop processing after adding the current day.
+            } else if (next.isDayTime != current.isDayTime && next.timestamp.date() == current.timestamp.date()) {
+                if (next.isDayTime) {
+                    dayForecast = &next;
+                } else {
+                    nightForecast = &next;
                 }
 
-                // if we have day and night forecasts of the same month day then add it to the full day forecast
-                if (!next.isDayTime && next.timestamp.date().day() == current.timestamp.date().day()) {
-                    ConditionIcons icon = getConditionIcon(next.summary.toLower(), next.isDayTime);
-                    QString iconName = getWeatherIcon(icon);
-                    FutureForecast futureNightForecast;
-                    futureNightForecast.setConditionIcon(iconName);
-                    futureNightForecast.setCondition(i18nForecast(next.summary));
-                    if (!qIsNaN(current.temp)) {
-                        futureNightForecast.setGeneralTemp(current.temp);
-                    }
-                    futureNightForecast.setConditionProbability(next.precipitation);
-                    futureDayForecast.setNight(futureNightForecast);
-                    ++dayPosition;
-                }
+                ++dayPosition;
             }
-        } else {
-            // Valid night forecast without a paired daytime
-            ConditionIcons icon = getConditionIcon(current.summary.toLower(), current.isDayTime);
-            QString iconName = getWeatherIcon(icon);
-            FutureForecast futureNightForecast;
-            futureNightForecast.setConditionIcon(iconName);
-            futureNightForecast.setCondition(i18nForecast(current.summary));
-            if (!qIsNaN(current.temp)) {
-                futureNightForecast.setGeneralTemp(current.temp);
-            }
-            futureNightForecast.setConditionProbability(current.precipitation);
-
-            futureDayForecast.setNight(futureNightForecast);
-            ++dayPosition;
         }
 
-        futureDays->addDay(futureDayForecast);
+        FutureForecast futureForecast(current.timestamp);
+
+        // Prefer the daytime condition, falling back to nighttime.
+        const auto *conditionForecast = dayForecast;
+        if (!conditionForecast || conditionForecast->summary.isEmpty()) {
+            conditionForecast = nightForecast;
+        }
+
+        if (conditionForecast && !conditionForecast->summary.isEmpty()) {
+            const ConditionIcons icon = getConditionIcon(conditionForecast->summary.toLower(), conditionForecast->isDayTime);
+            futureForecast.setConditionIcon(getWeatherIcon(icon));
+            futureForecast.setCondition(i18nForecast(conditionForecast->summary));
+        }
+
+        // Average daytime and nighttime values, ignoring unavailable values.
+        auto averageValues = [](double dayValue, double nightValue) -> std::optional<double> {
+            const bool hasDayValue = !qIsNaN(dayValue);
+            const bool hasNightValue = !qIsNaN(nightValue);
+
+            if (hasDayValue && hasNightValue) {
+                return (dayValue + nightValue) / 2.0;
+            }
+
+            if (hasDayValue) {
+                return dayValue;
+            }
+
+            if (hasNightValue) {
+                return nightValue;
+            }
+
+            return std::nullopt;
+        };
+
+        const auto temperature = averageValues(dayForecast ? dayForecast->temp : qQNaN(), nightForecast ? nightForecast->temp : qQNaN());
+
+        if (temperature) {
+            futureForecast.setGeneralTemp(*temperature);
+        }
+
+        const auto precipitation = averageValues(dayForecast ? dayForecast->precipitation : qQNaN(), nightForecast ? nightForecast->precipitation : qQNaN());
+
+        if (precipitation) {
+            futureForecast.setConditionProbability(*precipitation);
+        }
+
+        futureDays->addDay(futureForecast);
+
+        // If the next forecast was unavailable, stop processing.
+        if (dayPosition < forecasts.size() && forecasts[dayPosition].summary.isEmpty()) {
+            break;
+        }
     }
 
     returnForecast->setFutureDays(futureDays);
