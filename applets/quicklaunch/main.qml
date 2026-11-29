@@ -163,6 +163,8 @@ PlasmoidItem {
             id: popup
             hideOnWindowDeactivate: true
             visualParent: root.vertical ? popupArrow : root
+            floating: Plasmoid.location === PlasmaCore.Types.Floating
+
             popupDirection: switch (Plasmoid.location) {
                 case PlasmaCore.Types.TopEdge:
                     return Qt.BottomEdge
@@ -170,8 +172,10 @@ PlasmoidItem {
                     return Qt.RightEdge
                 case PlasmaCore.Types.RightEdge:
                     return Qt.LeftEdge
-                default:
+                case PlasmaCore.Types.BottomEdge:
                     return Qt.TopEdge
+                default: // on desktop
+                    return root.vertical ? Qt.RightEdge : Qt.TopEdge
             }
             margin: (Plasmoid.containmentDisplayHints & PlasmaCore.Types.ContainmentPrefersFloatingApplets) ? Kirigami.Units.largeSpacing : 0
 
@@ -221,7 +225,9 @@ PlasmoidItem {
 
             TapHandler {
                 id: tapHandler
-                onTapped: popup.visible = !popup.visible
+                property bool wasOpen
+                onPressedChanged: wasOpen = popup.visible
+                onTapped: popup.visible = !wasOpen
             }
 
             Kirigami.Icon {
