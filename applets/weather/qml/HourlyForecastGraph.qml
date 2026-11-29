@@ -223,6 +223,18 @@ ColumnLayout {
                 pointsModel: root.futureHoursPoints
             }
 
+            ForecastEmptyPlaceholder {
+                id: emptyPlaceholder
+                anchors.centerIn: forecastGraph
+                anchors.verticalCenterOffset: forecastLine.timestampLabelHeight
+                visible: {
+                    if (!root.futureHoursPoints) {
+                        return false;
+                    }
+                    return forecastGraph.axisX.visualMin > root.futureHoursPoints.maxDate || forecastGraph.axisX.visualMax < root.futureHoursPoints.minDate;
+                }
+            }
+
             ForecastGraphLine {
                 id: forecastLine
 

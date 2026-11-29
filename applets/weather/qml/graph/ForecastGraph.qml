@@ -10,6 +10,8 @@ import QtGraphs as Graphs
 
 import org.kde.kirigami as Kirigami
 
+import org.kde.plasma.extras as PlasmaExtras
+
 Item {
     id: root
 
