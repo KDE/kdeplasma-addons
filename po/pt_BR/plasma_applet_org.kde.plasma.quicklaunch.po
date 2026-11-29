@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_org.kde.plasma.quicklaunch\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-17 13:06+0000\n"
+"POT-Creation-Date: 2026-11-28 18:25+0000\n"
 "PO-Revision-Date: 2026-11-02 07:52-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
@@ -124,7 +124,7 @@ msgctxt "@info:tooltip for expander arrow"
 msgid "Show hidden icons"
 msgstr "Mostrar ícones ocultos"
 
-#: main.qml:341
+#: main.qml:342
 #, kde-format
 msgctxt "@action"
 msgid "Add Launcher…"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-17 13:06+0000\n"
+"POT-Creation-Date: 2026-11-28 18:25+0000\n"
 "PO-Revision-Date: 2023-06-18 16:12+0200\n"
 "Last-Translator: Adrián Chaves (Gallaecio) <adrian@chaves.io>\n"
 "Language-Team: Galician <proxecto@trasno.gal>\n"
@@ -127,7 +127,7 @@ msgctxt "@info:tooltip for expander arrow"
 msgid "Show hidden icons"
 msgstr "Amosar as iconas agochadas"
 
-#: main.qml:341
+#: main.qml:342
 #, kde-format
 msgctxt "@action"
 msgid "Add Launcher…"

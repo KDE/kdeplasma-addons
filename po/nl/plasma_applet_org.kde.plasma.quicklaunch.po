@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-17 13:06+0000\n"
+"POT-Creation-Date: 2026-11-28 18:25+0000\n"
 "PO-Revision-Date: 2026-11-02 12:44+0100\n"
 "Last-Translator: freek <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
@@ -120,7 +120,7 @@ msgctxt "@info:tooltip for expander arrow"
 msgid "Show hidden icons"
 msgstr "Verborgen pictogrammen tonen"
 
-#: main.qml:341
+#: main.qml:342
 #, kde-format
 msgctxt "@action"
 msgid "Add Launcher…"
