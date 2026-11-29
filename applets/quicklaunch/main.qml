@@ -162,7 +162,7 @@ PlasmoidItem {
         PlasmaCore.AppletPopup {
             id: popup
             hideOnWindowDeactivate: true
-            visualParent: root.vertical ? popupArrow : root
+            visualParent: popupArrow
             floating: Plasmoid.location === PlasmaCore.Types.Floating
 
             popupDirection: switch (Plasmoid.location) {
@@ -227,7 +227,10 @@ PlasmoidItem {
                 id: tapHandler
                 property bool wasOpen
                 onPressedChanged: wasOpen = popup.visible
-                onTapped: popup.visible = !wasOpen
+                onTapped: {
+                    popup.visible = !wasOpen
+                    popupArrow.hideImmediately();
+                }
             }
 
             Kirigami.Icon {

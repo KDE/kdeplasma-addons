@@ -99,13 +99,3 @@ function preferredCellHeight()
 {
     return Math.floor(gridView.height / rows());
 }
-
-function popupItemWidth()
-{
-  return Math.max(root.width, Kirigami.Units.iconSizes.medium + 20 * Kirigami.Units.gridUnit);
-}
-
-function popupItemHeight()
-{
-  return Kirigami.Units.iconSizes.medium + 2 * itemPadding();
-}

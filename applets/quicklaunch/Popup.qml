@@ -6,13 +6,14 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Layouts
 
 import org.kde.plasma.extras as PlasmaExtras
 import org.kde.plasma.plasmoid
+import org.kde.kirigami as Kirigami
 import org.kde.plasma.private.kicker as Kicker
 
 import plasma.applet.org.kde.plasma.quicklaunch
-import "layout.js" as LayoutManager
 
 Item {
     id: popup
@@ -24,8 +25,13 @@ Item {
     signal launcherDialogRequested
     signal addToWidgetModelRequested(string id)
 
-    implicitWidth: LayoutManager.popupItemWidth()
-    implicitHeight: Math.max(1, listView.count) * LayoutManager.popupItemHeight()
+    implicitWidth: listView.maxDelegateImplicitWidth
+    implicitHeight: listView.contentHeight
+
+    Layout.minimumHeight: Math.min(Math.max(implicitHeight, Kirigami.Units.gridUnit), Math.round(Plasmoid.containment.screenGeometry.height * 0.9))
+    Layout.maximumHeight: Layout.minimumHeight
+    Layout.minimumWidth: Math.max(implicitWidth, Kirigami.Units.gridUnit * 10)
+    Layout.maximumWidth: Layout.minimumWidth
 
     QuickLaunchDropArea {
         id: dropArea
@@ -44,9 +50,14 @@ Item {
         interactive: true
         keyNavigationWraps: true
 
+        property real maxDelegateImplicitWidth: 0
+
         delegate: IconItem {
-            width: LayoutManager.popupItemWidth()
-            height: LayoutManager.popupItemHeight()
+            width: listView.width
+            height: implicitHeight
+
+            icon.height: Kirigami.Units.iconSizes.medium
+            icon.width: Kirigami.Units.iconSizes.medium
 
             favoritesModel: popup.favoritesModel
             isPopupItem: true
@@ -56,6 +67,7 @@ Item {
                 listView.currentIndex = popup.favoritesModel.count - 1
             }
             onLauncherDialogRequested: popup.launcherDialogRequested()
+            onImplicitWidthChanged: listView.maxDelegateImplicitWidth = Math.max(listView.maxDelegateImplicitWidth, implicitWidth)
         }
 
         highlight: PlasmaExtras.Highlight {}
