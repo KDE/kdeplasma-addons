@@ -1,16 +1,16 @@
-set_source_files_properties(ContextMenu.qml
+set_source_files_properties(qml/ContextMenu.qml
     PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
 plasma_add_applet(org.kde.plasma.quicklaunch
     QML_SOURCES
-        ConfigGeneral.qml
-        ContextMenu.qml
-        config.qml
-        IconItem.qml
-        main.qml
-        Popup.qml
-        QuickLaunchDropArea.qml
-        layout.js
+        qml/ConfigGeneral.qml
+        qml/ContextMenu.qml
+        qml/config.qml
+        qml/IconItem.qml
+        qml/main.qml
+        qml/Popup.qml
+        qml/QuickLaunchDropArea.qml
+        qml/code/layout.js
     CPP_SOURCES
         quicklaunch_p.cpp
     RESOURCES

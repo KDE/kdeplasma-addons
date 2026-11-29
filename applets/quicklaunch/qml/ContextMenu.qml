@@ -20,7 +20,7 @@ PlasmaExtras.Menu {
     property Instantiator _children: Instantiator {
         id: instantiator
 
-        model: root.parentDelegate.actionList
+        model: root.parentDelegate?.actionList ?? null
         delegate: PlasmaExtras.MenuItem {
             required property var model // can't be more specific, model may not provide them
 
@@ -63,10 +63,10 @@ PlasmaExtras.Menu {
     }
 
     PlasmaExtras.MenuItem {
-        action: root.parentDelegate.Plasmoid.internalAction("configure")
+        action: root.parentDelegate?.Plasmoid.internalAction("configure") ?? null
     }
 
     PlasmaExtras.MenuItem {
-        action: root.parentDelegate.Plasmoid.internalAction("remove")
+        action: root.parentDelegate?.Plasmoid.internalAction("remove") ?? null
     }
 }

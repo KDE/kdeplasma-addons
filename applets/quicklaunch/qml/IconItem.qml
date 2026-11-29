@@ -127,8 +127,8 @@ PlasmaComponents3.ItemDelegate {
     TapHandler {
         acceptedButtons: Qt.RightButton
         onPressedChanged: if (pressed) {
-            // needs callLater or the menu closes immediately
             ContextMenu.parentDelegate = iconItem
+            // needs callLater or the menu closes immediately
             Qt.callLater(() => ContextMenu.open(point.pressPosition.x, point.pressPosition.y))
         }
     }
