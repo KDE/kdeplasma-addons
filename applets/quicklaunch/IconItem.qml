@@ -25,8 +25,7 @@ PlasmaComponents3.ItemDelegate {
 
     required property Kicker.SimpleFavoritesModel favoritesModel
 
-    readonly property int itemIndex : index
-    property bool isPopupItem : false
+    property bool isPopupItem: false
 
     signal launcherDialogRequested()
     signal moveToOtherModelRequested(string favoriteId)
@@ -51,11 +50,11 @@ PlasmaComponents3.ItemDelegate {
 
     onActiveFocusChanged: {
         if (activeFocus && iconItem.ListView.view) {
-            iconItem.ListView.view.currentIndex = iconItem.itemIndex;
+            iconItem.ListView.view.currentIndex = iconItem.index;
         }
     }
 
-    onHoveredChanged: if (hovered && iconItem.isPopupItem) { iconItem.ListView.view.currentIndex = iconItem.itemIndex;}
+    onHoveredChanged: if (hovered && iconItem.isPopupItem) { iconItem.ListView.view.currentIndex = iconItem.index;}
 
     activeFocusOnTab: true
 
@@ -85,8 +84,8 @@ PlasmaComponents3.ItemDelegate {
         }
 
         const isPopupMoveAtEnd = isPopupItem &&
-            ((event.key === Qt.Key_Up && iconItem.itemIndex === 0) ||
-             (event.key === Qt.Key_Down && iconItem.itemIndex === favoritesModel.count -1));
+            ((event.key === Qt.Key_Up && iconItem.index === 0) ||
+             (event.key === Qt.Key_Down && iconItem.index === favoritesModel.count -1));
         const topEdge = Plasmoid.location === PlasmaCore.Types.TopEdge;
         const leftEdge = Plasmoid.location === PlasmaCore.Types.LeftEdge;
         const rightEdge = Plasmoid.location === PlasmaCore.Types.RightEdge;
@@ -105,9 +104,9 @@ PlasmaComponents3.ItemDelegate {
         if (moveBetweenModels) {
             moveToOtherModelRequested(iconItem.favoriteId);
         } else if (event.key === Qt.Key_Up || event.key === Qt.Key_Left) {
-            favoritesModel.moveRow(iconItem.itemIndex, Math.max(iconItem.itemIndex - 1, 0))
+            favoritesModel.moveRow(iconItem.index, Math.max(iconItem.index - 1, 0))
         } else if (event.key === Qt.Key_Down || event.key === Qt.Key_Right) {
-            favoritesModel.moveRow(iconItem.itemIndex, Math.max(iconItem.itemIndex + 1))
+            favoritesModel.moveRow(iconItem.index, Math.max(iconItem.index + 1))
         }
     }
 

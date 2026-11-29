@@ -22,11 +22,10 @@ PlasmoidItem {
     id: root
 
     readonly property int maxSectionCount: Plasmoid.configuration.maxSectionCount
-    readonly property bool showLauncherNames : Plasmoid.configuration.showLauncherNames
-    readonly property bool enablePopup : Plasmoid.configuration.enablePopup
-    readonly property string title : Plasmoid.formFactor == PlasmaCore.Types.Planar ? Plasmoid.configuration.title : ""
-    readonly property bool vertical : Plasmoid.formFactor == PlasmaCore.Types.Vertical || (Plasmoid.formFactor == PlasmaCore.Types.Planar && height > width)
-    readonly property bool horizontal : Plasmoid.formFactor == PlasmaCore.Types.Horizontal
+    readonly property bool showLauncherNames: Plasmoid.configuration.showLauncherNames
+    readonly property string title: Plasmoid.formFactor == PlasmaCore.Types.Planar ? Plasmoid.configuration.title : ""
+    readonly property bool vertical: Plasmoid.formFactor == PlasmaCore.Types.Vertical || (Plasmoid.formFactor == PlasmaCore.Types.Planar && height > width)
+    readonly property bool horizontal: Plasmoid.formFactor == PlasmaCore.Types.Horizontal
 
     Layout.minimumWidth: LayoutManager.minimumWidth()
     Layout.minimumHeight: LayoutManager.minimumHeight()
@@ -197,7 +196,7 @@ PlasmoidItem {
 
         PlasmaCore.ToolTipArea {
             id: popupArrow
-            visible: root.enablePopup
+            visible: Plasmoid.configuration.enablePopup
             location: Plasmoid.location
 
             anchors {

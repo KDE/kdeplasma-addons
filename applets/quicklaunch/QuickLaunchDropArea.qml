@@ -39,11 +39,11 @@ DropArea {
         if (!above || above === eventSource) {
             return
         } else if (eventSource && model.isFavorite(eventSource.model.favoriteId)) {
-            model.moveRow(eventSource.itemIndex, above.itemIndex);
+            model.moveRow(eventSource.index, above.index);
             root.internalDragIndex = eventSource.index;
             event.accept(Qt.MoveAction)
         } else {
-            model.dropPlaceholderIndex = above?.itemIndex ?? 0;
+            model.dropPlaceholderIndex = above?.index ?? 0;
             event.accept(Qt.CopyAction)
         }
     }
