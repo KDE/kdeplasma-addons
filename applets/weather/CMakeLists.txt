@@ -55,6 +55,7 @@ plasma_add_applet(org.kde.plasma.weather
         qml/graph/ForecastGraphLegend.qml
         qml/graph/ForecastGraphGrid.qml
         qml/graph/ForecastGraphSeries.qml
+        qml/graph/ForecastEmptyPlaceholder.qml
     CPP_SOURCES
         util.cpp
         abstractunitlistmodel.cpp
