@@ -13,7 +13,7 @@ import org.kde.kirigami as Kirigami
 Item {
     id: root
 
-    property var forecastSeries
+    property SeriesDefinition forecastDefinition
 
     required property int invalidUnit
     required property int displayTemperatureUnit
@@ -21,10 +21,16 @@ Item {
     required property date minDate
     required property date maxDate
 
-    property real currentPointDateX
     property int xModelRow
 
-    property var currentPointValues: ({})
+    property real currentPointDateX
+    property real currentPointValueY
+
+    property real highestPointDateX
+    property real highestPointValueY
+
+    property real lowestPointDateX
+    property real lowestPointValueY
 
     property int zoom: 1
 
@@ -34,6 +40,8 @@ Item {
     property var pointsModel: null
 
     property int currentPointIndex: -1
+    property int highestPointIndex: -1
+    property int lowestPointIndex: -1
 
     property alias marginBottom: forecastGraph.marginBottom
     property alias marginTop: forecastGraph.marginTop
@@ -52,6 +60,7 @@ Item {
         property int ySection
         property string legendText
         property var labelTextFunc
+        property var minMaxTextFunc
     }
 
     // GraphView does not clip the plot area, so it needs to be clipped here.
@@ -169,41 +178,61 @@ Item {
     }
 
     function updateSeries() {
-        for (const forecastSeries of [...forecastGraph.seriesList]) {
-            forecastGraph.removeSeries(forecastSeries);
-        }
+        forecastGraph.removeSeries(forecastDefinition);
 
         if (!root.pointsModel) {
             return;
         }
 
-        var seriesComponent = Qt.createComponent("ForecastGraphSeries.qml");
-        for (const definition of root.forecastSeries) {
-            if (!definition.visible) {
-                continue;
-            }
-
-            const series = seriesComponent.createObject(forecastGraph, {
-                seriesColor: definition.color,
-                xSection: root.xModelRow,
-                ySection: definition.ySection,
-                model: root.pointsModel,
-                selectedIndex: Qt.binding(function () {
-                    return root.currentPointIndex;
-                }),
-                graphHovered: Qt.binding(function () {
-                    return hoverHandler.hovered;
-                })
-            }) as ForecastGraphSeries;
-
-            series.pointSelected.connect((x, y) => {
-                root.currentPointDateX = x;
-                root.currentPointValues = Object.assign({}, root.currentPointValues, {
-                    [definition.name]: y
-                });
-            });
-
-            forecastGraph.addSeries(series);
+        var splineComponent = Qt.createComponent("ForecastGraphSpline.qml");
+        var areaComponent = Qt.createComponent("ForecastGraphArea.qml");
+        if (!forecastDefinition.visible) {
+            return;
         }
+
+        const splineSeries = splineComponent.createObject(forecastGraph, {
+            seriesColor: forecastDefinition.color,
+            xSection: root.xModelRow,
+            ySection: forecastDefinition.ySection,
+            model: root.pointsModel,
+            selectedIndex: Qt.binding(function () {
+                return root.currentPointIndex;
+            }),
+            graphHovered: Qt.binding(function () {
+                return hoverHandler.hovered;
+            }),
+            highestIndex: Qt.binding(function () {
+                return root.highestPointIndex;
+            }),
+            lowestIndex: Qt.binding(function () {
+                return root.lowestPointIndex;
+            })
+        }) as ForecastGraphSpline;
+
+        splineSeries.pointSelected.connect((x, y) => {
+            root.currentPointDateX = x;
+            root.currentPointValueY = y;
+        });
+
+        splineSeries.pointHighest.connect((x, y) => {
+            root.highestPointDateX = x;
+            root.highestPointValueY = y;
+        });
+
+        splineSeries.pointLowest.connect((x, y) => {
+            root.lowestPointDateX = x;
+            root.lowestPointValueY = y;
+        });
+
+        forecastGraph.addSeries(splineSeries);
+
+        const areaSeries = areaComponent.createObject(forecastGraph, {
+            seriesColor: forecastDefinition.color,
+            xSection: root.xModelRow,
+            ySection: forecastDefinition.ySection,
+            model: root.pointsModel
+        }) as ForecastGraphArea;
+
+        forecastGraph.addSeries(areaSeries);
     }
 }

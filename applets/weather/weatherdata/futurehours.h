@@ -144,6 +144,8 @@ public:
 
     Q_INVOKABLE QVariant displayTemperature(int dayIndex, RowsData row) const;
     Q_INVOKABLE QVariant displayConditionProbability(int dayIndex) const;
+    Q_INVOKABLE QVariant minValueIndexInRange(const QDateTime &min, const QDateTime &max, RowsData rowsData) const;
+    Q_INVOKABLE QVariant maxValueIndexInRange(const QDateTime &min, const QDateTime &max, RowsData rowsData) const;
 
 private:
     bool highLowTempPresent() const;
@@ -157,6 +159,8 @@ private:
     QDateTime lastDayDate() const;
     qreal minTemp() const;
     qreal maxTemp() const;
+
+    QVariant valueIndexInRange(const QDateTime &minDate, const QDateTime &maxDate, FutureHoursPoints::RowsData rowsData, bool findMaximum) const;
 
 private:
     bool m_highLowTempPresent;

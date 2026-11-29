@@ -30,9 +30,9 @@ Item {
 
     required property int currentPointIndex
     required property real currentPointDateX
-    required property var currentPointValues
+    required property var currentPointValueY
 
-    required property var seriesDefinitions
+    required property var forecastDefinition
 
     required property var formatter
 
@@ -100,144 +100,23 @@ Item {
 
         state: lineItem.x > root.width / 2 ? "leftLabels" : "rightLabels"
 
-        property real rectangleHeight: Kirigami.Units.gridUnit
+        Kirigami.Badge {
+            id: badge
 
-        function positionLabelsY() {
-            const spacing = Kirigami.Units.smallSpacing;
+            customColor: Qt.tint(Kirigami.Theme.backgroundColor, Qt.alpha(root.forecastDefinition.color, 0.15))
+            customTextColor: root.forecastDefinition.color
+            padding: 1
 
-            let labels = [];
+            visible: root.forecastDefinition.visible && !!root.forecastDefinition.labelTextFunc && text !== ""
 
-            for (const child of children) {
-                // Skip non-visual children, connections, or components
-                if (child.visible && child.hasOwnProperty("preferredY")) {
-                    labels.push(child);
-                }
-            }
+            text: root.forecastDefinition.labelTextFunc ? root.forecastDefinition.labelTextFunc(root.currentPointIndex) : ""
 
-            if (labels.length === 0)
-                return;
+            y: {
+                const graphPlaneHeight = dataLabels.height - root.graphMarginTop - root.graphMarginBottom;
 
-            labels.sort((a, b) => a.preferredY - b.preferredY);
+                const coefficient = 1.0 - root.currentPointValueY / 100;
 
-            // Initialize
-            for (const label of labels) {
-                label.y = label.preferredY;
-            }
-
-            // Forward pass: remove overlaps
-            for (let i = 1; i < labels.length; ++i) {
-                const previous = labels[i - 1];
-                const current = labels[i];
-
-                const minY = previous.y + previous.height + spacing;
-
-                if (current.y < minY) {
-                    current.y = minY;
-                }
-            }
-
-            // Preserve the visual center
-            const preferredCenter = (labels[0].preferredY + labels[labels.length - 1].preferredY) / 2;
-            const actualCenter = (labels[0].y + labels[labels.length - 1].y) / 2;
-            const centerShift = preferredCenter - actualCenter;
-
-            for (const label of labels) {
-                label.y += centerShift;
-            }
-
-            // Clamp to top boundary
-            let shift = 0;
-            if (labels[0].y < 0) {
-                shift = -labels[0].y;
-            }
-
-            // Clamp to bottom boundary
-            const last = labels[labels.length - 1];
-            if (last.y + last.height > height) {
-                shift = height - last.height - last.y;
-            }
-
-            if (shift !== 0) {
-                for (const label of labels) {
-                    label.y += shift;
-                }
-            }
-        }
-
-        Repeater {
-            model: root.seriesDefinitions
-
-            delegate: Kirigami.Badge {
-                id: badge
-
-                required property var modelData
-
-                customColor: Qt.tint(Kirigami.Theme.backgroundColor, Qt.alpha(modelData.color, 0.15))
-
-                customTextColor: modelData.color
-
-                padding: 1
-
-                visible: modelData.visible && !!modelData.labelTextFunc && text !== ""
-
-                state: {
-                    const labelsOnRight = dataLabels.state === "rightLabels";
-                    const visualRight = mirrored ? !labelsOnRight : labelsOnRight;
-                    return visualRight ? "right" : "left";
-                }
-
-                text: !!modelData.labelTextFunc ? modelData.labelTextFunc(root.currentPointIndex) : ""
-
-                property real preferredY: {
-                    const value = root.currentPointValues[modelData.name];
-
-                    const graphPlaneHeight = dataLabels.height - root.graphMarginTop - root.graphMarginBottom;
-
-                    const coefficient = 1.0 - value / 100;
-
-                    return coefficient * graphPlaneHeight + root.graphMarginTop - height / 2;
-                }
-
-                states: [
-                    State {
-                        name: "right"
-                        AnchorChanges {
-                            target: badge
-                            anchors.left: dataLabels.left
-                            anchors.right: undefined
-                        }
-                    },
-                    State {
-                        name: "left"
-                        AnchorChanges {
-                            target: badge
-                            anchors.left: undefined
-                            anchors.right: dataLabels.right
-                        }
-                    }
-                ]
-            }
-        }
-
-        Connections {
-            target: root
-
-            function onCurrentPointDateXChanged() {
-                Qt.callLater(() => {
-                    dataLabels.positionLabelsY();
-                });
-            }
-        }
-
-        onVisibleChanged: {
-            if (visible) {
-                positionLabelsY();
-            }
-        }
-
-        onHeightChanged: {
-            if (visible) {
-                positionLabelsY();
+                return coefficient * graphPlaneHeight + root.graphMarginTop - height / 2;
             }
         }
 

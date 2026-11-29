@@ -210,6 +210,67 @@ qreal FutureHoursPoints::maxTemp() const
     return m_maxTemp;
 }
 
+QVariant FutureHoursPoints::valueIndexInRange(const QDateTime &min, const QDateTime &max, RowsData rowsData, bool findMaximum) const
+{
+    if (!min.isValid() || !max.isValid() || min > max) {
+        return {};
+    }
+
+    int role;
+
+    switch (rowsData) {
+    case Temperature:
+        role = FutureHours::Temperature;
+        break;
+    case ConditionProbability:
+        role = FutureHours::ConditionProbability;
+        break;
+    default:
+        return {};
+    }
+
+    int bestIndex = -1;
+    qreal bestValue = 0;
+
+    for (int i = 0; i < m_futureHours->rowCount(); ++i) {
+        const QModelIndex index = m_futureHours->index(i);
+
+        const QDateTime timestamp = m_futureHours->data(index, FutureHours::Timestamp).toDateTime();
+
+        if (!timestamp.isValid() || timestamp < min || timestamp > max) {
+            continue;
+        }
+
+        bool ok = false;
+        const qreal value = m_futureHours->data(index, role).toReal(&ok);
+
+        if (!ok || qIsNaN(value)) {
+            continue;
+        }
+
+        if (bestIndex == -1 || (findMaximum ? value > bestValue : value < bestValue)) {
+            bestIndex = i;
+            bestValue = value;
+        }
+    }
+
+    if (bestIndex == -1) {
+        return {};
+    }
+
+    return bestIndex;
+}
+
+QVariant FutureHoursPoints::minValueIndexInRange(const QDateTime &min, const QDateTime &max, RowsData rowsData) const
+{
+    return valueIndexInRange(min, max, rowsData, false);
+}
+
+QVariant FutureHoursPoints::maxValueIndexInRange(const QDateTime &min, const QDateTime &max, RowsData rowsData) const
+{
+    return valueIndexInRange(min, max, rowsData, true);
+}
+
 FutureHours::FutureHours(QObject *parent)
     : QAbstractListModel(parent)
     , m_hasProbability(false)

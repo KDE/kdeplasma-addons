@@ -35,25 +35,33 @@ ColumnLayout {
 
     property int currentPageIndex: 0
 
-    property list<ForecastGraph.SeriesDefinition> seriesDefinitions: [
-        ForecastGraph.SeriesDefinition {
-            name: "temperature"
-            visible: !root.futureHoursPoints?.highLowTempPresent
-            color: "red"
-            ySection: WeatherData.FutureHoursPoints.Temperature
-            legendText: i18nc("@label", "Temperature")
-            labelTextFunc: function (pointIndex) {
-                if (!root.futureHoursPoints) {
-                    return "";
-                }
-                const temperature = root.futureHoursPoints.displayTemperature(pointIndex, ySection);
-                if (isNaN(temperature)) {
-                    return "";
-                }
-                return Util.temperatureToDisplayString(root.displayTemperatureUnit, temperature, root.metaData.temperatureUnit);
+    property ForecastGraph.SeriesDefinition seriesDefinition: ForecastGraph.SeriesDefinition {
+        name: "temperature"
+        visible: !root.futureHoursPoints?.highLowTempPresent
+        color: "red"
+        ySection: WeatherData.FutureHoursPoints.Temperature
+        legendText: i18nc("@label", "Temperature")
+        labelTextFunc: function (pointIndex) {
+            if (!root.futureHoursPoints || !root.metaData) {
+                return "";
             }
+            const temperature = root.futureHoursPoints.displayTemperature(pointIndex, ySection);
+            if (isNaN(temperature)) {
+                return "";
+            }
+            return Util.temperatureToDisplayString(root.displayTemperatureUnit, temperature, root.metaData.temperatureUnit);
         }
-    ]
+        minMaxTextFunc: function (pointIndex) {
+            if (!root.futureHoursPoints || !root.metaData) {
+                return "";
+            }
+            const temperature = root.futureHoursPoints.displayTemperature(pointIndex, ySection);
+            if (isNaN(temperature)) {
+                return "";
+            }
+            return Util.temperatureToDisplayString(root.displayTemperatureUnit, temperature, root.metaData.temperatureUnit, false, true);
+        }
+    }
 
     spacing: 0
 
@@ -144,12 +152,13 @@ ColumnLayout {
 
                 implicitHeight: root.preferredGraphHeight + marginTop + marginBottom
 
+                marginTop: minMaxLabels.labelMaxHeight
                 marginLeft: 0
                 marginRight: marginLeft
 
                 xModelRow: root.dateTimeSection
 
-                forecastSeries: root.seriesDefinitions
+                forecastDefinition: root.seriesDefinition
 
                 metaData: root.metaData
 
@@ -176,6 +185,34 @@ ColumnLayout {
                     maxDate.setHours(maxDate.getHours() + dstDifferenceHours);
 
                     return maxDate;
+                }
+
+                highestPointIndex: {
+                    if (!root.futureHoursPoints) {
+                        return -1;
+                    }
+
+                    const index = root.futureHoursPoints.maxValueIndexInRange(axisX.visualMin, axisX.visualMax, root.seriesDefinition.ySection);
+
+                    if (isNaN(index)) {
+                        return -1;
+                    }
+
+                    return index;
+                }
+
+                lowestPointIndex: {
+                    if (!root.futureHoursPoints) {
+                        return -1;
+                    }
+
+                    const index = root.futureHoursPoints.minValueIndexInRange(axisX.visualMin, axisX.visualMax, root.seriesDefinition.ySection);
+
+                    if (isNaN(index)) {
+                        return -1;
+                    }
+
+                    return index;
                 }
 
                 zoom: root.futureHoursPoints?.totalDays ?? 0
@@ -206,9 +243,9 @@ ColumnLayout {
 
                 currentPointIndex: forecastGraph.currentPointIndex
                 currentPointDateX: forecastGraph.currentPointDateX
-                currentPointValues: forecastGraph.currentPointValues
+                currentPointValueY: forecastGraph.currentPointValueY
 
-                seriesDefinitions: root.seriesDefinitions
+                forecastDefinition: root.seriesDefinition
 
                 formatter: function (timestamp) {
                     const date = new Date(timestamp);
@@ -221,6 +258,37 @@ ColumnLayout {
 
                 maxTemp: root.futureHoursPoints?.maxTemp ?? 0
                 minTemp: root.futureHoursPoints?.minTemp ?? 0
+            }
+
+            ForecastGraphMinMaxLabels {
+                id: minMaxLabels
+
+                anchors.fill: parent
+
+                anchors.topMargin: forecastLine.timestampLabelHeight
+
+                invalidUnit: root.invalidUnit
+                displayTemperatureUnit: root.displayTemperatureUnit
+
+                graphMarginLeft: forecastGraph.marginLeft
+                graphMarginRight: forecastGraph.marginRight
+                graphMarginBottom: forecastGraph.marginBottom
+                graphMarginTop: forecastGraph.marginTop
+
+                graphHovered: forecastGraph.hovered
+
+                graphVisualMaxX: forecastGraph.axisX.visualMax
+                graphVisualMinX: forecastGraph.axisX.visualMin
+
+                maxPointIndex: forecastGraph.highestPointIndex
+                maxPointDateX: forecastGraph.highestPointDateX
+                maxPointValueY: forecastGraph.highestPointValueY
+
+                minPointIndex: forecastGraph.lowestPointIndex
+                minPointDateX: forecastGraph.lowestPointDateX
+                minPointValueY: forecastGraph.lowestPointValueY
+
+                forecastDefinition: root.seriesDefinition
             }
         }
 
