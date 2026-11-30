@@ -30,8 +30,10 @@ KCM.ScrollViewKCM {
 
     property alias cfg_updateInterval: updateIntervalSpin.value
 
+    property Kirigami.SearchField __searchField // bound from header
+
     readonly property bool hasSource: cfg_provider !== "" && cfg_placeInfo !== ""
-    readonly property bool canSearch: !!searchStringEdit.text && locationListModel.hasProviders
+    readonly property bool canSearch: !!__searchField.text && locationListModel.hasProviders
 
     // The model property `isValidatingInput` doesn't account for the timer delay
     // We use a custom property to provide a more responsive feedback
@@ -47,71 +49,7 @@ KCM.ScrollViewKCM {
     forceFooterSeparator: true
 
     header: ColumnLayout {
-
         spacing: Kirigami.Units.smallSpacing
-
-        Kirigami.FormLayout {
-            id: formLayout
-
-            QQC2.SpinBox {
-                id: updateIntervalSpin
-
-                Kirigami.FormData.label: i18nc("@label:spinbox", "Update every:")
-
-                textFromValue: function(value) {
-                    return (i18np("%1 minute", "%1 minutes", value));
-                }
-                valueFromText: function(text) {
-                    return parseInt(text);
-                }
-
-                from: 30
-                to: 3600
-                editable: true
-            }
-
-            QQC2.Label {
-                Kirigami.FormData.label: i18nc("@label", "Location:")
-
-                Layout.fillWidth: true
-                elide: Text.ElideRight
-                opacity: weatherStationConfigPage.hasSource ? 1 : 0.75
-
-                text: {
-                    if (weatherStationConfigPage.hasSource) {
-                        if (weatherStationConfigPage.cfg_placeDisplayName !== "") {
-                            return weatherStationConfigPage.cfg_placeDisplayName;
-                        }
-                        return weatherStationConfigPage.cfg_placeInfo;
-                    }
-                    return i18nc("No location is currently selected", "None selected");
-                }
-                textFormat: Text.PlainText
-            }
-
-            QQC2.Label {
-                Kirigami.FormData.label: weatherStationConfigPage.hasSource ? i18nc("@label", "Provider:") : ""
-
-                Layout.fillWidth: true
-                elide: Text.ElideRight
-                // Keep it visible to avoid height changes which can confuse AppletConfigurationPage
-                opacity: weatherStationConfigPage.hasSource ? 1 : 0
-
-                text: {
-                    if (weatherStationConfigPage.hasSource) {
-                        return locationListModel.getProviderDisplayName(weatherStationConfigPage.cfg_provider);
-                    }
-                    return "";
-                }
-                textFormat: Text.PlainText
-            }
-
-            Item {
-                // This dummy item adds some spacing and makes the form layout less jumpy
-                Kirigami.FormData.isSection: true
-                implicitWidth: Math.min(Kirigami.Units.gridUnit * 15, weatherStationConfigPage.width - Kirigami.Units.gridUnit)
-            }
-        }
 
         Kirigami.InlineMessage {
             Layout.fillWidth: true
@@ -121,51 +59,66 @@ KCM.ScrollViewKCM {
                         locationListModel.getProviderDisplayName(weatherStationConfigPage.cfg_provider))
         }
 
-        Kirigami.SearchField {
-            id: searchStringEdit
-
+        Kirigami.Form {
             Layout.fillWidth: true
+            Layout.topMargin: -Kirigami.Units.largeSpacing // HACK default FormGroup margin is too large for a header
+            Kirigami.FormGroup {
+                Kirigami.FormEntry {
+                    title: i18nc("@label:spinbox", "Update every:")
+                    contentItem: QQC2.SpinBox {
+                        id: updateIntervalSpin
 
-            focus: true
-            enabled: locationListModel.hasProviders
-            placeholderText: weatherStationConfigPage.hasSource ? i18nc("@info:placeholder", "Enter new location") : i18nc("@info:placeholder", "Enter location")
 
-            Timer {
-                id: searchDelayTimer
-                interval: 500
-                onTriggered: {
-                    if (!weatherStationConfigPage.canSearch) {
-                        locationListModel.clear();
-                        return;
+                        textFromValue: function(value) {
+                            return (i18np("%1 minute", "%1 minutes", value));
+                        }
+                        valueFromText: function(text) {
+                            return parseInt(text);
+                        }
+
+                        from: 30
+                        to: 3600
+                        editable: true
                     }
-                    locationListModel.searchLocations(searchStringEdit.text);
                 }
-            }
+                Kirigami.FormEntry {
+                    contentItem: QQC2.Label {
+                        Kirigami.FormData.label: i18nc("@label", "Location:")
 
-            onTextChanged: {
-                weatherStationConfigPage.isSearching = text.length > 0
-                searchDelayTimer.restart();
-            }
+                        Layout.fillWidth: true
+                        elide: Text.ElideRight
+                        opacity: weatherStationConfigPage.hasSource ? 1 : 0.75
 
-            Keys.onUpPressed: event => {
-                if (locationListView.currentIndex != 0) {
-                    locationListView.currentIndex--;
+                        text: {
+                            if (weatherStationConfigPage.hasSource) {
+                                if (weatherStationConfigPage.cfg_placeDisplayName !== "") {
+                                    return weatherStationConfigPage.cfg_placeDisplayName;
+                                }
+                                return weatherStationConfigPage.cfg_placeInfo;
+                            }
+                            return i18nc("No location is currently selected", "None selected");
+                        }
+                        textFormat: Text.PlainText
+                    }
                 }
-                event.accepted = true;
-            }
-            Keys.onDownPressed: event => {
-                if (locationListView.currentIndex != locationListView.count - 1) {
-                    locationListView.currentIndex++;
+                Kirigami.FormEntry {
+                    contentItem: QQC2.Label {
+                        Kirigami.FormData.label: weatherStationConfigPage.hasSource ? i18nc("@label", "Provider:") : ""
+
+                        Layout.fillWidth: true
+                        elide: Text.ElideRight
+                        // Keep it visible to avoid height changes which can confuse AppletConfigurationPage
+                        opacity: weatherStationConfigPage.hasSource ? 1 : 0
+
+                        text: {
+                            if (weatherStationConfigPage.hasSource) {
+                                return locationListModel.getProviderDisplayName(weatherStationConfigPage.cfg_provider);
+                            }
+                            return "";
+                        }
+                        textFormat: Text.PlainText
+                    }
                 }
-                event.accepted = true;
-            }
-            Keys.onEscapePressed: event => {
-                if (searchStringEdit.text.length === 0) {
-                    event.accepted = false;
-                    return;
-                }
-                searchStringEdit.clear();
-                event.accepted = true;
             }
         }
     }
@@ -177,6 +130,67 @@ KCM.ScrollViewKCM {
         activeFocusOnTab: true
         keyNavigationEnabled: true
         enabled: locationListModel.hasProviders
+
+        headerPositioning: ListView.OverlayHeader
+        header: Kirigami.InlineViewHeader {
+            id: viewHeader
+            width: locationListView.width
+            actions: [
+                Kirigami.Action {
+                    displayComponent: Kirigami.SearchField {
+                        id: searchStringEdit
+
+                        width: viewHeader.availableWidth
+
+                        focus: true
+                        enabled: locationListModel.hasProviders
+                        placeholderText: weatherStationConfigPage.hasSource ? i18nc("@info:placeholder", "Enter new location") : i18nc("@info:placeholder", "Enter location")
+
+                        Binding {
+                            weatherStationConfigPage.__searchField: searchStringEdit
+                        }
+
+                        Timer {
+                            id: searchDelayTimer
+                            interval: 500
+                            onTriggered: {
+                                if (!weatherStationConfigPage.canSearch) {
+                                    locationListModel.clear();
+                                    return;
+                                }
+                                locationListModel.searchLocations(searchStringEdit.text);
+                            }
+                        }
+
+                        onTextChanged: {
+                            weatherStationConfigPage.isSearching = text.length > 0
+                            searchDelayTimer.restart();
+                        }
+
+                        Keys.onUpPressed: event => {
+                            if (locationListView.currentIndex != 0) {
+                                locationListView.currentIndex--;
+                            }
+                            event.accepted = true;
+                        }
+                        Keys.onDownPressed: event => {
+                            if (locationListView.currentIndex != locationListView.count - 1) {
+                                locationListView.currentIndex++;
+                            }
+                            event.accepted = true;
+                        }
+                        Keys.onEscapePressed: event => {
+                            if (searchStringEdit.text.length === 0) {
+                                event.accepted = false;
+                                return;
+                            }
+                            searchStringEdit.clear();
+                            event.accepted = true;
+                        }
+                    }
+                }
+            ]
+        }
 
         onCurrentIndexChanged: {
             if (locationListView.currentIndex === -1) {
@@ -230,7 +244,7 @@ KCM.ScrollViewKCM {
             currentIndexChanged();
         }
 
-        Keys.forwardTo: searchStringEdit
+        Keys.forwardTo: weatherStationConfigPage.__searchField
 
         Kirigami.PlaceholderMessage {
             id: listViewPlaceholder
@@ -239,7 +253,7 @@ KCM.ScrollViewKCM {
             visible: locationListView.count === 0 && !weatherStationConfigPage.isSearching
             text: {
                 if (weatherStationConfigPage.canSearch) {    // There is a search text
-                    return i18nc("@info", "No weather stations found for '%1'", searchStringEdit.text);
+                    return i18nc("@info", "No weather stations found for '%1'", weatherStationConfigPage.__searchField.text);
                 } else if (weatherStationConfigPage.hasSource) {
                     return i18nc("@info", "Search for a weather station to change your location");
                 } else {
@@ -257,5 +271,5 @@ KCM.ScrollViewKCM {
         }
     }
 
-    Component.onCompleted: searchStringEdit.forceActiveFocus()
+    Component.onCompleted: weatherStationConfigPage.__searchField.forceActiveFocus()
 }
