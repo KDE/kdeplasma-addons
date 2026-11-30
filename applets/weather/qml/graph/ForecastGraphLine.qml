@@ -36,39 +36,15 @@ Item {
 
     required property var formatter
 
-    property var maxTemp: null
-    property var minTemp: null
-
-    property bool hasProbability: false
-    property bool highLowTempPresent: false
-
     readonly property real timestampLabelHeight: timestampLabel.height
-
-    PlasmaComponents.Label {
-        id: timestampLabel
-        anchors.top: parent.top
-        visible: lineItem.visible
-        text: {
-            const timestamp = new Date(root.currentPointDateX);
-            return root.formatter(timestamp);
-        }
-
-        // Center on the cursor line, then clamp within [0, root.width - width]
-        // so the label shifts inward instead of overflowing the graph edges.
-        x: {
-            const lineCenterX = lineItem.x + cursorLine.width / 2;
-            const centeredX = lineCenterX - width / 2;
-            return Math.max(0, Math.min(root.width - width, centeredX));
-        }
-    }
 
     Item {
         id: lineItem
 
-        anchors.bottom: parent.bottom
-        anchors.bottomMargin: root.graphMarginBottom
+        anchors.top: parent.top
+        anchors.topMargin: root.graphMarginTop
 
-        height: parent.height - timestampLabel.height - root.graphMarginBottom
+        height: parent.height - timestampLabel.height - root.graphMarginTop
 
         x: {
             const plotWidth = parent.width - root.graphMarginLeft - root.graphMarginRight;
@@ -99,10 +75,10 @@ Item {
     }
 
     Item {
-        id: dataLabels
-        anchors.bottom: parent.bottom
+        id: dataLabel
+        anchors.top: parent.top
         height: parent.height - timestampLabel.height
-        implicitWidth: visibleChildren.reduce((acc, item) => Math.max(item.implicitWidth, acc), 0)
+        implicitWidth: badge.implicitWidth
 
         visible: lineItem.visible
 
@@ -120,7 +96,7 @@ Item {
             text: root.forecastDefinition.labelTextFunc ? root.forecastDefinition.labelTextFunc(root.currentPointIndex) : ""
 
             y: {
-                const graphPlaneHeight = dataLabels.height - root.graphMarginTop - root.graphMarginBottom;
+                const graphPlaneHeight = dataLabel.height - root.graphMarginTop - root.graphMarginBottom;
 
                 const coefficient = 1.0 - root.currentPointValueY / 100;
 
@@ -132,28 +108,46 @@ Item {
             State {
                 name: "rightLabels"
                 AnchorChanges {
-                    target: dataLabels
+                    target: dataLabel
                     anchors.left: mirrored ? undefined : lineItem.right
                     anchors.right: mirrored ? lineItem.left : undefined
                 }
 
                 PropertyChanges {
-                    dataLabels.anchors.leftMargin: mirrored ? 0 : Kirigami.Units.largeSpacing
-                    dataLabels.anchors.rightMargin: mirrored ? Kirigami.Units.largeSpacing : 0
+                    dataLabel.anchors.leftMargin: mirrored ? 0 : Kirigami.Units.largeSpacing
+                    dataLabel.anchors.rightMargin: mirrored ? Kirigami.Units.largeSpacing : 0
                 }
             },
             State {
                 name: "leftLabels"
                 AnchorChanges {
-                    target: dataLabels
+                    target: dataLabel
                     anchors.right: mirrored ? undefined : lineItem.left
                     anchors.left: mirrored ? lineItem.right : undefined
                 }
                 PropertyChanges {
-                    dataLabels.anchors.rightMargin: mirrored ? 0 : Kirigami.Units.largeSpacing
-                    dataLabels.anchors.leftMargin: mirrored ? Kirigami.Units.largeSpacing : 0
+                    dataLabel.anchors.rightMargin: mirrored ? 0 : Kirigami.Units.largeSpacing
+                    dataLabel.anchors.leftMargin: mirrored ? Kirigami.Units.largeSpacing : 0
                 }
             }
         ]
+    }
+
+    PlasmaComponents.Label {
+        id: timestampLabel
+        anchors.bottom: parent.bottom
+        visible: lineItem.visible
+        text: {
+            const timestamp = new Date(root.currentPointDateX);
+            return root.formatter(timestamp);
+        }
+
+        // Center on the cursor line, then clamp within [0, root.width - width]
+        // so the label shifts inward instead of overflowing the graph edges.
+        x: {
+            const lineCenterX = lineItem.x + cursorLine.width / 2;
+            const centeredX = lineCenterX - width / 2;
+            return Math.max(0, Math.min(root.width - width, centeredX));
+        }
     }
 }

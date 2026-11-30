@@ -101,26 +101,9 @@ ColumnLayout {
 
         visible: !!root.futureHoursPoints
 
-        ForecastGraphLabels {
-            id: dateLabels
-            height: forecastLine.timestampLabelHeight
-            width: forecastGraph.plotArea.width
-            max: forecastGraph.axisX.visualMax
-            min: forecastGraph.axisX.visualMin
-            // labelsCount: root.horizontalLabelsCount
-            maxLabels: root.horizontalLabelsCount
-            spacing: root.minimalSpacing
-            visible: !forecastGraph.hovered
-            formatter: function (timestamp) {
-                const date = new Date(timestamp);
-                const format = Qt.locale().timeFormat(Locale.ShortFormat);
-                return Qt.formatDateTime(date, format);
-            }
-        }
-
         ForecastGraph {
             id: forecastGraph
-            anchors.topMargin: forecastLine.timestampLabelHeight
+            anchors.bottomMargin: forecastLine.timestampLabelHeight
 
             anchors.fill: parent
 
@@ -197,6 +180,24 @@ ColumnLayout {
             pointsModel: root.futureHoursPoints
         }
 
+        ForecastGraphLabels {
+            id: dateLabels
+            anchors.top: forecastGraph.bottom
+            height: forecastLine.timestampLabelHeight
+            width: forecastGraph.plotArea.width
+            max: forecastGraph.axisX.visualMax
+            min: forecastGraph.axisX.visualMin
+            // labelsCount: root.horizontalLabelsCount
+            maxLabels: root.horizontalLabelsCount
+            spacing: root.minimalSpacing
+            visible: !forecastGraph.hovered
+            formatter: function (timestamp) {
+                const date = new Date(timestamp);
+                const format = Qt.locale().timeFormat(Locale.ShortFormat);
+                return Qt.formatDateTime(date, format);
+            }
+        }
+
         ForecastEmptyPlaceholder {
             id: emptyPlaceholder
             anchors.centerIn: forecastGraph
@@ -238,12 +239,6 @@ ColumnLayout {
                 const format = Qt.locale().timeFormat(Locale.ShortFormat);
                 return Qt.formatDateTime(date, format);
             }
-
-            hasProbability: root.futureHoursPoints?.hasProbability ?? false
-            highLowTempPresent: root.futureHoursPoints?.highLowTempPresent ?? false
-
-            maxTemp: root.futureHoursPoints?.maxTemp ?? 0
-            minTemp: root.futureHoursPoints?.minTemp ?? 0
         }
 
         ForecastGraphMinMaxLabels {
@@ -251,7 +246,7 @@ ColumnLayout {
 
             anchors.fill: parent
 
-            anchors.topMargin: forecastLine.timestampLabelHeight
+            anchors.bottomMargin: forecastLine.timestampLabelHeight
 
             invalidUnit: root.invalidUnit
             displayTemperatureUnit: root.displayTemperatureUnit
