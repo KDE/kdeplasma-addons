@@ -47,11 +47,18 @@ Item {
     PlasmaComponents.Label {
         id: timestampLabel
         anchors.top: parent.top
-        anchors.horizontalCenter: lineItem.horizontalCenter
         visible: lineItem.visible
         text: {
             const timestamp = new Date(root.currentPointDateX);
             return root.formatter(timestamp);
+        }
+
+        // Center on the cursor line, then clamp within [0, root.width - width]
+        // so the label shifts inward instead of overflowing the graph edges.
+        x: {
+            const lineCenterX = lineItem.x + cursorLine.width / 2;
+            const centeredX = lineCenterX - width / 2;
+            return Math.max(0, Math.min(root.width - width, centeredX));
         }
     }
 
@@ -59,8 +66,9 @@ Item {
         id: lineItem
 
         anchors.bottom: parent.bottom
+        anchors.bottomMargin: root.graphMarginBottom
 
-        height: parent.height - timestampLabel.height
+        height: parent.height - timestampLabel.height - root.graphMarginBottom
 
         x: {
             const plotWidth = parent.width - root.graphMarginLeft - root.graphMarginRight;

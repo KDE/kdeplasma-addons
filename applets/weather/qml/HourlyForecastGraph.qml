@@ -92,232 +92,189 @@ ColumnLayout {
         });
     }
 
-    RowLayout {
+    Item {
+        id: graphItem
         Layout.fillWidth: true
         Layout.fillHeight: true
 
-        spacing: root.minimalSpacing
+        implicitHeight: forecastGraph.implicitHeight + forecastLine.timestampLabelHeight
 
-        // Use custom graph labels because GraphView does not support custom label sizing
-        // or displaying labels on both sides of the graph.
+        visible: !!root.futureHoursPoints
+
         ForecastGraphLabels {
-            id: tempLabels
-            Layout.fillHeight: true
-            Layout.topMargin: forecastLine.timestampLabelHeight + forecastGraph.marginTop
-            Layout.bottomMargin: forecastGraph.marginBottom
-            max: root.futureHoursPoints?.maxTemp ?? 0
-            min: root.futureHoursPoints?.minTemp ?? 0
-            labelsCount: root.verticalLabelsCount
+            id: dateLabels
+            height: forecastLine.timestampLabelHeight
+            width: forecastGraph.plotArea.width
+            max: forecastGraph.axisX.visualMax
+            min: forecastGraph.axisX.visualMin
+            // labelsCount: root.horizontalLabelsCount
+            maxLabels: root.horizontalLabelsCount
             spacing: root.minimalSpacing
-            formatter: function (temp) {
-                return !!root.metaData ? Util.temperatureToDisplayString(root.displayTemperatureUnit, temp, root.metaData.temperatureUnit) : "";
+            visible: !forecastGraph.hovered
+            formatter: function (timestamp) {
+                const date = new Date(timestamp);
+                const format = Qt.locale().timeFormat(Locale.ShortFormat);
+                return Qt.formatDateTime(date, format);
             }
         }
 
-        Item {
-            id: graphItem
-            Layout.fillWidth: true
-            Layout.fillHeight: true
+        ForecastGraph {
+            id: forecastGraph
+            anchors.topMargin: forecastLine.timestampLabelHeight
 
-            // If the percentage labels are hidden, reserve the same space on the right
-            // as the temperature labels occupy on the left to keep the graph centered.
-            Layout.rightMargin: percentLabels.visible ? 0 : tempLabels.implicitWidth
+            anchors.fill: parent
 
-            implicitHeight: forecastGraph.implicitHeight + forecastLine.timestampLabelHeight
+            implicitHeight: root.preferredGraphHeight + marginTop + marginBottom
 
-            visible: !!root.futureHoursPoints
+            marginTop: minMaxLabels.labelMaxHeight
+            marginLeft: 0
+            marginRight: marginLeft
 
-            ForecastGraphLabels {
-                id: dateLabels
-                height: forecastLine.timestampLabelHeight
-                width: forecastGraph.plotArea.width
-                max: forecastGraph.axisX.visualMax
-                min: forecastGraph.axisX.visualMin
-                labelsCount: root.horizontalLabelsCount
-                horizontal: true
-                spacing: root.minimalSpacing
-                visible: !forecastGraph.hovered
-                formatter: function (timestamp) {
-                    const date = new Date(timestamp);
-                    const format = Qt.locale().timeFormat(Locale.ShortFormat);
-                    return Qt.formatDateTime(date, format);
+            xModelRow: root.dateTimeSection
+
+            forecastDefinition: root.seriesDefinition
+
+            metaData: root.metaData
+
+            minDate: root.futureHoursPoints?.firstDayDate ?? new Date()
+
+            // Use the end of the last day rather than futureHoursPoints.maxDate so each page displays a full day.
+            // This also preserves the layout of the graph.
+            maxDate: {
+                if (!root.futureHoursPoints?.lastDayDate) {
+                    return new Date();
                 }
+
+                const maxDate = root.futureHoursPoints.lastDayDate;
+                maxDate.setHours(maxDate.getHours() + 24);
+
+                // The UTC offset can change between minDate and maxDate due to daylight
+                // saving time. Compensate for this difference to keep the graph's date
+                // range aligned with the expected number of hours.
+                const minDateOffset = minDate.getTimezoneOffset();
+                const maxDateOffset = maxDate.getTimezoneOffset();
+
+                const dstDifferenceHours = (minDateOffset - maxDateOffset) / 60;
+
+                maxDate.setHours(maxDate.getHours() + dstDifferenceHours);
+
+                return maxDate;
             }
 
-            ForecastGraph {
-                id: forecastGraph
-                anchors.topMargin: forecastLine.timestampLabelHeight
-
-                anchors.fill: parent
-
-                implicitHeight: root.preferredGraphHeight + marginTop + marginBottom
-
-                marginTop: minMaxLabels.labelMaxHeight
-                marginLeft: 0
-                marginRight: marginLeft
-
-                xModelRow: root.dateTimeSection
-
-                forecastDefinition: root.seriesDefinition
-
-                metaData: root.metaData
-
-                minDate: root.futureHoursPoints?.firstDayDate ?? new Date()
-
-                // Use the end of the last day rather than futureHoursPoints.maxDate so each page displays a full day.
-                // This also preserves the layout of the graph.
-                maxDate: {
-                    if (!root.futureHoursPoints?.lastDayDate) {
-                        return new Date();
-                    }
-
-                    const maxDate = root.futureHoursPoints.lastDayDate;
-                    maxDate.setHours(maxDate.getHours() + 24);
-
-                    // The UTC offset can change between minDate and maxDate due to daylight
-                    // saving time. Compensate for this difference to keep the graph's date
-                    // range aligned with the expected number of hours.
-                    const minDateOffset = minDate.getTimezoneOffset();
-                    const maxDateOffset = maxDate.getTimezoneOffset();
-
-                    const dstDifferenceHours = (minDateOffset - maxDateOffset) / 60;
-
-                    maxDate.setHours(maxDate.getHours() + dstDifferenceHours);
-
-                    return maxDate;
+            highestPointIndex: {
+                if (!root.futureHoursPoints) {
+                    return -1;
                 }
 
-                highestPointIndex: {
-                    if (!root.futureHoursPoints) {
-                        return -1;
-                    }
+                const index = root.futureHoursPoints.maxValueIndexInRange(axisX.visualMin, axisX.visualMax, root.seriesDefinition.ySection);
 
-                    const index = root.futureHoursPoints.maxValueIndexInRange(axisX.visualMin, axisX.visualMax, root.seriesDefinition.ySection);
-
-                    if (isNaN(index)) {
-                        return -1;
-                    }
-
-                    return index;
+                if (isNaN(index)) {
+                    return -1;
                 }
 
-                lowestPointIndex: {
-                    if (!root.futureHoursPoints) {
-                        return -1;
-                    }
-
-                    const index = root.futureHoursPoints.minValueIndexInRange(axisX.visualMin, axisX.visualMax, root.seriesDefinition.ySection);
-
-                    if (isNaN(index)) {
-                        return -1;
-                    }
-
-                    return index;
-                }
-
-                zoom: root.futureHoursPoints?.totalDays ?? 0
-
-                invalidUnit: root.invalidUnit
-                displayTemperatureUnit: root.displayTemperatureUnit
-
-                pointsModel: root.futureHoursPoints
+                return index;
             }
 
-            ForecastEmptyPlaceholder {
-                id: emptyPlaceholder
-                anchors.centerIn: forecastGraph
-                anchors.verticalCenterOffset: forecastLine.timestampLabelHeight
-                visible: {
-                    if (!root.futureHoursPoints) {
-                        return false;
-                    }
-                    return forecastGraph.axisX.visualMin > root.futureHoursPoints.maxDate || forecastGraph.axisX.visualMax < root.futureHoursPoints.minDate;
-                }
-            }
-
-            ForecastGraphLine {
-                id: forecastLine
-
-                anchors.fill: parent
-
-                invalidUnit: root.invalidUnit
-                displayTemperatureUnit: root.displayTemperatureUnit
-
-                graphMarginLeft: forecastGraph.marginLeft
-                graphMarginRight: forecastGraph.marginRight
-                graphMarginBottom: forecastGraph.marginBottom
-                graphMarginTop: forecastGraph.marginTop
-
-                graphHovered: forecastGraph.hovered
-
-                graphVisualMaxX: forecastGraph.axisX.visualMax
-                graphVisualMinX: forecastGraph.axisX.visualMin
-
-                currentPointIndex: forecastGraph.currentPointIndex
-                currentPointDateX: forecastGraph.currentPointDateX
-                currentPointValueY: forecastGraph.currentPointValueY
-
-                forecastDefinition: root.seriesDefinition
-
-                formatter: function (timestamp) {
-                    const date = new Date(timestamp);
-                    const format = Qt.locale().timeFormat(Locale.ShortFormat);
-                    return Qt.formatDateTime(date, format);
+            lowestPointIndex: {
+                if (!root.futureHoursPoints) {
+                    return -1;
                 }
 
-                hasProbability: root.futureHoursPoints?.hasProbability ?? false
-                highLowTempPresent: root.futureHoursPoints?.highLowTempPresent ?? false
+                const index = root.futureHoursPoints.minValueIndexInRange(axisX.visualMin, axisX.visualMax, root.seriesDefinition.ySection);
 
-                maxTemp: root.futureHoursPoints?.maxTemp ?? 0
-                minTemp: root.futureHoursPoints?.minTemp ?? 0
+                if (isNaN(index)) {
+                    return -1;
+                }
+
+                return index;
             }
 
-            ForecastGraphMinMaxLabels {
-                id: minMaxLabels
+            zoom: root.futureHoursPoints?.totalDays ?? 0
 
-                anchors.fill: parent
+            invalidUnit: root.invalidUnit
+            displayTemperatureUnit: root.displayTemperatureUnit
 
-                anchors.topMargin: forecastLine.timestampLabelHeight
+            pointsModel: root.futureHoursPoints
+        }
 
-                invalidUnit: root.invalidUnit
-                displayTemperatureUnit: root.displayTemperatureUnit
-
-                graphMarginLeft: forecastGraph.marginLeft
-                graphMarginRight: forecastGraph.marginRight
-                graphMarginBottom: forecastGraph.marginBottom
-                graphMarginTop: forecastGraph.marginTop
-
-                graphHovered: forecastGraph.hovered
-
-                graphVisualMaxX: forecastGraph.axisX.visualMax
-                graphVisualMinX: forecastGraph.axisX.visualMin
-
-                maxPointIndex: forecastGraph.highestPointIndex
-                maxPointDateX: forecastGraph.highestPointDateX
-                maxPointValueY: forecastGraph.highestPointValueY
-
-                minPointIndex: forecastGraph.lowestPointIndex
-                minPointDateX: forecastGraph.lowestPointDateX
-                minPointValueY: forecastGraph.lowestPointValueY
-
-                forecastDefinition: root.seriesDefinition
+        ForecastEmptyPlaceholder {
+            id: emptyPlaceholder
+            anchors.centerIn: forecastGraph
+            anchors.verticalCenterOffset: forecastLine.timestampLabelHeight
+            visible: {
+                if (!root.futureHoursPoints) {
+                    return false;
+                }
+                return forecastGraph.axisX.visualMin > root.futureHoursPoints.maxDate || forecastGraph.axisX.visualMax < root.futureHoursPoints.minDate;
             }
         }
 
-        ForecastGraphLabels {
-            id: percentLabels
-            Layout.fillHeight: true
-            Layout.topMargin: forecastLine.timestampLabelHeight + forecastGraph.marginTop
-            Layout.bottomMargin: forecastGraph.marginBottom
-            leftAlign: true
-            max: 100
-            min: 0
-            labelsCount: root.verticalLabelsCount
-            visible: root.futureHoursPoints?.hasProbability ?? false
-            spacing: root.minimalSpacing
-            formatter: function (conditionProbability) {
-                return Util.percentToDisplayString(conditionProbability);
+        ForecastGraphLine {
+            id: forecastLine
+
+            anchors.fill: parent
+
+            invalidUnit: root.invalidUnit
+            displayTemperatureUnit: root.displayTemperatureUnit
+
+            graphMarginLeft: forecastGraph.marginLeft
+            graphMarginRight: forecastGraph.marginRight
+            graphMarginBottom: forecastGraph.marginBottom
+            graphMarginTop: forecastGraph.marginTop
+
+            graphHovered: forecastGraph.hovered
+
+            graphVisualMaxX: forecastGraph.axisX.visualMax
+            graphVisualMinX: forecastGraph.axisX.visualMin
+
+            currentPointIndex: forecastGraph.currentPointIndex
+            currentPointDateX: forecastGraph.currentPointDateX
+            currentPointValueY: forecastGraph.currentPointValueY
+
+            forecastDefinition: root.seriesDefinition
+
+            formatter: function (timestamp) {
+                const date = new Date(timestamp);
+                const format = Qt.locale().timeFormat(Locale.ShortFormat);
+                return Qt.formatDateTime(date, format);
             }
+
+            hasProbability: root.futureHoursPoints?.hasProbability ?? false
+            highLowTempPresent: root.futureHoursPoints?.highLowTempPresent ?? false
+
+            maxTemp: root.futureHoursPoints?.maxTemp ?? 0
+            minTemp: root.futureHoursPoints?.minTemp ?? 0
+        }
+
+        ForecastGraphMinMaxLabels {
+            id: minMaxLabels
+
+            anchors.fill: parent
+
+            anchors.topMargin: forecastLine.timestampLabelHeight
+
+            invalidUnit: root.invalidUnit
+            displayTemperatureUnit: root.displayTemperatureUnit
+
+            graphMarginLeft: forecastGraph.marginLeft
+            graphMarginRight: forecastGraph.marginRight
+            graphMarginBottom: forecastGraph.marginBottom
+            graphMarginTop: forecastGraph.marginTop
+
+            graphHovered: forecastGraph.hovered
+
+            graphVisualMaxX: forecastGraph.axisX.visualMax
+            graphVisualMinX: forecastGraph.axisX.visualMin
+
+            maxPointIndex: forecastGraph.highestPointIndex
+            maxPointDateX: forecastGraph.highestPointDateX
+            maxPointValueY: forecastGraph.highestPointValueY
+
+            minPointIndex: forecastGraph.lowestPointIndex
+            minPointDateX: forecastGraph.lowestPointDateX
+            minPointValueY: forecastGraph.lowestPointValueY
+
+            forecastDefinition: root.seriesDefinition
         }
     }
 }
