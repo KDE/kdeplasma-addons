@@ -159,7 +159,7 @@ QMimeData *ConverterRunner::mimeDataForMatch(const QueryMatch &match)
     return mimeData;
 }
 
-QPair<bool, double> ConverterRunner::stringToDouble(const QStringView &value)
+std::pair<bool, double> ConverterRunner::stringToDouble(const QStringView &value)
 {
     bool ok;
     double numberValue = locale.toDouble(value, &ok);
@@ -169,7 +169,7 @@ QPair<bool, double> ConverterRunner::stringToDouble(const QStringView &value)
     return {ok, numberValue};
 }
 
-QPair<bool, double> ConverterRunner::getValidatedNumberValue(const QString &value)
+std::pair<bool, double> ConverterRunner::getValidatedNumberValue(const QString &value)
 {
     const auto fractionParts = QStringView(value).split(QLatin1Char('/'), Qt::SkipEmptyParts);
     if (fractionParts.isEmpty() || fractionParts.count() > 2) {
@@ -181,17 +181,17 @@ QPair<bool, double> ConverterRunner::getValidatedNumberValue(const QString &valu
         if (value.contains(QLatin1Char('e'), Qt::CaseInsensitive)) {
             return {false, 0};
         }
-        const QPair<bool, double> doubleFirstResults = stringToDouble(fractionParts.first());
+        const std::pair<bool, double> doubleFirstResults = stringToDouble(fractionParts.first());
         if (!doubleFirstResults.first) {
             return {false, 0};
         }
-        const QPair<bool, double> doubleSecondResult = stringToDouble(fractionParts.last());
+        const std::pair<bool, double> doubleSecondResult = stringToDouble(fractionParts.last());
         if (!doubleSecondResult.first || qFuzzyIsNull(doubleSecondResult.second)) {
             return {false, 0};
         }
         return {true, doubleFirstResults.second / doubleSecondResult.second};
     } else if (fractionParts.count() == 1) {
-        const QPair<bool, double> doubleResult = stringToDouble(fractionParts.first());
+        const std::pair<bool, double> doubleResult = stringToDouble(fractionParts.first());
         if (!doubleResult.first) {
             return {false, 0};
         }
@@ -201,7 +201,7 @@ QPair<bool, double> ConverterRunner::getValidatedNumberValue(const QString &valu
     }
 }
 
-QPair<QStringView, QStringView> ConverterRunner::parseQueryUnits(const QStringView beforeValue, const QStringView afterValue)
+std::pair<QStringView, QStringView> ConverterRunner::parseQueryUnits(const QStringView beforeValue, const QStringView afterValue)
 {
     if (!beforeValue.isEmpty()) {
         if (afterValue.isEmpty()) {

@@ -48,11 +48,11 @@ void GroupingContainment::migrateFromContainer()
     KConfigGroup oldContCg = KConfigGroup(&rootCg, QString::number(oldContId));
 
     // Copy everything all the applets inside, all the subgroup of any applet
-    QQueue<QPair<KConfigGroup, KConfigGroup>> queue;
-    queue.enqueue(qMakePair(oldContCg, ownCg));
+    QQueue<std::pair<KConfigGroup, KConfigGroup>> queue;
+    queue.enqueue(std::make_pair(oldContCg, ownCg));
     // Iterative Tree traversal of the grouping containment configuration
     while (!queue.isEmpty()) {
-        QPair<KConfigGroup, KConfigGroup> current = queue.dequeue();
+        std::pair<KConfigGroup, KConfigGroup> current = queue.dequeue();
         const KConfigGroup &currentSource = current.first;
         KConfigGroup &currentDest = current.second;
 
@@ -66,7 +66,7 @@ void GroupingContainment::migrateFromContainer()
         for (const QString &group : groups) {
             KConfigGroup sourceSubGroup = currentSource.group(group);
             KConfigGroup destSubGroup = currentDest.group(group);
-            queue.enqueue(qMakePair(sourceSubGroup, destSubGroup));
+            queue.enqueue(std::make_pair(sourceSubGroup, destSubGroup));
         }
     }
 

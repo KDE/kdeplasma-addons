@@ -49,9 +49,9 @@ private:
     QTimer *m_currencyUpdateTimer;
 
     const KRunner::Actions actionList;
-    QPair<bool, double> stringToDouble(const QStringView &value);
-    QPair<bool, double> getValidatedNumberValue(const QString &value);
-    QPair<QStringView, QStringView> parseQueryUnits(const QStringView beforeValue, const QStringView afterValue);
+    std::pair<bool, double> stringToDouble(const QStringView &value);
+    std::pair<bool, double> getValidatedNumberValue(const QString &value);
+    std::pair<QStringView, QStringView> parseQueryUnits(const QStringView beforeValue, const QStringView afterValue);
     QList<KUnitConversion::Unit> createResultUnits(QString &outputUnitString, const KUnitConversion::UnitCategory &category);
 };
 
