@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-04-09 00:46+0000\n"
+"POT-Creation-Date: 2026-11-30 15:48+0000\n"
 "PO-Revision-Date: 2022-02-03 19:43+0100\n"
 "Last-Translator: Xavier Besnard <xavier.besnard@neuf.fr>\n"
 "Language-Team: French <kde-francophone@kde.org>\n"
@@ -121,7 +121,7 @@ msgstr "Cacher les icônes"
 msgid "Show hidden icons"
 msgstr "Afficher les icônes cachées"
 
-#: main.qml:341
+#: main.qml:342
 #, kde-format
 msgctxt "@action"
 msgid "Add Launcher…"

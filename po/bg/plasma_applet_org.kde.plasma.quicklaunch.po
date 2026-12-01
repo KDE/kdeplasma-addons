@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeplasma-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-04-09 00:46+0000\n"
+"POT-Creation-Date: 2026-11-30 15:48+0000\n"
 "PO-Revision-Date: 2024-05-13 22:47+0200\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
@@ -115,7 +115,7 @@ msgstr "Скриване на икони"
 msgid "Show hidden icons"
 msgstr "Показване на скрити икони"
 
-#: main.qml:341
+#: main.qml:342
 #, kde-format
 msgctxt "@action"
 msgid "Add Launcher…"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-04-09 00:46+0000\n"
+"POT-Creation-Date: 2026-11-30 15:48+0000\n"
 "PO-Revision-Date: 2016-02-07 11:57+0200\n"
 "Last-Translator: Dimitris Kardarakos <dimkard@gmail.com>\n"
 "Language-Team: Greek <kde-i18n-el@kde.org>\n"
@@ -118,7 +118,7 @@ msgstr "Απόκρυψη εικονιδίων"
 msgid "Show hidden icons"
 msgstr "Εμφάνιση κρυφών εικονιδίων"
 
-#: main.qml:341
+#: main.qml:342
 #, kde-format
 msgctxt "@action"
 msgid "Add Launcher…"
