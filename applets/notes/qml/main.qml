@@ -45,6 +45,8 @@ PlasmoidItem {
 
     property Note note: noteManager.loadNote(Plasmoid.configuration.noteId, Plasmoid.id);
 
+    readonly property bool customColor: Plasmoid.configuration.color === "custom"
+
     // define colors used for icons in ToolButtons and for text in TextArea.
     // this is deliberately _NOT_ the theme color as we are over a known bright background!
     // except in a panel when it is translucent, the panel background is used, so we use the normal text color.
@@ -52,6 +54,8 @@ PlasmoidItem {
     readonly property color textIconColor: {
         if (noBackground) {
             return Kirigami.Theme.textColor;
+        } else if (root.customColor) {
+            return Kirigami.ColorUtils.brightnessForColor(Plasmoid.configuration.customColor) === Kirigami.ColorUtils.Dark ? "#dfdfdf" : "#202020";
         } else if (Plasmoid.configuration.color === "black" || Plasmoid.configuration.color === "translucent-light") {
             return "#dfdfdf";
         }
@@ -135,6 +139,13 @@ PlasmoidItem {
 
         imagePath: root.noBackground ? "" : "widgets/notes"
         elementId: Plasmoid.configuration.color + "-notes"
+
+        // The theme has no "custom-notes" element, so the item above draws nothing.
+        TintedNote {
+            anchors.fill: parent
+            visible: root.customColor
+            tintColor: Plasmoid.configuration.customColor
+        }
 
         DocumentHandler {
             id: documentHandler

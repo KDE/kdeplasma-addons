@@ -11,6 +11,11 @@
       <default>yellow</default>
     </entry>
 
+    <!-- Used when "color" is "custom". -->
+    <entry name="customColor" type="Color">
+      <default>#ffffff</default>
+    </entry>
+
     <entry name="fontSize" type="int">
     </entry>
 

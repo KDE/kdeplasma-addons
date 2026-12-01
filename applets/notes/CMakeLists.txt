@@ -4,6 +4,7 @@ plasma_add_applet(org.kde.plasma.notes GENERATE_APPLET_CLASS
     QML_SOURCES
         qml/main.qml
         qml/ShortcutMenuItem.qml
+        qml/TintedNote.qml
         qml/configAppearance.qml
         qml/config.qml
     CPP_SOURCES
