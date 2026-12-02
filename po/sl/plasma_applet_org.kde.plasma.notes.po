@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_notes\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-17 13:06+0000\n"
+"POT-Creation-Date: 2026-12-01 21:35+0000\n"
 "PO-Revision-Date: 2026-11-02 11:53+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
@@ -30,235 +30,270 @@ msgctxt "@title"
 msgid "Appearance"
 msgstr "Videz"
 
-#: qml/configAppearance.qml:28
-#, kde-format
-msgctxt "@label:spinbox"
-msgid "Text font size:"
-msgstr "Velikost pisave:"
-
-#: qml/configAppearance.qml:35
-#, kde-format
-msgctxt "@item:valuesuffix %1 is font size in points"
-msgid "%1pt"
-msgstr "%1pt"
-
-#: qml/configAppearance.qml:75
+#: qml/configAppearance.qml:32
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A white sticky note"
 msgstr "Belo lepljivo sporočilce"
 
-#: qml/configAppearance.qml:76
+#: qml/configAppearance.qml:33
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A black sticky note"
 msgstr "Črno lepljivo sporočilce"
 
-#: qml/configAppearance.qml:77
+#: qml/configAppearance.qml:34
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A red sticky note"
 msgstr "Rdeče lepljivo sporočilce"
 
-#: qml/configAppearance.qml:78
+#: qml/configAppearance.qml:35
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "An orange sticky note"
 msgstr "Oranžno lepljivo sporočilce"
 
-#: qml/configAppearance.qml:79
+#: qml/configAppearance.qml:36
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A yellow sticky note"
 msgstr "Rumeno lepljivo sporočilce"
 
-#: qml/configAppearance.qml:80
+#: qml/configAppearance.qml:37
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A green sticky note"
 msgstr "Zeleno lepljivo sporočilce"
 
-#: qml/configAppearance.qml:81
+#: qml/configAppearance.qml:38
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A blue sticky note"
 msgstr "Modro lepljivo sporočilce"
 
-#: qml/configAppearance.qml:82
+#: qml/configAppearance.qml:39
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A pink sticky note"
 msgstr "Rožnato lepljivo sporočilce"
 
-#: qml/configAppearance.qml:83
+#: qml/configAppearance.qml:40
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A transparent sticky note"
 msgstr "Prosojno lepljivo sporočilce"
 
-#: qml/configAppearance.qml:84
+#: qml/configAppearance.qml:41
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A transparent sticky note with light text"
 msgstr "Prosojno lepljivo sporočilce s svetlim besedilom"
 
-#: qml/main.qml:308
+#: qml/configAppearance.qml:42
+#, fuzzy, kde-format
+#| msgid "Use custom color:"
+msgctxt "@item text on sticky note color option"
+msgid "A sticky note with a custom color"
+msgstr "Uporabi barvo po meri:"
+
+#: qml/configAppearance.qml:69
+#, fuzzy, kde-format
+#| msgid "Notes Color"
+msgctxt "@title:window"
+msgid "Choose Note Color"
+msgstr "Barva opomb"
+
+#: qml/configAppearance.qml:76
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Text font size:"
+msgstr "Velikost pisave:"
+
+#: qml/configAppearance.qml:83
+#, kde-format
+msgctxt "@item:valuesuffix %1 is font size in points"
+msgid "%1pt"
+msgstr "%1pt"
+
+#: qml/configAppearance.qml:92
+#, fuzzy, kde-format
+#| msgid "Notes color:"
+msgctxt "@label"
+msgid "Note color:"
+msgstr "Barva opomb:"
+
+#: qml/configAppearance.qml:126
+#, kde-format
+msgctxt ""
+"@label one letter standing for text, shown on the button of the transparent "
+"sticky note with light text"
+msgid "A"
+msgstr ""
+
+#: qml/configAppearance.qml:160
+#, kde-format
+msgctxt "@label"
+msgid "Preview:"
+msgstr ""
+
+#: qml/main.qml:319
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Undo"
 msgstr "Razveljavi"
 
-#: qml/main.qml:316
+#: qml/main.qml:327
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Redo"
 msgstr "Uveljavi"
 
-#: qml/main.qml:326
+#: qml/main.qml:337
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Cut"
 msgstr "Izreži"
 
-#: qml/main.qml:334
+#: qml/main.qml:345
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Copy"
 msgstr "Kopiraj"
 
-#: qml/main.qml:342
+#: qml/main.qml:353
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Paste"
 msgstr "Prilepi"
 
-#: qml/main.qml:348
+#: qml/main.qml:359
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Paste with Full Formatting"
 msgstr "Prilepi s polnim oblikovanjem"
 
-#: qml/main.qml:355
+#: qml/main.qml:366
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Remove Formatting"
 msgstr "Odstrani oblikovanje"
 
-#: qml/main.qml:370
+#: qml/main.qml:381
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Delete"
 msgstr "Izbriši"
 
-#: qml/main.qml:377
+#: qml/main.qml:388
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Clear"
 msgstr "Očisti"
 
-#: qml/main.qml:387
+#: qml/main.qml:398
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Select All"
 msgstr "Izberi vse"
 
-#: qml/main.qml:519
+#: qml/main.qml:530
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Bold"
 msgstr "Krepko"
 
-#: qml/main.qml:532
+#: qml/main.qml:543
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Italic"
 msgstr "Ležeče"
 
-#: qml/main.qml:545
+#: qml/main.qml:556
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Underline"
 msgstr "Podčrtano"
 
-#: qml/main.qml:558
+#: qml/main.qml:569
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Strikethrough"
 msgstr "Prečrtano"
 
-#: qml/main.qml:632
+#: qml/main.qml:643
 #, kde-format
 msgctxt "@action:button pin popup for panel widget"
 msgid "Keep Open"
 msgstr "Ohranjaj odprto"
 
-#: qml/main.qml:662
+#: qml/main.qml:673
 #, kde-format
 msgctxt "@title;window dialog title"
 msgid "Discard this note?"
 msgstr "Naj zavržem to sporočilce?"
 
-#: qml/main.qml:663
+#: qml/main.qml:674
 #, kde-format
 msgctxt "@info"
 msgid "Are you sure you want to discard this note?"
 msgstr "Ali ste prepričani, da želite zavreči to sporočilce?"
 
-#: qml/main.qml:688
+#: qml/main.qml:699
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "White"
 msgstr "Belo"
 
-#: qml/main.qml:689
+#: qml/main.qml:700
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Black"
 msgstr "Črno"
 
-#: qml/main.qml:690
+#: qml/main.qml:701
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Red"
 msgstr "Rdeče"
 
-#: qml/main.qml:691
+#: qml/main.qml:702
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Orange"
 msgstr "Oranžno"
 
-#: qml/main.qml:692
+#: qml/main.qml:703
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Yellow"
 msgstr "Rumeno"
 
-#: qml/main.qml:693
+#: qml/main.qml:704
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Green"
 msgstr "Zeleno"
 
-#: qml/main.qml:694
+#: qml/main.qml:705
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Blue"
 msgstr "Modro"
 
-#: qml/main.qml:695
+#: qml/main.qml:706
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Pink"
 msgstr "Rožnato"
 
-#: qml/main.qml:696
+#: qml/main.qml:707
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Transparent"
 msgstr "Prosojno"
 
-#: qml/main.qml:700
+#: qml/main.qml:711
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Transparent Light"
@@ -312,9 +347,6 @@ msgstr "Prosojno svetlo"
 #~ msgid "Use theme color"
 #~ msgstr "Uporabi barvo teme"
 
-#~ msgid "Use custom color:"
-#~ msgstr "Uporabi barvo po meri:"
-
 #~ msgid "Active line highlight color:"
 #~ msgstr "Barva poudarjanja dejavne vrstice:"
 
@@ -324,17 +356,11 @@ msgstr "Prosojno svetlo"
 #~ msgid "Theme"
 #~ msgstr "Tema"
 
-#~ msgid "Notes color:"
-#~ msgstr "Barva opomb:"
-
 #~ msgid "Spell Check"
 #~ msgstr "Preverjanje črkovanja"
 
 #~ msgid "Enable spell check:"
 #~ msgstr "Omogoči preverjanje črkovanja:"
-
-#~ msgid "Notes Color"
-#~ msgstr "Barva opomb"
 
 #~ msgid "General"
 #~ msgstr "Splošno"

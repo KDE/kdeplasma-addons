@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-18 01:12+0000\n"
-"PO-Revision-Date: 2026-11-08 09:01+0100\n"
+"PO-Revision-Date: 2026-12-01 11:13+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -63,9 +63,7 @@ msgid "Randomize order"
 msgstr "Naključen vrstni red"
 
 #: qml/ConfigBehavior.qml:95
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Pause slideshow when cursor is over image"
+#, kde-format
 msgctxt "@option:check"
 msgid "Pause slideshow when hovered"
 msgstr "Zaustavi prikaz slik, kadar je kazalka nad sliko"
@@ -165,15 +163,13 @@ msgstr "Slika ni preoblikovana"
 #, kde-format
 msgctxt "@option:check prefix completes … Open in external application"
 msgid "When clicking image:"
-msgstr ""
+msgstr "Ob kliku na sliko:"
 
 #: qml/ConfigBehavior.qml:153
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Click on image to open in external application"
+#, kde-format
 msgctxt "@option:check"
 msgid "Open in external application"
-msgstr "Klik na sliko odpre sliko v zunanjem pregledovalniku"
+msgstr "Odpri v zunanji aplikaciji"
 
 #: qml/ConfigMedia.qml:26
 #, kde-format

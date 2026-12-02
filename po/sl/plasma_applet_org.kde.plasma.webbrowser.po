@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kdeplasma-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-17 13:06+0000\n"
-"PO-Revision-Date: 2026-11-02 11:56+0100\n"
+"PO-Revision-Date: 2026-12-01 11:22+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -46,7 +46,7 @@ msgstr "Favicon spletišča"
 #, kde-format
 msgctxt "@option:radio"
 msgid "Custom icon"
-msgstr ""
+msgstr "Ikona po meri"
 
 #: qml/ConfigAppearance.qml:57
 #, kde-format
@@ -95,26 +95,22 @@ msgid "Display Navigation Bar"
 msgstr "Prikaži krmilno letvico"
 
 #: qml/ConfigGeneral.qml:22
-#, fuzzy, kde-format
-#| msgctxt "@title:group"
-#| msgid "On startup:"
+#, kde-format
 msgctxt "@title:group"
 msgid "On startup, load:"
-msgstr "Ob začetku:"
+msgstr "Ob začetku, naloži:"
 
 #: qml/ConfigGeneral.qml:25
-#, fuzzy, kde-format
-#| msgctxt "@option:radio"
-#| msgid "Load last-visited page"
+#, kde-format
 msgctxt "@option:radio"
 msgid "Last-visited page"
-msgstr "Naloži nazadnje obiskano stran"
+msgstr "Nazadnje obiskano stran"
 
 #: qml/ConfigGeneral.qml:56
 #, kde-format
 msgctxt "@info"
 msgid "Type URL or leave empty for blank page"
-msgstr ""
+msgstr "Vnesite URL ali pustite prazno za prazno stran"
 
 #: qml/ConfigGeneral.qml:66
 #, kde-format
@@ -123,12 +119,10 @@ msgid "Content scaling:"
 msgstr "Merilo prilagojeno vsebini:"
 
 #: qml/ConfigGeneral.qml:69
-#, fuzzy, kde-format
-#| msgctxt "@option:radio"
-#| msgid "Fixed scale:"
+#, kde-format
 msgctxt "@option:radio"
 msgid "Fixed scale"
-msgstr "Fiksno merilo:"
+msgstr "Fiksno merilo"
 
 #: qml/ConfigGeneral.qml:106
 #, kde-format
