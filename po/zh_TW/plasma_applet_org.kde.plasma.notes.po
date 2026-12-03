@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: plasma_applet_notes\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-01 21:35+0000\n"
-"PO-Revision-Date: 2026-11-12 19:17+0900\n"
+"PO-Revision-Date: 2026-12-02 17:33+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
 "Language: zh_TW\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "dot tw>\n"
-"X-Generator: Lokalize 26.11.70\n"
+"X-Generator: Lokalize 27.03.70\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: qml/config.qml:13
@@ -94,13 +94,13 @@ msgstr "淺色文字的透明便條"
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A sticky note with a custom color"
-msgstr ""
+msgstr "自訂顏色的便條"
 
 #: qml/configAppearance.qml:69
 #, kde-format
 msgctxt "@title:window"
 msgid "Choose Note Color"
-msgstr ""
+msgstr "選擇便條顏色"
 
 #: qml/configAppearance.qml:76
 #, kde-format
@@ -118,7 +118,7 @@ msgstr "%1pt"
 #, kde-format
 msgctxt "@label"
 msgid "Note color:"
-msgstr ""
+msgstr "便條顏色："
 
 #: qml/configAppearance.qml:126
 #, kde-format
@@ -126,13 +126,13 @@ msgctxt ""
 "@label one letter standing for text, shown on the button of the transparent "
 "sticky note with light text"
 msgid "A"
-msgstr ""
+msgstr "文"
 
 #: qml/configAppearance.qml:160
 #, kde-format
 msgctxt "@label"
 msgid "Preview:"
-msgstr ""
+msgstr "預覽："
 
 #: qml/main.qml:319
 #, kde-format

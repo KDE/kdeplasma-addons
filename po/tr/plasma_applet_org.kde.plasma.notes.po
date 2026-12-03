@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: kdeplasma-addons-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-01 21:35+0000\n"
-"PO-Revision-Date: 2026-11-15 18:54+0300\n"
+"PO-Revision-Date: 2026-12-02 19:01+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -91,13 +91,13 @@ msgstr "Açık renkli metin içeren saydam yapışkan not"
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A sticky note with a custom color"
-msgstr ""
+msgstr "Özel renkli bir yapışkan not"
 
 #: qml/configAppearance.qml:69
 #, kde-format
 msgctxt "@title:window"
 msgid "Choose Note Color"
-msgstr ""
+msgstr "Not Rengi Seç"
 
 #: qml/configAppearance.qml:76
 #, kde-format
@@ -115,7 +115,7 @@ msgstr "%1 pt"
 #, kde-format
 msgctxt "@label"
 msgid "Note color:"
-msgstr ""
+msgstr "Not rengi:"
 
 #: qml/configAppearance.qml:126
 #, kde-format
@@ -123,13 +123,13 @@ msgctxt ""
 "@label one letter standing for text, shown on the button of the transparent "
 "sticky note with light text"
 msgid "A"
-msgstr ""
+msgstr "A"
 
 #: qml/configAppearance.qml:160
 #, kde-format
 msgctxt "@label"
 msgid "Preview:"
-msgstr ""
+msgstr "Ön izleme:"
 
 #: qml/main.qml:319
 #, kde-format

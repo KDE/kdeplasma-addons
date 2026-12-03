@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeplasma-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-18 01:12+0000\n"
+"POT-Creation-Date: 2026-12-03 01:03+0000\n"
 "PO-Revision-Date: 2024-12-15 15:57+0530\n"
 "Last-Translator: Kali <EMAIL@ADDRESS>\n"
 "Language-Team: Hindi <fedora-trans-hi@redhat.com>\n"
@@ -447,7 +447,7 @@ msgctxt "@title"
 msgid "Units"
 msgstr ""
 
-#: qml/config/ConfigAppearance.qml:48 qml/config/ConfigWeatherStation.qml:120
+#: qml/config/ConfigAppearance.qml:48 qml/config/ConfigWeatherStation.qml:58
 #, kde-format
 msgctxt "@label:info. %1 is the name of a weather service"
 msgid ""
@@ -551,74 +551,74 @@ msgctxt "@label:listbox"
 msgid "Visibility:"
 msgstr ""
 
-#: qml/config/ConfigWeatherStation.qml:59
+#: qml/config/ConfigWeatherStation.qml:67
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Update every:"
 msgstr ""
 
-#: qml/config/ConfigWeatherStation.qml:62
+#: qml/config/ConfigWeatherStation.qml:73
 #, kde-format
 msgid "%1 minute"
 msgid_plural "%1 minutes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: qml/config/ConfigWeatherStation.qml:74
+#: qml/config/ConfigWeatherStation.qml:86
 #, kde-format
 msgctxt "@label"
 msgid "Location:"
 msgstr ""
 
-#: qml/config/ConfigWeatherStation.qml:87
+#: qml/config/ConfigWeatherStation.qml:99
 #, kde-format
 msgctxt "No location is currently selected"
 msgid "None selected"
 msgstr ""
 
-#: qml/config/ConfigWeatherStation.qml:93
+#: qml/config/ConfigWeatherStation.qml:106
 #, kde-format
 msgctxt "@label"
 msgid "Provider:"
 msgstr ""
 
-#: qml/config/ConfigWeatherStation.qml:131
+#: qml/config/ConfigWeatherStation.qml:147
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Enter new location"
 msgstr ""
 
-#: qml/config/ConfigWeatherStation.qml:131
+#: qml/config/ConfigWeatherStation.qml:147
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Enter location"
 msgstr ""
 
-#: qml/config/ConfigWeatherStation.qml:211
+#: qml/config/ConfigWeatherStation.qml:225
 #, kde-format
 msgctxt "A weather station location and the weather service it comes from"
 msgid "%1 (%2)"
 msgstr ""
 
-#: qml/config/ConfigWeatherStation.qml:242
+#: qml/config/ConfigWeatherStation.qml:256
 #, kde-format
 msgctxt "@info"
 msgid "No weather stations found for '%1'"
 msgstr ""
 
-#: qml/config/ConfigWeatherStation.qml:244
+#: qml/config/ConfigWeatherStation.qml:258
 #, kde-format
 msgctxt "@info"
 msgid "Search for a weather station to change your location"
 msgstr ""
 
-#: qml/config/ConfigWeatherStation.qml:246
+#: qml/config/ConfigWeatherStation.qml:260
 #, kde-format
 msgctxt "@info"
 msgid "Search for a weather station to set your location"
 msgstr ""
 
-#: qml/config/ConfigWeatherStation.qml:249
+#: qml/config/ConfigWeatherStation.qml:263
 #, kde-format
 msgctxt "@info:usagetip"
 msgid ""

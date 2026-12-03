@@ -5,7 +5,7 @@
 # Rinse de Vries <rinsedevries@kde.nl>, 2008.
 # Kristof Bal <kristof.bal@gmail.com>, 2008, 2009.
 # Bram Schoenmakers <bramschoenmakers@kde.nl>, 2009.
-# SPDX-FileCopyrightText: 2009, 2023, 2025 Freek de Kruijf <f.de.kruijf@hetnet.nl>
+# SPDX-FileCopyrightText: 2009, 2023, 2025-2026 Freek de Kruijf <f.de.kruijf@hetnet.nl>
 # SPDX-FileCopyrightText: 2009, 2026 Freek de Kruijf <freek@opensuse.org>
 # Freek de Kruijf <freekdekruijf@kde.nl>, 2011, 2015, 2018, 2019, 2021, 2023.
 msgid ""
@@ -13,14 +13,14 @@ msgstr ""
 "Project-Id-Version: plasma_applet_notes\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-01 21:35+0000\n"
-"PO-Revision-Date: 2026-11-02 12:43+0100\n"
-"Last-Translator: freek <freekdekruijf@kde.nl>\n"
+"PO-Revision-Date: 2026-12-02 12:43+0100\n"
+"Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 25.04.3\n"
+"X-Generator: Lokalize 26.08.3\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 #: qml/config.qml:13
@@ -90,18 +90,16 @@ msgid "A transparent sticky note with light text"
 msgstr "Een transparante plaknotitie met lichte tekst"
 
 #: qml/configAppearance.qml:42
-#, fuzzy, kde-format
-#| msgid "Use custom color:"
+#, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A sticky note with a custom color"
-msgstr "Aangepaste kleur gebruiken:"
+msgstr "Een zelfklevend briefje in een aangepaste kleur"
 
 #: qml/configAppearance.qml:69
-#, fuzzy, kde-format
-#| msgid "Notes Color"
+#, kde-format
 msgctxt "@title:window"
 msgid "Choose Note Color"
-msgstr "Notitiekleur"
+msgstr "Notitiekleur kiezen"
 
 #: qml/configAppearance.qml:76
 #, kde-format
@@ -116,8 +114,7 @@ msgid "%1pt"
 msgstr "%1pt"
 
 #: qml/configAppearance.qml:92
-#, fuzzy, kde-format
-#| msgid "Notes color:"
+#, kde-format
 msgctxt "@label"
 msgid "Note color:"
 msgstr "Notitiekleur:"
@@ -128,13 +125,13 @@ msgctxt ""
 "@label one letter standing for text, shown on the button of the transparent "
 "sticky note with light text"
 msgid "A"
-msgstr ""
+msgstr "A"
 
 #: qml/configAppearance.qml:160
 #, kde-format
 msgctxt "@label"
 msgid "Preview:"
-msgstr ""
+msgstr "Voorbeeld:"
 
 #: qml/main.qml:319
 #, kde-format

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_weather\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-18 01:12+0000\n"
+"POT-Creation-Date: 2026-12-03 01:03+0000\n"
 "PO-Revision-Date: 2026-11-12 17:46+0200\n"
 "Last-Translator: Moo <<>>\n"
 "Language-Team: Lithuanian <kde-i18n-lt@kde.org>\n"
@@ -450,7 +450,7 @@ msgctxt "@title"
 msgid "Units"
 msgstr "Vienetai"
 
-#: qml/config/ConfigAppearance.qml:48 qml/config/ConfigWeatherStation.qml:120
+#: qml/config/ConfigAppearance.qml:48 qml/config/ConfigWeatherStation.qml:58
 #, kde-format
 msgctxt "@label:info. %1 is the name of a weather service"
 msgid ""
@@ -556,13 +556,13 @@ msgctxt "@label:listbox"
 msgid "Visibility:"
 msgstr "Matomumas:"
 
-#: qml/config/ConfigWeatherStation.qml:59
+#: qml/config/ConfigWeatherStation.qml:67
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Update every:"
 msgstr "Atnaujinti kas:"
 
-#: qml/config/ConfigWeatherStation.qml:62
+#: qml/config/ConfigWeatherStation.qml:73
 #, kde-format
 msgid "%1 minute"
 msgid_plural "%1 minutes"
@@ -571,61 +571,61 @@ msgstr[1] "%1 minutes"
 msgstr[2] "%1 minučių"
 msgstr[3] "%1 minutę"
 
-#: qml/config/ConfigWeatherStation.qml:74
+#: qml/config/ConfigWeatherStation.qml:86
 #, kde-format
 msgctxt "@label"
 msgid "Location:"
 msgstr "Vietovė:"
 
-#: qml/config/ConfigWeatherStation.qml:87
+#: qml/config/ConfigWeatherStation.qml:99
 #, kde-format
 msgctxt "No location is currently selected"
 msgid "None selected"
 msgstr "Nepasirinkta"
 
-#: qml/config/ConfigWeatherStation.qml:93
+#: qml/config/ConfigWeatherStation.qml:106
 #, kde-format
 msgctxt "@label"
 msgid "Provider:"
 msgstr "Teikėjas:"
 
-#: qml/config/ConfigWeatherStation.qml:131
+#: qml/config/ConfigWeatherStation.qml:147
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Enter new location"
 msgstr "Įveskite naują vietovę"
 
-#: qml/config/ConfigWeatherStation.qml:131
+#: qml/config/ConfigWeatherStation.qml:147
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Enter location"
 msgstr "Įveskite vietovę"
 
-#: qml/config/ConfigWeatherStation.qml:211
+#: qml/config/ConfigWeatherStation.qml:225
 #, kde-format
 msgctxt "A weather station location and the weather service it comes from"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
-#: qml/config/ConfigWeatherStation.qml:242
+#: qml/config/ConfigWeatherStation.qml:256
 #, kde-format
 msgctxt "@info"
 msgid "No weather stations found for '%1'"
 msgstr "Nerasta jokių orų stočių, skirtų „%1“"
 
-#: qml/config/ConfigWeatherStation.qml:244
+#: qml/config/ConfigWeatherStation.qml:258
 #, kde-format
 msgctxt "@info"
 msgid "Search for a weather station to change your location"
 msgstr "Ieškokite meteorologinę stotį norėdami pakeisti savo vietovę"
 
-#: qml/config/ConfigWeatherStation.qml:246
+#: qml/config/ConfigWeatherStation.qml:260
 #, kde-format
 msgctxt "@info"
 msgid "Search for a weather station to set your location"
 msgstr "Ieškokite meteorologinę stotį norėdami nustatyti savo vietovę"
 
-#: qml/config/ConfigWeatherStation.qml:249
+#: qml/config/ConfigWeatherStation.qml:263
 #, kde-format
 msgctxt "@info:usagetip"
 msgid ""

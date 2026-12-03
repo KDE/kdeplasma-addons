@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: plasma_applet_timer\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-24 01:07+0000\n"
-"PO-Revision-Date: 2026-11-19 22:15+0900\n"
+"PO-Revision-Date: 2026-12-02 17:33+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
 "Language: zh_TW\n"
@@ -130,12 +130,10 @@ msgid "Always show"
 msgstr "總是顯示"
 
 #: configGeneral.qml:92
-#, fuzzy, kde-format
-#| msgctxt "item:inlistbox completes Remaining Time…"
-#| msgid "Show on large widgets and popups"
+#, kde-format
 msgctxt "item:inlistbox completes Remaining Time…"
 msgid "Show only in popups"
-msgstr "於大元件與彈出視窗顯示"
+msgstr "只在彈出視窗顯示"
 
 #: configGeneral.qml:99
 #, kde-format

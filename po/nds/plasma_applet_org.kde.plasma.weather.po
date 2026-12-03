@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_weather\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-18 01:12+0000\n"
+"POT-Creation-Date: 2026-12-03 01:03+0000\n"
 "PO-Revision-Date: 2009-09-09 23:03+0200\n"
 "Last-Translator: Sönke Dibbern <s_dibbern@web.de>\n"
 "Language-Team: Low Saxon <kde-i18n-nds@kde.org>\n"
@@ -455,7 +455,7 @@ msgctxt "@title"
 msgid "Units"
 msgstr "Eenheiten"
 
-#: qml/config/ConfigAppearance.qml:48 qml/config/ConfigWeatherStation.qml:120
+#: qml/config/ConfigAppearance.qml:48 qml/config/ConfigWeatherStation.qml:58
 #, kde-format
 msgctxt "@label:info. %1 is the name of a weather service"
 msgid ""
@@ -569,14 +569,14 @@ msgctxt "@label:listbox"
 msgid "Visibility:"
 msgstr "Sichtigkeit: %1"
 
-#: qml/config/ConfigWeatherStation.qml:59
+#: qml/config/ConfigWeatherStation.qml:67
 #, fuzzy, kde-format
 #| msgid "Update every:"
 msgctxt "@label:spinbox"
 msgid "Update every:"
 msgstr "Opfrischen jümmers na:"
 
-#: qml/config/ConfigWeatherStation.qml:62
+#: qml/config/ConfigWeatherStation.qml:73
 #, fuzzy, kde-format
 #| msgid " minute"
 #| msgid_plural " minutes"
@@ -585,40 +585,40 @@ msgid_plural "%1 minutes"
 msgstr[0] "Minuut"
 msgstr[1] "Minuut"
 
-#: qml/config/ConfigWeatherStation.qml:74
+#: qml/config/ConfigWeatherStation.qml:86
 #, fuzzy, kde-format
 #| msgid "Location"
 msgctxt "@label"
 msgid "Location:"
 msgstr "Oort"
 
-#: qml/config/ConfigWeatherStation.qml:87
+#: qml/config/ConfigWeatherStation.qml:99
 #, kde-format
 msgctxt "No location is currently selected"
 msgid "None selected"
 msgstr ""
 
-#: qml/config/ConfigWeatherStation.qml:93
+#: qml/config/ConfigWeatherStation.qml:106
 #, kde-format
 msgctxt "@label"
 msgid "Provider:"
 msgstr ""
 
-#: qml/config/ConfigWeatherStation.qml:131
+#: qml/config/ConfigWeatherStation.qml:147
 #, fuzzy, kde-format
 #| msgid "Weather Units"
 msgctxt "@info:placeholder"
 msgid "Enter new location"
 msgstr "Weder-Eenheiten"
 
-#: qml/config/ConfigWeatherStation.qml:131
+#: qml/config/ConfigWeatherStation.qml:147
 #, fuzzy, kde-format
 #| msgid "Weather Units"
 msgctxt "@info:placeholder"
 msgid "Enter location"
 msgstr "Weder-Eenheiten"
 
-#: qml/config/ConfigWeatherStation.qml:211
+#: qml/config/ConfigWeatherStation.qml:225
 #, fuzzy, kde-format
 #| msgctxt "certain weather condition, probability percentage"
 #| msgid "%1 (%2%)"
@@ -626,25 +626,25 @@ msgctxt "A weather station location and the weather service it comes from"
 msgid "%1 (%2)"
 msgstr "%1 (%2%)"
 
-#: qml/config/ConfigWeatherStation.qml:242
+#: qml/config/ConfigWeatherStation.qml:256
 #, kde-format
 msgctxt "@info"
 msgid "No weather stations found for '%1'"
 msgstr ""
 
-#: qml/config/ConfigWeatherStation.qml:244
+#: qml/config/ConfigWeatherStation.qml:258
 #, kde-format
 msgctxt "@info"
 msgid "Search for a weather station to change your location"
 msgstr ""
 
-#: qml/config/ConfigWeatherStation.qml:246
+#: qml/config/ConfigWeatherStation.qml:260
 #, kde-format
 msgctxt "@info"
 msgid "Search for a weather station to set your location"
 msgstr ""
 
-#: qml/config/ConfigWeatherStation.qml:249
+#: qml/config/ConfigWeatherStation.qml:263
 #, kde-format
 msgctxt "@info:usagetip"
 msgid ""

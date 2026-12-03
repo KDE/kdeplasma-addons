@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: plasma_applet_notes\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-01 21:35+0000\n"
-"PO-Revision-Date: 2026-11-02 07:45+0200\n"
+"PO-Revision-Date: 2026-12-02 07:47+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -90,19 +90,17 @@ msgid "A transparent sticky note with light text"
 msgstr "Полупрозрачная заметка со светлым текстом"
 
 #: qml/configAppearance.qml:42
-#, fuzzy, kde-format
-#| msgid "Use custom color:"
+#, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A sticky note with a custom color"
-msgstr "Использовать выбранный цвет:"
+msgstr "Заметка выбранного цвета"
 
 # BUGME: не цвет текста, а цвет "бумажки", т.е. фона --aspotashev
 #: qml/configAppearance.qml:69
-#, fuzzy, kde-format
-#| msgid "Notes Color"
+#, kde-format
 msgctxt "@title:window"
 msgid "Choose Note Color"
-msgstr "Цвет текста"
+msgstr "Выбор цвета заметки"
 
 #: qml/configAppearance.qml:76
 #, kde-format
@@ -117,11 +115,10 @@ msgid "%1pt"
 msgstr "%1 пт"
 
 #: qml/configAppearance.qml:92
-#, fuzzy, kde-format
-#| msgid "Notes color:"
+#, kde-format
 msgctxt "@label"
 msgid "Note color:"
-msgstr "Цвет заметок:"
+msgstr "Цвет заметки:"
 
 #: qml/configAppearance.qml:126
 #, kde-format
@@ -129,13 +126,13 @@ msgctxt ""
 "@label one letter standing for text, shown on the button of the transparent "
 "sticky note with light text"
 msgid "A"
-msgstr ""
+msgstr "А"
 
 #: qml/configAppearance.qml:160
 #, kde-format
 msgctxt "@label"
 msgid "Preview:"
-msgstr ""
+msgstr "Предварительный просмотр:"
 
 #: qml/main.qml:319
 #, kde-format
