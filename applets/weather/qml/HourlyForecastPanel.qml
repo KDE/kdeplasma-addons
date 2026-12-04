@@ -107,6 +107,13 @@ ColumnLayout {
 
     spacing: Kirigami.Units.smallSpacing
 
+    PlasmaComponents.Label {
+        id: headerLabel
+        text: root.visibleSeries[0].legendText
+        visible: root.visibleSeries.length === 1
+        Layout.alignment: Qt.AlignLeft
+    }
+
     PlasmaComponents.TabBar {
         id: tabBar
 
