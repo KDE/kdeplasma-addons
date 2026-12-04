@@ -145,22 +145,28 @@ int FutureHoursPoints::hoursPerDay() const
 
 int FutureHoursPoints::totalDays() const
 {
-    if (m_futureHours->rowCount() == 0)
+    const int count = m_futureHours->rowCount();
+    if (count == 0) {
         return 0;
+    }
+
+    const QDateTime firstTimestamp = m_futureHours->data(m_futureHours->index(0), FutureHours::Timestamp).toDateTime();
+    if (!firstTimestamp.isValid()) {
+        return 0;
+    }
 
     int days = 1;
+    QDate currentDay = firstTimestamp.date();
 
-    QDateTime startDate = m_futureHours->data(m_futureHours->index(0), FutureHours::Timestamp).toDateTime();
-
-    for (int hourPosition = 1; hourPosition < m_futureHours->rowCount(); ++hourPosition) {
-        QDateTime date = m_futureHours->data(m_futureHours->index(hourPosition), FutureHours::Timestamp).toDateTime();
-
-        if (!date.isValid()) {
+    for (int hourPosition = 1; hourPosition < count; ++hourPosition) {
+        const QDateTime timestamp = m_futureHours->data(m_futureHours->index(hourPosition), FutureHours::Timestamp).toDateTime();
+        if (!timestamp.isValid()) {
             break;
         }
 
-        if (date >= startDate.addDays(1)) {
-            startDate = date;
+        const QDate pointDay = timestamp.date();
+        if (pointDay != currentDay) {
+            currentDay = pointDay;
             ++days;
         }
     }
