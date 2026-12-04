@@ -1046,7 +1046,9 @@ void EnvCanadaIon::parseHourlyForecast(WeatherData &data, QXmlStreamReader &xml)
         auto forecast = std::make_shared<WeatherData::HourlyForecastInfo>();
 
         const QString dateTimeUtc = xml.attributes().value(u"dateTimeUTC"_s).toString();
-        forecast->forecastTimestamp = QDateTime::fromString(dateTimeUtc, QStringLiteral("yyyyMMddHHmm"));
+        auto dateTime = QDateTime::fromString(dateTimeUtc, QStringLiteral("yyyyMMddHHmm"));
+        dateTime.setTimeZone(QTimeZone::UTC);
+        forecast->forecastTimestamp = dateTime;
 
         while (!xml.atEnd()) {
             xml.readNext();
