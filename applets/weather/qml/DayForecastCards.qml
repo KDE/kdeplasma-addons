@@ -17,6 +17,8 @@ ListView {
     required property int displayTemperatureUnit
     required property int displayPrecipitationUnit
 
+    required property bool hasHourlyData
+
     property var metaData: null
     property var futureDays: null
 
@@ -50,6 +52,7 @@ ListView {
     }
 
     delegate: ForecastDelegate {
+        isInteractive: root.hasHourlyData
         metaData: root.metaData
         hasProbability: root.futureDays?.hasProbability ?? false
         hasPrecipitation: root.futureDays?.hasPrecipitation ?? false
