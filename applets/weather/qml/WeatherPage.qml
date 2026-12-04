@@ -118,6 +118,8 @@ Kirigami.ScrollablePage {
 
                 Layout.fillWidth: true
 
+                hasHourlyData: root.hasHourlyForecast
+                
                 futureDays: root.futureDays
                 metaData: root.metaData
 
