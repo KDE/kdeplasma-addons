@@ -11,33 +11,45 @@ import QtQuick.Dialogs
 
 import org.kde.kirigami as Kirigami
 
-Kirigami.FormLayout {
+Kirigami.Form {
     id: root
-    twinFormLayouts: parentLayout
 
     property string cfg_Image
+    // wallpaper configuration API properties, should be defined even if unused
+    property Kirigami.FormAlignmentGroup formAlignmentGroup: null
+    property var configDialog
+    property var wallpaperConfiguration
 
-    Button {
-        Kirigami.FormData.label: i18ndc("plasma_wallpaper_org.kde.tiled", "@label, noun", "Tile:")
-        text: i18ndc("plasma_wallpaper_org.kde.tiled", "@action:button Select a tile image", "Select Image…")
-        visible: !tileButton.visible
-        onClicked: fileDialog.open()
+    Kirigami.FormAlignmentGroup.group: formAlignmentGroup
+
+    Kirigami.FormGroup {
+        Kirigami.FormEntry {
+            visible: !root.cfg_Image
+            title: i18ndc("plasma_wallpaper_org.kde.tiled", "@label, noun", "Tile:")
+            contentItem: Button {
+                text: i18ndc("plasma_wallpaper_org.kde.tiled", "@action:button Select a tile image", "Select Image…")
+                Accessible.name: i18ndc("plasma_wallpaper_org.kde.tiled", "@action:button", "Select a tile image")
+                Accessible.description: i18ndc("plasma_wallpaper_org.kde.tiled", "@info", "No image selected")
+                onClicked: fileDialog.open()
+            }
+        }
+        Kirigami.FormEntry {
+            visible: !!root.cfg_Image
+            title: i18ndc("plasma_wallpaper_org.kde.tiled", "@label, noun", "Tile:")
+            contentItem: Button {
+                id: tileButton
+                Accessible.name: i18ndc("plasma_wallpaper_org.kde.tiled", "@action:button", "Select a tile image")
+                Accessible.description: i18ndc("plasma_wallpaper_org.kde.tiled", "@info", "Currently selected: %1", root.cfg_Image)
+                ToolTip.delay: Kirigami.Units.toolTipDelay
+                ToolTip.text: root.cfg_Image
+                ToolTip.visible: hovered || visualFocus
+                icon.width: Kirigami.Units.gridUnit * 6
+                icon.height: Kirigami.Units.gridUnit * 6
+                icon.source: root.cfg_Image
+                onClicked: fileDialog.open()
+            }
+        }
     }
-
-    Button {
-        id: tileButton
-        Accessible.name: i18ndc("plasma_wallpaper_org.kde.tiled", "@action:button", "Select a tile image")
-        Kirigami.FormData.label: i18ndc("plasma_wallpaper_org.kde.tiled", "@label, noun", "Tile:")
-        ToolTip.delay: Kirigami.Units.toolTipDelay
-        ToolTip.text: root.cfg_Image
-        ToolTip.visible: hovered
-        icon.width: Kirigami.Units.gridUnit * 6
-        icon.height: Kirigami.Units.gridUnit * 6
-        icon.source: root.cfg_Image
-        visible: !!root.cfg_Image
-        onClicked: fileDialog.open()
-    }
-
     FileDialog {
         id: fileDialog
         currentFolder: {
