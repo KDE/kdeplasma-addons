@@ -15,7 +15,7 @@ import org.kde.plasma.extras as PlasmaExtras
 Item {
     id: root
 
-    property SeriesDefinition forecastDefinition
+    required property SeriesDefinition forecastDefinition
 
     required property int invalidUnit
     required property int displayTemperatureUnit
@@ -75,6 +75,10 @@ Item {
     onPointsModelChanged: {
         forecastGraph.axisX.min = root.minDate;
         forecastGraph.axisX.max = root.maxDate;
+        root.updateSeries();
+    }
+
+    onForecastDefinitionChanged: {
         root.updateSeries();
     }
 
@@ -180,7 +184,10 @@ Item {
     }
 
     function updateSeries() {
-        forecastGraph.removeSeries(forecastDefinition);
+        for (const series of [...forecastGraph.seriesList]) {
+            forecastGraph.removeSeries(series);
+            series.destroy();
+        }
 
         if (!root.pointsModel) {
             return;

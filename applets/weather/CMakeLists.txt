@@ -35,7 +35,8 @@ plasma_add_applet(org.kde.plasma.weather
     QML_SOURCES
         qml/CompactRepresentation.qml
         qml/DetailsView.qml
-        qml/HourlyForecastGraph.qml
+        qml/HourlyForecastChart.qml
+        qml/HourlyForecastPanel.qml
         qml/DayForecastCards.qml
         qml/FullRepresentation.qml
         qml/IconAndTextItem.qml

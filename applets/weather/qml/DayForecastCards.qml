@@ -9,6 +9,7 @@ import QtQuick
 import QtQuick.Controls
 
 import org.kde.kirigami as Kirigami
+import org.kde.kitemmodels as KItemModels
 import org.kde.plasma.components as PlasmaComponents
 
 ListView {
@@ -22,10 +23,16 @@ ListView {
 
     interactive: false
 
-    model: futureDays
+    // Limit the forecast to 7 days: forecasts beyond 7 days have lower accuracy,
+    // don't have hourly data and 7 items fit cleanly within the applet layout.
+    model: KItemModels.KSortFilterProxyModel {
+        sourceModel: root.futureDays
+        filterRowCallback: function (sourceRow, sourceParent) {
+            return sourceRow < 7;
+        }
+    }
 
     orientation: ListView.Horizontal
-
     currentIndex: 0
 
     implicitHeight: currentItem?.height ?? 0

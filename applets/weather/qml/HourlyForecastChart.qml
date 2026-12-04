@@ -35,33 +35,7 @@ ColumnLayout {
 
     property int currentPageIndex: 0
 
-    property ForecastGraph.SeriesDefinition seriesDefinition: ForecastGraph.SeriesDefinition {
-        name: "temperature"
-        visible: !root.futureHoursPoints?.highLowTempPresent
-        color: "red"
-        ySection: WeatherData.FutureHoursPoints.Temperature
-        legendText: i18nc("@label", "Temperature")
-        labelTextFunc: function (pointIndex) {
-            if (!root.futureHoursPoints || !root.metaData) {
-                return "";
-            }
-            const temperature = root.futureHoursPoints.displayTemperature(pointIndex, ySection);
-            if (isNaN(temperature)) {
-                return "";
-            }
-            return Util.temperatureToDisplayString(root.displayTemperatureUnit, temperature, root.metaData.temperatureUnit);
-        }
-        minMaxTextFunc: function (pointIndex) {
-            if (!root.futureHoursPoints || !root.metaData) {
-                return "";
-            }
-            const temperature = root.futureHoursPoints.displayTemperature(pointIndex, ySection);
-            if (isNaN(temperature)) {
-                return "";
-            }
-            return Util.temperatureToDisplayString(root.displayTemperatureUnit, temperature, root.metaData.temperatureUnit, false, true);
-        }
-    }
+    required property ForecastGraph.SeriesDefinition seriesDefinition
 
     spacing: 0
 
