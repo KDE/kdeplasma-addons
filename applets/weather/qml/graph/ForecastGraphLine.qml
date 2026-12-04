@@ -42,9 +42,8 @@ Item {
         id: lineItem
 
         anchors.top: parent.top
-        anchors.topMargin: root.graphMarginTop
 
-        height: parent.height - timestampLabel.height - root.graphMarginTop
+        height: parent.height - timestampLabel.height
 
         x: {
             const plotWidth = parent.width - root.graphMarginLeft - root.graphMarginRight;

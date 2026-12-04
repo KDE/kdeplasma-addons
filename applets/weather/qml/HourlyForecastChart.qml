@@ -69,8 +69,6 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.fillHeight: true
 
-        implicitHeight: forecastGraph.implicitHeight + forecastLine.timestampLabelHeight
-
         visible: !!root.futureHoursPoints
 
         ForecastGraph {
@@ -78,8 +76,6 @@ ColumnLayout {
             anchors.bottomMargin: forecastLine.timestampLabelHeight
 
             anchors.fill: parent
-
-            height: parent.height + marginTop + marginBottom
 
             marginTop: minMaxLabels.labelMaxHeight
             marginLeft: 0
