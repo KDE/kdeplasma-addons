@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-01 21:35+0000\n"
-"PO-Revision-Date: 2026-11-05 08:41+0400\n"
+"PO-Revision-Date: 2026-12-03 10:04+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -89,13 +89,13 @@ msgstr "ملاحظة شفّافة لاصقة مع نص فاتح"
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A sticky note with a custom color"
-msgstr ""
+msgstr "ملاحظة لاصقة بلون مخصص"
 
 #: qml/configAppearance.qml:69
 #, kde-format
 msgctxt "@title:window"
 msgid "Choose Note Color"
-msgstr ""
+msgstr "اختر لون الملاحظة"
 
 #: qml/configAppearance.qml:76
 #, kde-format
@@ -113,7 +113,7 @@ msgstr "%1نقطة"
 #, kde-format
 msgctxt "@label"
 msgid "Note color:"
-msgstr ""
+msgstr "لون الملاحظة:"
 
 #: qml/configAppearance.qml:126
 #, kde-format
@@ -121,13 +121,13 @@ msgctxt ""
 "@label one letter standing for text, shown on the button of the transparent "
 "sticky note with light text"
 msgid "A"
-msgstr ""
+msgstr "ض"
 
 #: qml/configAppearance.qml:160
 #, kde-format
 msgctxt "@label"
 msgid "Preview:"
-msgstr ""
+msgstr "معاينة:"
 
 #: qml/main.qml:319
 #, kde-format

@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_weather\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 01:03+0000\n"
+"POT-Creation-Date: 2026-12-04 01:03+0000\n"
 "PO-Revision-Date: 2016-08-31 20:04+0200\n"
 "Last-Translator: Dimitris Kardarakos <dimkard@gmail.com>\n"
 "Language-Team: Greek <kde-i18n-el@kde.org>\n"
@@ -135,21 +135,21 @@ msgctxt "credit line, keep string short"
 msgid "Data from BBC Weather"
 msgstr "Δεδομένα από BBC Weather"
 
-#: ions/bbcukmet/ion_bbcukmet.cpp:719 ions/envcan/ion_envcan.cpp:1606
+#: ions/bbcukmet/ion_bbcukmet.cpp:719 ions/envcan/ion_envcan.cpp:1610
 #, fuzzy, kde-format
 #| msgctxt "pressure tendency"
 #| msgid "Rising"
 msgid "Rising"
 msgstr "Αύξουσα"
 
-#: ions/bbcukmet/ion_bbcukmet.cpp:721 ions/envcan/ion_envcan.cpp:1608
+#: ions/bbcukmet/ion_bbcukmet.cpp:721 ions/envcan/ion_envcan.cpp:1612
 #, fuzzy, kde-format
 #| msgctxt "pressure tendency"
 #| msgid "Falling"
 msgid "Falling"
 msgstr "Φθίνουσα"
 
-#: ions/bbcukmet/ion_bbcukmet.cpp:723 ions/envcan/ion_envcan.cpp:1610
+#: ions/bbcukmet/ion_bbcukmet.cpp:723 ions/envcan/ion_envcan.cpp:1614
 #, fuzzy, kde-format
 #| msgctxt "pressure tendency"
 #| msgid "Steady"
@@ -162,7 +162,7 @@ msgctxt "credit line, don't change name!"
 msgid "Source: Deutscher Wetterdienst"
 msgstr "Πηγή: Deutscher Wetterdienst"
 
-#: ions/envcan/ion_envcan.cpp:1537
+#: ions/envcan/ion_envcan.cpp:1541
 #, fuzzy, kde-format
 msgctxt "credit line, keep string short"
 msgid "Data from Environment and Climate Change Canada"
@@ -177,7 +177,7 @@ msgstr "Δεδομένα από NOAA National Weather Service"
 #. i18n: The forecast summary can include several single conditions that follow
 #. a temporary sequence, separated by " then ". Also include spaces if necessary.
 #. If there is no suitable separator, a sentence separator might do.
-#: ions/noaa/ion_noaa.cpp:763
+#: ions/noaa/ion_noaa.cpp:766
 #, fuzzy, kde-format
 msgctxt ""
 "Separator between forecast conditions that follow a temporal sequence (ex. "

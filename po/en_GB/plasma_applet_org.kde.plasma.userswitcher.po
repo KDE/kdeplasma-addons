@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-17 13:06+0000\n"
+"POT-Creation-Date: 2026-12-03 07:25+0000\n"
 "PO-Revision-Date: 2024-08-24 12:02+0100\n"
 "Last-Translator: Steve Allewell <steve.allewell@gmail.com>\n"
 "Language-Team: British English\n"
@@ -77,57 +77,57 @@ msgctxt "@option:check"
 msgid "Show technical session information"
 msgstr "Show technical session information"
 
-#: qml/main.qml:46
+#: qml/main.qml:47
 #, fuzzy, kde-format
 #| msgid "You are logged in as <b>%1</b>"
 msgctxt "@info:tooltip widget subtitle"
 msgid "You are logged in as <b>%1</b>"
 msgstr "You are logged in as <b>%1</b>"
 
-#: qml/main.qml:147
+#: qml/main.qml:148
 #, fuzzy, kde-format
 #| msgid "Current user"
 msgctxt "@item subtitle for current user entry"
 msgid "Current user"
 msgstr "Current user"
 
-#: qml/main.qml:188
+#: qml/main.qml:189
 #, kde-format
 msgctxt "Nobody logged in on that session"
 msgid "Unused"
 msgstr "Unused"
 
-#: qml/main.qml:208
+#: qml/main.qml:209
 #, kde-format
 msgctxt "User logged in on console number"
 msgid "TTY %1"
 msgstr "TTY %1"
 
-#: qml/main.qml:210
+#: qml/main.qml:211
 #, kde-format
 msgctxt "User logged in on console (X display number)"
 msgid "on %1 (%2)"
 msgstr "on %1 (%2)"
 
-#: qml/main.qml:218
+#: qml/main.qml:219
 #, kde-format
 msgctxt "@action:button"
 msgid "Switch to User %1"
 msgstr "Switch to User %1"
 
-#: qml/main.qml:230
+#: qml/main.qml:231
 #, kde-format
 msgctxt "@action"
 msgid "New Session"
 msgstr "New Session"
 
-#: qml/main.qml:245
+#: qml/main.qml:246
 #, kde-format
 msgctxt "@action"
 msgid "Lock Screen"
 msgstr "Lock Screen"
 
-#: qml/main.qml:257
+#: qml/main.qml:258
 #, kde-format
 msgctxt "Show a dialog with options to logout/shutdown/restart"
 msgid "Show Logout Screen"

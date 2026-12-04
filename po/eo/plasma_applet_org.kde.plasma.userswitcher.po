@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeplasma-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-17 13:06+0000\n"
+"POT-Creation-Date: 2026-12-03 07:25+0000\n"
 "PO-Revision-Date: 2025-03-22 22:36+0100\n"
 "Last-Translator: Oliver Kellogg <olivermkellogg@gmail.com>\n"
 "Language-Team: esperanto <kde-i18n-eo@kde.org>\n"
@@ -78,57 +78,57 @@ msgctxt "@option:check"
 msgid "Show technical session information"
 msgstr "Montri teknikajn seancinformojn"
 
-#: qml/main.qml:46
+#: qml/main.qml:47
 #, fuzzy, kde-format
 #| msgid "You are logged in as <b>%1</b>"
 msgctxt "@info:tooltip widget subtitle"
 msgid "You are logged in as <b>%1</b>"
 msgstr "Vi estas ensalutinta kiel <b>%1</b>"
 
-#: qml/main.qml:147
+#: qml/main.qml:148
 #, fuzzy, kde-format
 #| msgid "Current user"
 msgctxt "@item subtitle for current user entry"
 msgid "Current user"
 msgstr "Nuna uzanto"
 
-#: qml/main.qml:188
+#: qml/main.qml:189
 #, kde-format
 msgctxt "Nobody logged in on that session"
 msgid "Unused"
 msgstr "Neuzata"
 
-#: qml/main.qml:208
+#: qml/main.qml:209
 #, kde-format
 msgctxt "User logged in on console number"
 msgid "TTY %1"
 msgstr "TTY %1"
 
-#: qml/main.qml:210
+#: qml/main.qml:211
 #, kde-format
 msgctxt "User logged in on console (X display number)"
 msgid "on %1 (%2)"
 msgstr "je %1 (%2)"
 
-#: qml/main.qml:218
+#: qml/main.qml:219
 #, kde-format
 msgctxt "@action:button"
 msgid "Switch to User %1"
 msgstr "Ŝalti al Uzanto %1"
 
-#: qml/main.qml:230
+#: qml/main.qml:231
 #, kde-format
 msgctxt "@action"
 msgid "New Session"
 msgstr "Nova Seanco"
 
-#: qml/main.qml:245
+#: qml/main.qml:246
 #, kde-format
 msgctxt "@action"
 msgid "Lock Screen"
 msgstr "Ŝlosi Ekranon"
 
-#: qml/main.qml:257
+#: qml/main.qml:258
 #, kde-format
 msgctxt "Show a dialog with options to logout/shutdown/restart"
 msgid "Show Logout Screen"

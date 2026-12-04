@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-17 13:06+0000\n"
+"POT-Creation-Date: 2026-12-03 07:25+0000\n"
 "PO-Revision-Date: 2026-11-02 11:55+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
@@ -80,55 +80,55 @@ msgctxt "@option:check"
 msgid "Show technical session information"
 msgstr "Pokaži tehnične podatke o sejah"
 
-#: qml/main.qml:46
+#: qml/main.qml:47
 #, kde-format
 msgctxt "@info:tooltip widget subtitle"
 msgid "You are logged in as <b>%1</b>"
 msgstr "Prijavljeni ste kot <b>%1</b>"
 
-#: qml/main.qml:147
+#: qml/main.qml:148
 #, kde-format
 msgctxt "@item subtitle for current user entry"
 msgid "Current user"
 msgstr "Trenutni uporabnik"
 
-#: qml/main.qml:188
+#: qml/main.qml:189
 #, kde-format
 msgctxt "Nobody logged in on that session"
 msgid "Unused"
 msgstr "Neuporabljeno"
 
-#: qml/main.qml:208
+#: qml/main.qml:209
 #, kde-format
 msgctxt "User logged in on console number"
 msgid "TTY %1"
 msgstr "TTY %1"
 
-#: qml/main.qml:210
+#: qml/main.qml:211
 #, kde-format
 msgctxt "User logged in on console (X display number)"
 msgid "on %1 (%2)"
 msgstr "v %1 (%2)"
 
-#: qml/main.qml:218
+#: qml/main.qml:219
 #, kde-format
 msgctxt "@action:button"
 msgid "Switch to User %1"
 msgstr "Preklopi na uporabnika %1"
 
-#: qml/main.qml:230
+#: qml/main.qml:231
 #, kde-format
 msgctxt "@action"
 msgid "New Session"
 msgstr "Nova seja"
 
-#: qml/main.qml:245
+#: qml/main.qml:246
 #, kde-format
 msgctxt "@action"
 msgid "Lock Screen"
 msgstr "Zakleni zaslon"
 
-#: qml/main.qml:257
+#: qml/main.qml:258
 #, kde-format
 msgctxt "Show a dialog with options to logout/shutdown/restart"
 msgid "Show Logout Screen"
