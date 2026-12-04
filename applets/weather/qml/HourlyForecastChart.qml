@@ -22,8 +22,6 @@ ColumnLayout {
 
     readonly property int minimalSpacing: Kirigami.Units.largeSpacing
 
-    readonly property int preferredGraphHeight: Kirigami.Units.gridUnit * 6
-
     readonly property int dateTimeSection: WeatherData.FutureHoursPoints.Timestamp
 
     readonly property int hoursPerPage: root.futureHoursPoints?.hoursPerDay ?? 0
@@ -81,7 +79,7 @@ ColumnLayout {
 
             anchors.fill: parent
 
-            implicitHeight: root.preferredGraphHeight + marginTop + marginBottom
+            height: parent.height + marginTop + marginBottom
 
             marginTop: minMaxLabels.labelMaxHeight
             marginLeft: 0

@@ -88,12 +88,15 @@ Kirigami.ScrollablePage {
         Loader {
             id: hourlyGraphLoader
             Layout.fillWidth: true
+            Layout.fillHeight: true
+            Layout.maximumHeight: Kirigami.Units.gridUnit * 12
             visible: status == Loader.Ready
             active: root.hasHourlyForecast
             sourceComponent: Component {
                 HourlyForecastPanel {
 
                     Layout.fillWidth: true
+                    Layout.fillHeight: true
 
                     visible: root.hasHourlyForecast
 
