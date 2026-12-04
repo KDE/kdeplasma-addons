@@ -14,17 +14,21 @@ import org.kde.kirigami as Kirigami
 
 import org.kde.plasma.wallpapers.potd
 
-Kirigami.FormLayout {
+Kirigami.Form {
     id: root
-    twinFormLayouts: parentLayout
 
     property string cfg_Provider
     property int cfg_FillMode
     property alias cfg_Color: colorButton.color
     property int cfg_UpdateOverMeteredConnection
-    property alias formLayout: root
 
+    // wallpaper configuration API properties, should be defined even if unused
+    property Kirigami.FormAlignmentGroup formAlignmentGroup: null
+    property var configDialog
+    property var wallpaperConfiguration
     readonly property size screenSize: Qt.size(Screen.width, Screen.height)
+
+    Kirigami.FormAlignmentGroup.group: formAlignmentGroup
 
     PotdBackend {
         id: backend
@@ -54,10 +58,12 @@ Kirigami.FormLayout {
         resizeComboBox.setMethod()
     }
 
-    QQC2.ComboBox {
-        id: resizeComboBox
-        Kirigami.FormData.label: i18ndc("plasma_wallpaper_org.kde.potd", "@label:listbox", "Positioning:")
-        model: [
+    Kirigami.FormGroup {
+        Kirigami.FormEntry {
+            title: i18ndc("plasma_wallpaper_org.kde.potd", "@label:listbox", "Positioning:")
+            contentItem: QQC2.ComboBox {
+                id: resizeComboBox
+                model: [
                     {
                         'label': i18ndc("plasma_wallpaper_org.kde.potd", "@item:inlistbox", "Scaled and cropped"),
                         'fillMode': Image.PreserveAspectCrop
@@ -80,151 +86,151 @@ Kirigami.FormLayout {
                     }
                 ]
 
-        textRole: "label"
-        onActivated: root.cfg_FillMode = model[currentIndex]["fillMode"]
-        Component.onCompleted: setMethod();
+                textRole: "label"
+                onActivated: root.cfg_FillMode = model[currentIndex]["fillMode"]
+                Component.onCompleted: setMethod();
 
-        function setMethod() {
-            for (var i = 0; i < model.length; i++) {
-                if (model[i]["fillMode"] === root.cfg_FillMode) {
-                    resizeComboBox.currentIndex = i;
-                    break;
+                function setMethod() {
+                    for (var i = 0; i < model.length; i++) {
+                        if (model[i]["fillMode"] === root.cfg_FillMode) {
+                            resizeComboBox.currentIndex = i;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        Kirigami.FormEntry {
+            title: i18ndc("plasma_wallpaper_org.kde.potd", "@label:chooser", "Background color:")
+            contentItem: KQC2.ColorButton {
+                id: colorButton
+                dialogTitle: i18ndc("plasma_wallpaper_org.kde.potd", "@title:window", "Select Background Color")
+            }
+        }
+        Kirigami.FormEntry {
+            title: i18ndc("plasma_wallpaper_org.kde.potd", "@label:listbox", "Provider:")
+
+            contentItem: QQC2.ComboBox {
+                id: providerComboBox
+                model: PotdProviderModel { }
+                currentIndex: model.indexOf(root.cfg_Provider)
+                textRole: "display"
+                valueRole: "id"
+                onCurrentValueChanged: {
+                    if (currentIndex < 0) {
+                        return;
+                    }
+                    root.cfg_Provider = currentValue;
+                    saveMessageEntry.visible = false
+                }
+            }
+            trailingItems: [
+                Kirigami.ContextualHelpButton {
+                    visible: providerComboBox.model.isNSFW(providerComboBox.currentIndex)
+                    toolTipText: i18ndc("plasma_wallpaper_org.kde.potd", "@info:tooltip", "This wallpaper provider does not filter out images that may be sensitive or objectionable. Use caution if these images will be displayed in public.")
+                }
+            ]
+        }
+        Kirigami.FormEntry {
+            contentItem: QQC2.CheckBox {
+                id: updateOverMeteredConnectionCheckBox
+
+                checked: root.cfg_UpdateOverMeteredConnection === 1
+                visible: backend.networkInformationAvailable
+                text: i18ndc("plasma_wallpaper_org.kde.potd", "@option:check", "Update when using metered network connection")
+
+                onToggled: {
+                    root.cfg_UpdateOverMeteredConnection = checked ? 1 : 0;
                 }
             }
         }
     }
 
-    KQC2.ColorButton {
-        id: colorButton
-        Kirigami.FormData.label: i18ndc("plasma_wallpaper_org.kde.potd", "@label:chooser", "Background color:")
-        dialogTitle: i18ndc("plasma_wallpaper_org.kde.potd", "@title:window", "Select Background Color")
-    }
-
-    Row {
-        Kirigami.FormData.label: i18ndc("plasma_wallpaper_org.kde.potd", "@label:listbox", "Provider:")
-
-        QQC2.ComboBox {
-            id: providerComboBox
-            model: PotdProviderModel { }
-            currentIndex: model.indexOf(root.cfg_Provider)
-            textRole: "display"
-            valueRole: "id"
-            onCurrentValueChanged: {
-                if (currentIndex < 0) {
-                    return;
-                }
-                root.cfg_Provider = currentValue;
-            }
-        }
-
-        Kirigami.ContextualHelpButton {
-            anchors.verticalCenter: providerComboBox.verticalCenter
-            visible: providerComboBox.model.isNSFW(providerComboBox.currentIndex)
-            toolTipText: i18ndc("plasma_wallpaper_org.kde.potd", "@info:tooltip", "This wallpaper provider does not filter out images that may be sensitive or objectionable. Use caution if these images will be displayed in public.")
-        }
-    }
-
-    QQC2.CheckBox {
-        id: updateOverMeteredConnectionCheckBox
-
-        checked: root.cfg_UpdateOverMeteredConnection === 1
-        visible: backend.networkInformationAvailable
-        text: i18ndc("plasma_wallpaper_org.kde.potd", "@option:check", "Update when using metered network connection")
-
-        onToggled: {
-            root.cfg_UpdateOverMeteredConnection = checked ? 1 : 0;
-        }
-    }
-
-    Kirigami.Separator {
-        id: previewSeparator
-        Kirigami.FormData.isSection: true
-        visible: wallpaperPreview.visible
-    }
-
-    WallpaperPreview {
-        id: wallpaperPreview
-        Kirigami.FormData.label: i18ndc("plasma_wallpaper_org.kde.potd", "@label", "Today's picture:")
-        backend: backend
-        screenSize: root.screenSize
-        backgroundColor: root.cfg_Color
+    Kirigami.FormGroup {
+        title: i18ndc("plasma_wallpaper_org.kde.potd", "@title:group preview group", "Preview")
         visible: !!root.cfg_Provider // provider is not empty
-        fillMode: root.cfg_FillMode
-    }
-
-    Item {
-        width: wallpaperPreview.implicitWidth
-        height: wallpaperPreview.shadowOffset
-    }
-
-    Item {
-        Kirigami.FormData.isSection: false
-    }
-
-    Kirigami.SelectableLabel {
-        id: titleLabel
-        Kirigami.FormData.label: i18ndc("plasma_wallpaper_org.kde.potd", "@label", "Title:")
-        Layout.fillWidth: true
-        Layout.maximumWidth: wallpaperPreview.implicitWidth * 1.5
-        visible: wallpaperPreview.visible && backend.title.length > 0
-        font.bold: true
-        text: backend.title
-        Accessible.name: titleLabel.Kirigami.FormData.label
-    }
-
-    Item {
-        Kirigami.FormData.isSection: false
-    }
-
-    Kirigami.SelectableLabel {
-        id: authorLabel
-        Kirigami.FormData.label: i18ndc("plasma_wallpaper_org.kde.potd", "@label", "Author:")
-        Layout.fillWidth: true
-        Layout.maximumWidth: wallpaperPreview.implicitWidth * 1.5
-        visible: wallpaperPreview.visible && backend.author.length > 0
-        text: backend.author
-        Accessible.name: authorLabel.Kirigami.FormData.label
-    }
-
-    Kirigami.InlineMessage {
-        id: saveMessage
-
-        Kirigami.FormData.isSection: true
-        Layout.fillWidth: true
-
-        showCloseButton: true
-
-        actions: [
-            Kirigami.Action {
-                icon.name: "document-open-folder"
-                text: i18ndc("plasma_wallpaper_org.kde.potd", "@action:button", "Open Containing Folder")
-                visible: backend.saveStatus === PotdBackend.Successful
-                onTriggered: Qt.openUrlExternally(backend.savedFolder)
-
-                Accessible.description: i18ndc("plasma_wallpaper_org.kde.potd", "@info:whatsthis for a button", "Open the destination folder where the wallpaper image was saved.")
+        Kirigami.FormEntry {
+            title: i18ndc("plasma_wallpaper_org.kde.potd", "@label", "Today's picture:")
+            contentItem: WallpaperPreview {
+                id: wallpaperPreview
+                backend: backend
+                screenSize: root.screenSize
+                backgroundColor: root.cfg_Color
+                fillMode: root.cfg_FillMode
             }
-        ]
+            Layout.bottomMargin: wallpaperPreview.shadowOffset
+        }
+        Kirigami.FormEntry {
+            id: saveMessageEntry
+            fullWidth: true
+            visible: false
+            contentItem: Kirigami.InlineMessage {
+                id: saveMessage
 
-        onLinkActivated: Qt.openUrlExternally(backend.savedUrl)
+                visible: saveMessageEntry.visible
+                Layout.fillWidth: true
 
-        Connections {
-            target: backend
+                showCloseButton: true
+                onVisibleChanged: if (!visible) { saveMessageEntry.visible = false }
 
-            function onSaveStatusChanged() {
-                switch (backend.saveStatus) {
-                case PotdBackend.Successful:
-                    saveMessage.text = backend.saveStatusMessage;
-                    saveMessage.type = Kirigami.MessageType.Positive;
-                    break;
-                case PotdBackend.Failed:
-                    saveMessage.text = backend.saveStatusMessage;
-                    saveMessage.type = Kirigami.MessageType.Error;
-                    break;
-                default:
-                    return;
+                actions: [
+                    Kirigami.Action {
+                        icon.name: "document-open-folder"
+                        text: i18ndc("plasma_wallpaper_org.kde.potd", "@action:button", "Open Containing Folder")
+                        visible: backend.saveStatus === PotdBackend.Successful
+                        onTriggered: Qt.openUrlExternally(backend.savedFolder)
+
+                        Accessible.description: i18ndc("plasma_wallpaper_org.kde.potd", "@info:whatsthis for a button", "Open the destination folder where the wallpaper image was saved.")
+                    }
+                ]
+
+                onLinkActivated: Qt.openUrlExternally(backend.savedUrl)
+
+                Connections {
+                    target: backend
+
+                    function onSaveStatusChanged() {
+                        switch (backend.saveStatus) {
+                            case PotdBackend.Successful:
+                                saveMessage.text = backend.saveStatusMessage;
+                                saveMessage.type = Kirigami.MessageType.Positive;
+                                break;
+                            case PotdBackend.Failed:
+                                saveMessage.text = backend.saveStatusMessage;
+                                saveMessage.type = Kirigami.MessageType.Error;
+                                break;
+                            default:
+                                return;
+                        }
+
+                        saveMessageEntry.visible = true;
+                    }
                 }
-
-                saveMessage.visible = true;
+            }
+        }
+        Kirigami.FormEntry {
+            id: titleEntry
+            visible: backend.title.length > 0
+            title: i18ndc("plasma_wallpaper_org.kde.potd", "@label", "Title:")
+            contentItem: Kirigami.SelectableLabel {
+                id: titleLabel
+                Layout.fillWidth: true
+                Layout.maximumWidth: wallpaperPreview.implicitWidth * 1.5
+                font.bold: true
+                text: backend.title
+                Accessible.name: titleEntry.title
+            }
+        }
+        Kirigami.FormEntry {
+            id: authorEntry
+            visible: backend.author.length > 0
+            title: i18ndc("plasma_wallpaper_org.kde.potd", "@label", "Author:")
+            contentItem: Kirigami.SelectableLabel {
+                id: authorLabel
+                Layout.fillWidth: true
+                Layout.maximumWidth: wallpaperPreview.implicitWidth * 1.5
+                text: backend.author
+                Accessible.name: authorEntry.title
             }
         }
     }
