@@ -20,6 +20,7 @@ Rectangle {
 
     required property int index
 
+    required property bool isInteractive
     required property bool hasProbability
     required property bool hasPrecipitation
     required property string timeFormat
@@ -70,7 +71,7 @@ Rectangle {
     implicitWidth: Kirigami.Units.iconSizes.large + 3
 
     function highlightColor(opacity) {
-        if (ListView.isCurrentItem) {
+        if (ListView.isCurrentItem && root.isInteractive) {
             return Qt.alpha(Kirigami.Theme.highlightColor, opacity);
         }
 
@@ -178,10 +179,12 @@ Rectangle {
 
     HoverHandler {
         id: delegateHoverHandler
+        enabled: root.isInteractive
     }
 
     TapHandler {
         id: delegateTapHandler
+        enabled: root.isInteractive
         onTapped: {
             root.ListView.view.currentIndex = root.index;
         }
