@@ -11,7 +11,7 @@ import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents
 
-ColumnLayout {
+RowLayout {
     id: root
 
     property var metaData: null
@@ -26,6 +26,8 @@ ColumnLayout {
     property int displayPressureUnit: 0
 
     readonly property bool isTemperaturePresent: !isNaN(root.lastObservation?.temperature) && !!root.metaData?.temperatureUnit
+
+    spacing: Kirigami.Units.largeSpacing
 
     function feelsLikeTemperature(windchill, heatIndex, humidex) {
         if (!root.isTemperaturePresent) {
@@ -50,10 +52,7 @@ ColumnLayout {
 
     readonly property int sideWidth: Math.max(tempLabel.implicitWidth, detailsView.implicitWidth)
 
-    Layout.minimumWidth: Math.max(Kirigami.Units.gridUnit * 10, (sideWidth + spacing) * 2 + Kirigami.Units.iconSizes.huge)
-
     RowLayout {
-        Layout.fillWidth: true
         Layout.alignment: Qt.AlignVCenter
         spacing: Kirigami.Units.smallSpacing
 
@@ -83,15 +82,12 @@ ColumnLayout {
         }
 
         ColumnLayout {
-            Layout.minimumWidth: root.sideWidth
-
             Layout.alignment: Qt.AlignVCenter
 
             spacing: 0
 
             PlasmaComponents.Label {
                 id: tempLabel
-                Layout.fillWidth: true
                 visible: root.isTemperaturePresent
 
                 font.pixelSize: Kirigami.Units.iconSizes.medium
@@ -104,7 +100,6 @@ ColumnLayout {
 
             PlasmaComponents.Label {
                 id: feelsLikeLabel
-                Layout.fillWidth: true
 
                 readonly property bool isFeelsLikeTemperaturePresent: root.isTemperaturePresent && (!isNaN(root.lastObservation.heatIndex) || !isNaN(root.lastObservation.windchill) || !isNaN(root.lastObservation.humidex))
 
@@ -137,8 +132,6 @@ ColumnLayout {
 
                 visible: !!root.lastObservation?.currentConditions
 
-                Layout.fillWidth: true
-
                 text: visible ? root.lastObservation.currentConditions : ""
 
                 wrapMode: Text.Wrap
@@ -147,21 +140,21 @@ ColumnLayout {
                 opacity: 0.75
             }
         }
+    }
 
-        DetailsView {
-            id: detailsView
+    DetailsView {
+        id: detailsView
 
-            Layout.fillWidth: true
-            Layout.alignment: Qt.AlignVCenter
+        Layout.fillHeight: true
+        Layout.alignment: Qt.AlignVCenter
 
-            invalidUnit: root.invalidUnit
-            displayTemperatureUnit: root.displayTemperatureUnit
-            displayVisibilityUnit: root.displayVisibilityUnit
-            displayPressureUnit: root.displayPressureUnit
-            displaySpeedUnit: root.displaySpeedUnit
+        invalidUnit: root.invalidUnit
+        displayTemperatureUnit: root.displayTemperatureUnit
+        displayVisibilityUnit: root.displayVisibilityUnit
+        displayPressureUnit: root.displayPressureUnit
+        displaySpeedUnit: root.displaySpeedUnit
 
-            metaData: root.metaData
-            lastObservation: root.lastObservation
-        }
+        metaData: root.metaData
+        lastObservation: root.lastObservation
     }
 }

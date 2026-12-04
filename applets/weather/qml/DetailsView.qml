@@ -10,7 +10,7 @@ import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents
 
-RowLayout {
+GridLayout {
     id: root
 
     property var lastObservation: null
@@ -22,7 +22,27 @@ RowLayout {
     property int displayPressureUnit: 0
     property int displaySpeedUnit: 0
 
-    spacing: Kirigami.Units.smallSpacing
+    // Measure the exact line height of Kirigami.Theme.smallFont
+    FontMetrics {
+        id: smallFontMetrics
+        font: Kirigami.Theme.smallFont
+    }
+
+    // Fit as many rows as the parent height allows (at least 1 row)
+    rows: {
+        const availableHeight = parent ? parent.height : height;
+        const rowHeight = smallFontMetrics.height;
+        if (availableHeight <= 0 || rowHeight <= 0) {
+            return 4;
+        }
+        return Math.max(1, Math.floor((availableHeight + rowSpacing) / (rowHeight + rowSpacing)));
+    }
+    flow: GridLayout.TopToBottom
+
+    // Use 1px rowSpacing because Kirigami.Units.smallSpacing is too large and
+    // causes the applet to exceed its minimum size, showing a scrollbar.
+    rowSpacing: 1
+    columnSpacing: Kirigami.Units.largeSpacing
 
     component DetailsString: QtObject {
         property string label
@@ -78,38 +98,20 @@ RowLayout {
 
     readonly property list<DetailsString> detailsVisibleModel: detailsModel.filter(page => page.available)
 
-    ColumnLayout {
-        // Use this spacing because Kirigami.Units.smallSpacing is too large and
-        // causes the applet to exceed its minimum size, showing a scrollbar.
-        spacing: 1
-        Repeater {
-            model: root.detailsVisibleModel
+    Repeater {
+        model: root.detailsVisibleModel
 
-            delegate: PlasmaComponents.Label {
-                required property DetailsString modelData
+        delegate: PlasmaComponents.Label {
+            required property DetailsString modelData
 
-                Layout.alignment: Qt.AlignRight
+            Layout.alignment: Qt.AlignLeft
+            horizontalAlignment: Text.AlignLeft
 
-                text: modelData.label + ":"
-                font: Kirigami.Theme.smallFont
-                opacity: 0.75
-            }
-        }
-    }
+            opacity: 0.75
 
-    ColumnLayout {
-        // Use this spacing because Kirigami.Units.smallSpacing is too large and
-        // causes the applet to exceed its minimum size, showing a scrollbar.
-        spacing: 1
-        Repeater {
-            model: root.detailsVisibleModel
-
-            delegate: PlasmaComponents.Label {
-                required property DetailsString modelData
-
-                text: modelData.text
-                font: Kirigami.Theme.smallFont
-            }
+            text: modelData.label + ": " + modelData.text
+            textFormat: Text.PlainText
+            font: Kirigami.Theme.smallFont
         }
     }
 }
