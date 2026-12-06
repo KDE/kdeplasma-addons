@@ -7,9 +7,11 @@
 
 import QtQuick
 import QtQuick.Controls as QQC2
+import QtQuick.Layouts
 import QtQuick.Dialogs as QtDialogs
 
 import org.kde.kcmutils as KCM
+import org.kde.kquickcontrols as KQuickControls
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
 import org.kde.kirigami as Kirigami
@@ -19,13 +21,19 @@ KCM.SimpleKCM {
     id: kcm
     property string cfg_color
     property color cfg_customColor
+    property bool cfg_useCustomTextColor
+    property alias cfg_customTextColor: customTextColorButton.color
     property alias cfg_fontSize: fontSizeSpinBox.value
+
+    QQC2.ButtonGroup {
+        id: textColorGroup
+    }
 
     readonly property bool inPanel: [PlasmaCore.Types.TopEdge, PlasmaCore.Types.RightEdge,PlasmaCore.Types.BottomEdge, PlasmaCore.Types.LeftEdge].includes(Plasmoid.location)
     // "translucent-light" is not offered in a panel, where it looks the same as "translucent"
     readonly property string shownColor: inPanel && cfg_color === "translucent-light" ? "translucent" : cfg_color
     // same text colors as on the note itself, see main.qml
-    readonly property color customTextColor: Kirigami.ColorUtils.brightnessForColor(cfg_customColor) === Kirigami.ColorUtils.Dark ? "#dfdfdf" : "#202020"
+    readonly property color contrastTextColor: Kirigami.ColorUtils.brightnessForColor(cfg_customColor) === Kirigami.ColorUtils.Dark ? "#dfdfdf" : "#202020"
 
     function colorDescription(color: string): string {
         switch (color) {
@@ -72,22 +80,6 @@ KCM.SimpleKCM {
 
     Kirigami.Form {
         Kirigami.FormGroup {
-            Kirigami.FormEntry {
-                title: i18nc("@label:spinbox", "Text font size:")
-                contentItem: QQC2.SpinBox {
-                    id: fontSizeSpinBox
-
-                    from: 4
-                    to: 128
-                    textFromValue: function (value) {
-                        return i18nc("@item:valuesuffix %1 is font size in points", "%1pt", value)
-                    }
-                    valueFromText: function (text) {
-                        return parseInt(text)
-                    }
-                }
-            }
-
             Kirigami.FormEntry {
                 title: i18nc("@label", "Note color:")
                 contentItem: Flow {
@@ -144,7 +136,7 @@ KCM.SimpleKCM {
                                 height: width
                                 source: "color-picker"
                                 isMask: true
-                                color: kcm.customTextColor
+                                color: kcm.contrastTextColor
                             }
                         }
 
@@ -155,7 +147,60 @@ KCM.SimpleKCM {
                     }
                 }
             }
+        }
 
+        Kirigami.FormGroup {
+            Kirigami.FormEntry {
+                title: i18nc("@label:spinbox", "Text font size:")
+                contentItem: QQC2.SpinBox {
+                    id: fontSizeSpinBox
+
+                    from: 4
+                    to: 128
+                    textFromValue: function (value) {
+                        return i18nc("@item:valuesuffix %1 is font size in points", "%1pt", value)
+                    }
+                    valueFromText: function (text) {
+                        return parseInt(text)
+                    }
+                }
+            }
+
+            Kirigami.FormEntry {
+                title: i18nc("@label:group radio button group", "Text color:")
+                contentItem: QQC2.RadioButton {
+                    id: automaticTextColorRadioButton
+                    QQC2.ButtonGroup.group: textColorGroup
+                    checked: !kcm.cfg_useCustomTextColor
+                    text: i18nc("@option:radio", "Automatically chosen")
+                    onToggled: kcm.cfg_useCustomTextColor = !checked
+                }
+            }
+
+            Kirigami.FormEntry {
+                contentItem: RowLayout {
+                    spacing: Kirigami.Units.smallSpacing
+
+                    QQC2.RadioButton {
+                        id: customTextColorRadioButton
+                        QQC2.ButtonGroup.group: textColorGroup
+                        checked: kcm.cfg_useCustomTextColor
+                        text: i18nc("@option:radio opens the text color picker", "Custom:")
+                        onToggled: kcm.cfg_useCustomTextColor = checked
+                    }
+
+                    KQuickControls.ColorButton {
+                        id: customTextColorButton
+
+                        showAlphaChannel: false
+                        dialogTitle: i18nc("@title:window", "Choose Text Color")
+                        enabled: customTextColorRadioButton.checked
+                    }
+                }
+            }
+        }
+
+        Kirigami.FormGroup {
             Kirigami.FormEntry {
                 title: i18nc("@label", "Preview:")
                 contentItem: KSvg.SvgItem {
@@ -188,10 +233,12 @@ KCM.SimpleKCM {
                         //this is deliberately _NOT_ the theme color as we are over a known bright background
                         //an unknown colour over a known colour is a bad move as you end up with white on yellow
                         color: {
-                            if (kcm.inPanel && kcm.shownColor === "translucent") {
+                            if (kcm.cfg_useCustomTextColor) {
+                                return kcm.cfg_customTextColor;
+                            } else if (kcm.inPanel && kcm.shownColor === "translucent") {
                                 return Kirigami.Theme.textColor;
                             } else if (kcm.cfg_color === "custom") {
-                                return kcm.customTextColor;
+                                return kcm.contrastTextColor;
                             } else if (kcm.cfg_color === "black" || kcm.cfg_color === "translucent-light") {
                                 return "#dfdfdf"
                             } else {

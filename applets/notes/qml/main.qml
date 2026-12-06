@@ -51,8 +51,11 @@ PlasmoidItem {
     // this is deliberately _NOT_ the theme color as we are over a known bright background!
     // except in a panel when it is translucent, the panel background is used, so we use the normal text color.
     // an unknown colour over a known colour is a bad move as you end up with white on yellow.
+    // a custom text color is the user's explicit choice, so it wins everywhere, panel included.
     readonly property color textIconColor: {
-        if (noBackground) {
+        if (Plasmoid.configuration.useCustomTextColor) {
+            return Plasmoid.configuration.customTextColor;
+        } else if (noBackground) {
             return Kirigami.Theme.textColor;
         } else if (root.customColor) {
             return Kirigami.ColorUtils.brightnessForColor(Plasmoid.configuration.customColor) === Kirigami.ColorUtils.Dark ? "#dfdfdf" : "#202020";
