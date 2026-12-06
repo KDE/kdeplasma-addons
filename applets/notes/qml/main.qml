@@ -707,11 +707,12 @@ PlasmoidItem {
                 {text: i18nc("@item:inmenu", "Green"), color: "green"},
                 {text: i18nc("@item:inmenu", "Blue"), color: "blue"},
                 {text: i18nc("@item:inmenu", "Pink"), color: "pink"},
-                {text: i18nc("@item:inmenu", "Transparent"), color: "translucent"},
+                // In a panel it really is transparent, on the desktop the note is only translucent.
+                {text: root.inPanel ? i18nc("@item:inmenu", "Transparent") : i18nc("@item:inmenu", "Translucent"), color: "translucent"},
             ];
             // Explicit translucent light makes no sense in a panel since it will always be the popup background.
             if (!root.inPanel) {
-                model.push({text: i18nc("@item:inmenu", "Transparent Light"), color: "translucent-light"});
+                model.push({text: i18nc("@item:inmenu", "Translucent Light"), color: "translucent-light"});
             }
             return model;
         }

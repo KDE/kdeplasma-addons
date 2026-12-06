@@ -45,8 +45,10 @@ KCM.SimpleKCM {
         case "green": return i18nc("@item text on sticky note color option", "A green sticky note")
         case "blue": return i18nc("@item text on sticky note color option", "A blue sticky note")
         case "pink": return i18nc("@item text on sticky note color option", "A pink sticky note")
-        case "translucent": return i18nc("@item text on sticky note color option", "A transparent sticky note")
-        case "translucent-light": return i18nc("@item text on sticky note color option", "A transparent sticky note with light text")
+        // In a panel it really is transparent, on the desktop the note is only translucent.
+        case "translucent": return inPanel ? i18nc("@item text on sticky note color option", "A transparent sticky note")
+                                           : i18nc("@item text on sticky note color option", "A translucent sticky note")
+        case "translucent-light": return i18nc("@item text on sticky note color option", "A translucent sticky note with light text")
         case "custom": return i18nc("@item text on sticky note color option", "A sticky note with a custom color")
         }
         return ""
@@ -115,7 +117,7 @@ KCM.SimpleKCM {
                                     QQC2.Label {
                                         anchors.centerIn: parent
                                         visible: presetButton.modelData === "translucent-light"
-                                        text: i18nc("@label one letter standing for text, shown on the button of the transparent sticky note with light text", "A")
+                                        text: i18nc("@label one letter standing for text, shown on the button of the translucent sticky note with light text", "A")
                                     }
                                 }
                             }
