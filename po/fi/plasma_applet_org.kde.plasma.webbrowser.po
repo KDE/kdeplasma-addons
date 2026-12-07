@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kdeplasma-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-17 13:06+0000\n"
-"PO-Revision-Date: 2026-01-10 20:51+0200\n"
+"PO-Revision-Date: 2026-11-05 17:34+0200\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
 "Language: fi\n"
@@ -167,11 +167,10 @@ msgid "Go Home"
 msgstr "Siirry kotiin"
 
 #: qml/main.qml:101
-#, fuzzy, kde-format
-#| msgid "Open Default URL"
+#, kde-format
 msgctxt "@action:button accessible description"
 msgid "Open Default URL"
-msgstr "Kirjoita oletusverkko-osoite"
+msgstr "Avaa oletusverkko-osoite"
 
 #: qml/main.qml:120
 #, kde-format
@@ -211,24 +210,19 @@ msgid "Copy Link Address"
 msgstr "Kopioi linkin osoite"
 
 #: qml/main.qml:347
-#, fuzzy, kde-format
-#| msgctxt "An unwanted popup was blocked"
-#| msgid "Popup blocked"
+#, kde-format
 msgctxt "@info:status An unwanted popup was blocked"
 msgid "Popup blocked"
-msgstr "Uusi ikkuna estetty"
+msgstr "Ponnahdusikkuna estetty"
 
 #: qml/main.qml:348
-#, fuzzy, kde-format
-#| msgid ""
-#| "Click here to open the following blocked popup:\n"
-#| "%1"
+#, kde-format
 msgctxt "@info:tooltip, %1 is popup url"
 msgid ""
 "Click here to open the following blocked popup:\n"
 "%1"
 msgstr ""
-"Napsauttamalla tästä voi avata seuraavan estetyn ikkunan:\n"
+"Napsauttamalla tästä voi avata seuraavan estetyn ponnahdusikkunan:\n"
 "%1"
 
 #~ msgctxt "@option:radio"

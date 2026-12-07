@@ -1,0 +1,72 @@
+# Uzbek (New Latin) translation for KDE.
+# Copyright (C) 2026 KDE Community
+# This file is distributed under the same license as the package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_org.kde.plasma_applet_dict\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-11-07 00:59+0000\n"
+"PO-Revision-Date: 2026-11-20 15:46+0500\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
+"Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: qml/AvailableDictSheet.qml:23
+#, kde-format
+msgctxt "@title:window dialog title"
+msgid "Add More Dictionaries"
+msgstr "Köproq luğatlar qöşiş"
+
+#: qml/config.qml:13
+#, kde-format
+msgctxt "@title"
+msgid "Dictionaries"
+msgstr "Luğatlar"
+
+#: qml/ConfigDictionaries.qml:22
+#, kde-format
+msgctxt "@action:button Add more dictionaries"
+msgid "Add More…"
+msgstr "Köproq qöşiş…"
+
+#: qml/ConfigDictionaries.qml:91
+#, kde-format
+msgctxt "@info:status PlaceholderMessage likely connection failure"
+msgid "Unable to load dictionary list"
+msgstr "Luğatlar röyxatini yuklab bölmadi"
+
+#: qml/ConfigDictionaries.qml:92 qml/main.qml:202
+#, kde-format
+msgctxt "%2 human-readable error string"
+msgid "Error code: %1 (%2)"
+msgstr "Xato kodi: %1 (%2)"
+
+#: qml/ConfigDictionaries.qml:103
+#, kde-format
+msgctxt ""
+"@info:status PlaceholderMessage no dictionaries available but no error"
+msgid "No dictionaries"
+msgstr "Luğatlar yöq"
+
+#: qml/DictItemDelegate.qml:64
+#, kde-format
+msgctxt "@action:button remove dictionary from the active list"
+msgid "Delete"
+msgstr "Öçiriş"
+
+#: qml/main.qml:72
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Enter word to define here…"
+msgstr "Bu yerga taʼriflanadigan sözni kiriting…"
+
+#: qml/main.qml:201
+#, kde-format
+msgctxt "@info:status PlaceholderMessage likely connection failure"
+msgid "Unable to load definition"
+msgstr "Taʼrifni yuklab bölmadi"

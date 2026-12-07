@@ -1,0 +1,137 @@
+# Uzbek (New Latin) translation for KDE.
+# Copyright (C) 2026 KDE Community
+# This file is distributed under the same license as the package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_org.kde.plasma.fifteenpuzzle\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-11-18 01:12+0000\n"
+"PO-Revision-Date: 2026-11-20 15:46+0500\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
+"Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: qml/config.qml:13
+#, kde-format
+msgctxt "@title"
+msgid "Appearance"
+msgstr "Taşqi köriniş"
+
+#: qml/configAppearance.qml:33
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Grid size:"
+msgstr "Tör ölçami:"
+
+#: qml/configAppearance.qml:46
+#, kde-format
+msgctxt "@label:group radio button group"
+msgid "Background:"
+msgstr "Fon:"
+
+#: qml/configAppearance.qml:52
+#, kde-format
+msgctxt "@label:chooser opens background color picker"
+msgid "Color"
+msgstr "Rang"
+
+#: qml/configAppearance.qml:67
+#, kde-format
+msgctxt "@label:chooser opens background image file picker"
+msgid "Image"
+msgstr "Rasm"
+
+#: qml/configAppearance.qml:77
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Path to custom image…"
+msgstr "Maxsus rasm yöli…"
+
+#: qml/configAppearance.qml:93
+#, kde-format
+msgctxt "@action:button"
+msgid "Choose image…"
+msgstr "Rasmni tanlaş…"
+
+#: qml/configAppearance.qml:104
+#, kde-format
+msgctxt "@title:window"
+msgid "Choose an Image"
+msgstr "Rasmni tanlang"
+
+#: qml/configAppearance.qml:109
+#, kde-format
+msgctxt "@item:inlistbox file type category for file picker"
+msgid "Image Files (*.png *.jpg *.jpeg *.bmp *.svg *.svgz)"
+msgstr "Rasm fayllari (*.png *.jpg *.jpeg *.bmp *.svg *.svgz)"
+
+#: qml/configAppearance.qml:126
+#, kde-format
+msgctxt "@title:group formdata label"
+msgid "Tile labels:"
+msgstr "Koşin yorliqlari:"
+
+#: qml/configAppearance.qml:132
+#, kde-format
+msgctxt "@label:chooser opens label color picker"
+msgid "Color"
+msgstr "Rang"
+
+#: qml/configAppearance.qml:147
+#, kde-format
+msgctxt "@option:check Hide tile labels"
+msgid "Hide on image backgrounds"
+msgstr "Fon rasmlarida yaşiriş"
+
+#: qml/FifteenPuzzle.qml:261
+#, kde-format
+msgctxt "The time since the puzzle started, in minutes and seconds"
+msgid "Time: %1"
+msgstr "Vaqt: %1"
+
+#: qml/FifteenPuzzle.qml:319
+#, kde-format
+msgctxt "@action:button"
+msgid "Shuffle"
+msgstr "Tasodifiy"
+
+#: qml/FifteenPuzzle.qml:345
+#, kde-format
+msgctxt "@info:status The number of moves made by the player so far"
+msgid "Moves: %1"
+msgstr "Yurişlar: %1"
+
+#: qml/FifteenPuzzle.qml:370
+#, kde-format
+msgctxt "@info"
+msgid "Solved! Try again."
+msgstr "Yeçildi! Yana urinib köring."
+
+#: qml/main.qml:39
+#, kde-format
+msgctxt "@info:tooltip main title for widget"
+msgid "Fifteen Puzzle"
+msgstr "15 qismli boşqotirma (Pyatnaşki)"
+
+#: qml/main.qml:40
+#, kde-format
+msgctxt "@info:tooltip subtitle for widget"
+msgid "Solve by arranging in order"
+msgstr "Tartib bilan terib yeçing"
+
+#~ msgctxt "@label:chooser opens background color picker"
+#~ msgid "Color:"
+#~ msgstr "Rang:"
+
+#~ msgctxt "@label:chooser opens background image file picker"
+#~ msgid "Image:"
+#~ msgstr "Rasm:"
+
+#~ msgctxt "@label:chooser opens label color picker"
+#~ msgid "Color:"
+#~ msgstr "Rang:"

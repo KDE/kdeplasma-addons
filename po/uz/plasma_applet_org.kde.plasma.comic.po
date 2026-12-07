@@ -1,0 +1,340 @@
+# Uzbek (New Latin) translation for KDE.
+# Copyright (C) 2026 KDE Community
+# This file is distributed under the same license as the package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_org.kde.plasma.comic\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-11-18 01:12+0000\n"
+"PO-Revision-Date: 2026-11-20 15:46+0500\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
+"Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: comicdata.cpp:76
+#, kde-format
+msgctxt "an abbreviation for Number"
+msgid "# %1"
+msgstr "# %1"
+
+#: qml/ComicBottomInfo.qml:63
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Jump to strip…"
+msgstr "Komiksga ötiş…"
+
+#: qml/ComicBottomInfo.qml:103
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Visit the comic website"
+msgstr "Komiks veb-saytiga taşrif buyuriş"
+
+#: qml/ComicCentralView.qml:125
+#, kde-format
+msgctxt "@action:button in floating toolbar, icon-only"
+msgid "Go to previous strip"
+msgstr "Oldingi komiksga ötiş"
+
+#: qml/ComicCentralView.qml:130
+#, kde-format
+msgctxt "@action:button in floating toolbar, icon-only"
+msgid "Show full-size in popup"
+msgstr "Qalqib çiquvçi oynada töliq ölçamda körsatiş"
+
+#: qml/ComicCentralView.qml:136
+#, kde-format
+msgctxt "@action:button in floating toolbar, icon-only"
+msgid "Go to next strip"
+msgstr "Keyingi komiksga ötiş"
+
+#: qml/config.qml:13
+#, kde-format
+msgctxt "@title"
+msgid "Comics"
+msgstr "Komikslar"
+
+#: qml/config.qml:18
+#, kde-format
+msgctxt "@title"
+msgid "Behavior"
+msgstr "Xulq-atvor"
+
+#: qml/configBehavior.qml:26
+#, kde-format
+msgctxt "@title:group form label for checkboxes"
+msgid "Show above image:"
+msgstr "Rasm ustida körsatiş:"
+
+#: qml/configBehavior.qml:29
+#, kde-format
+msgctxt "@option:check show above image: "
+msgid "Title"
+msgstr "Sarlavha"
+
+#: qml/configBehavior.qml:35
+#, kde-format
+msgctxt "@option:check show above image: "
+msgid "Author"
+msgstr "Muallif"
+
+#: qml/configBehavior.qml:39
+#, kde-format
+msgctxt "@title:group form label for checkboxes"
+msgid "Show below image:"
+msgstr "Rasm ostida körsatiş:"
+
+#: qml/configBehavior.qml:42
+#, kde-format
+msgctxt "@option:check show below image"
+msgid "Identifier"
+msgstr "Identifikator"
+
+#: qml/configBehavior.qml:48
+#, kde-format
+msgctxt "@option:check show below image"
+msgid "Website"
+msgstr "Veb-sayt"
+
+#: qml/configBehavior.qml:55
+#, kde-format
+msgctxt "@label:group form label for radiobuttons"
+msgid "Navigation buttons:"
+msgstr "Navigatsiya tugmalari:"
+
+#: qml/configBehavior.qml:58
+#, kde-format
+msgctxt "@option:radio navigation buttons are…"
+msgid "Always visible at the edges"
+msgstr "Har doim çekkalarida körinadi"
+
+#: qml/configBehavior.qml:65
+#, kde-format
+msgctxt "@option:radio navigation buttons…"
+msgid "Appear centrally when hovering"
+msgstr "Kursor keltirilganda markazda paydo böladi"
+
+#: qml/configBehavior.qml:72
+#, kde-format
+msgctxt "@label for checkbox, completes sentence … opens full-size view"
+msgid "Middle-clicking image:"
+msgstr "Rasm ustiga örta tugmani bosiş:"
+
+#: qml/configBehavior.qml:75
+#, kde-format
+msgctxt "@option:check completes sentence Middle-clicking image…"
+msgid "Opens full-size view"
+msgstr "Töliq ölçamli körinişni oçadi"
+
+#: qml/configComics.qml:27
+#, kde-format
+msgctxt "@action:button"
+msgid "Get New…"
+msgstr "Yangilarini oliş…"
+
+#: qml/configComics.qml:66
+#, kde-format
+msgctxt "@info placeholdermessage if comic provider list empty"
+msgid "No comics installed"
+msgstr "Komikslar örnatilmagan"
+
+#: qml/configComics.qml:68
+#, kde-format
+msgctxt "@action:button"
+msgid "Get Comics…"
+msgstr "Komikslarni oliş…"
+
+#: qml/configComics.qml:83
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Check for new comics every:"
+msgstr "Yangi komikslarni tekşiriş oraliği:"
+
+#: qml/configComics.qml:94
+#, kde-format
+msgctxt "@item:valuesuffix spacing to number + unit (minutes)"
+msgid "minute"
+msgid_plural "minutes"
+msgstr[0] "daqiqa"
+msgstr[1] "daqiqa"
+
+#: qml/configComics.qml:100
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Keep local archive:"
+msgstr "Mahalliy arxivni saqlaş:"
+
+#: qml/configComics.qml:109
+#, kde-format
+msgctxt "@item:valuesuffix spacing to number + unit"
+msgid "images per comic"
+msgid_plural "images per comic"
+msgstr[0] "ta rasm har bir komiks uçun"
+msgstr[1] "ta rasm har bir komiks uçun"
+
+#: qml/ErrorPlaceholder.qml:18
+#, kde-format
+msgctxt "@info placeholdermessage if comic loading failed"
+msgid "Could not load comic"
+msgstr "Komiksni yuklab bölmadi"
+
+#: qml/ErrorPlaceholder.qml:19
+#, kde-format
+msgctxt "@info placeholdermessage explanation"
+msgid "Try again later, or choose a different comic"
+msgstr "Keyinroq qayta urinib köring yoki boşqa komiksni tanlang"
+
+#: qml/ErrorPlaceholder.qml:27
+#, kde-format
+msgctxt "@info placeholdermessage title if offline"
+msgid "Offline"
+msgstr "Oflayn"
+
+#: qml/ErrorPlaceholder.qml:28
+#, kde-format
+msgctxt "@info placeholdermessage connection"
+msgid ""
+"Reconnect to the internet to retry loading this image. You can still view "
+"any images in the local archive."
+msgstr ""
+"Uşbu rasmni qayta yuklaş uçun internetga qayta ulaning. Mahalliy arxivdagi "
+"rasmlarni hali ham körişingiz mumkin."
+
+#: qml/ErrorPlaceholder.qml:36
+#, kde-format
+msgctxt "@info placeholdermessage title if connection local/unknown"
+msgid "Limited connectivity"
+msgstr "Çeklangan ulaniş"
+
+#: qml/ErrorPlaceholder.qml:37
+#, kde-format
+msgctxt "@info placeholdermessage explanation if connection local/unknown"
+msgid ""
+"The image may not be available on your current connection. You can still "
+"view any images in the local archive."
+msgstr ""
+"Rasm joriy ulanişingizda mavjud bölmasligi mumkin. Siz mahalliy arxivdagi "
+"rasmlarni körişingiz mumkin."
+
+#: qml/ErrorPlaceholder.qml:45
+#, kde-format
+msgctxt "@info placeholdermessage title if today not available"
+msgid "Not available"
+msgstr "Mavjud emas"
+
+#: qml/ErrorPlaceholder.qml:46
+#, kde-format
+msgctxt "@info placeholdermessage explanation if today not available"
+msgid ""
+"Today's image is not yet available or cannot be read. Try a different date."
+msgstr ""
+"Bugungi rasm hali mavjud emas yoki uni öqib bölmadi. Boşqa sanani tanlang."
+
+#: qml/ErrorPlaceholder.qml:54
+#, kde-format
+msgctxt "@info placeholdermessage title if date not available"
+msgid "Not available"
+msgstr "Mavjud emas"
+
+#: qml/ErrorPlaceholder.qml:55
+#, kde-format
+msgctxt "@info placeholdermessage explanation if date not available"
+msgid ""
+"The image for this day is not available or cannot be read. Try a different "
+"date."
+msgstr ""
+"Uşbu kun uçun rasm mavjud emas yoki uni öqib bölmadi. Boşqa sanani tanlang."
+
+#: qml/main.qml:87
+#, kde-format
+msgctxt "@action comic strip"
+msgid "&Next Tab with a New Strip"
+msgstr "&Yangi komiksli keyingi varaq"
+
+#: qml/main.qml:94
+#, kde-format
+msgctxt "@action"
+msgid "Jump to &First Strip"
+msgstr "&Birinçi komiksga ötiş"
+
+#: qml/main.qml:100
+#, kde-format
+msgctxt "@action"
+msgid "Jump to &Current Strip"
+msgstr "&Joriy komiksga ötiş"
+
+#: qml/main.qml:106
+#, kde-format
+msgctxt "@action"
+msgid "Jump to Strip…"
+msgstr "Komiksga ötiş…"
+
+#: qml/main.qml:112
+#, kde-format
+msgctxt "@action"
+msgid "Visit the Website"
+msgstr "Veb-saytga taşrif buyuriş"
+
+#: qml/main.qml:117
+#, kde-format
+msgctxt "@action"
+msgid "Visit the Shop &Website"
+msgstr "Dökon va &veb-saytga taşrif buyuriş"
+
+#: qml/main.qml:122
+#, kde-format
+msgctxt "@action"
+msgid "&Save Comic As…"
+msgstr "&Komiksni saqlaş…"
+
+#: qml/main.qml:131
+#, kde-format
+msgctxt "@option:check Context menu of comic image"
+msgid "&Actual Size"
+msgstr "&Tabiiy ölçam"
+
+#: qml/main.qml:139
+#, kde-format
+msgctxt "@option:check Context menu of comic image"
+msgid "Store Current &Position"
+msgstr "Joriy &örinni saqlaş"
+
+#: qml/main.qml:288
+#, kde-format
+msgctxt "@info placeholdermessage if no comics loaded"
+msgid "No comics configured"
+msgstr "Heç qanday komiks sozlanmagan"
+
+#: qml/main.qml:291
+#, kde-format
+msgctxt "@action:button helpfulAction opens settings dialog"
+msgid "Choose comic…"
+msgstr "Komiksni tanlang…"
+
+#: qml/main.qml:302
+#, kde-format
+msgctxt "@other filename pattern %1 path %2 comic (provider) name, %3 image id"
+msgid "%1/%2 - %3.png"
+msgstr "%1/%2 - %3.png"
+
+#: stripselector.cpp:31 stripselector.cpp:101
+#, kde-format
+msgctxt "@title:window"
+msgid "Go to Strip"
+msgstr "Komiksga ötiş"
+
+#: stripselector.cpp:39
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "&Strip number:"
+msgstr "&Komiks raqami:"
+
+#: stripselector.cpp:102
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Strip identifier:"
+msgstr "Komiks identifikatori:"

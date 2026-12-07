@@ -1,0 +1,346 @@
+# Uzbek (New Latin) translation for KDE.
+# Copyright (C) 2026 KDE Community
+# This file is distributed under the same license as the package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_org.kde.plasma.timer\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-11-24 01:07+0000\n"
+"PO-Revision-Date: 2026-11-20 15:46+0500\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
+"Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: CompactRepresentation.qml:156
+#, kde-format
+msgctxt "@action:button"
+msgid "Pause Timer"
+msgstr "Taymerni vaqtinça töxtatiş"
+
+#: CompactRepresentation.qml:156
+#, kde-format
+msgctxt "@action:button"
+msgid "Start Timer"
+msgstr "Taymerni boşlaş"
+
+#: config.qml:13
+#, kde-format
+msgctxt "@title"
+msgid "General"
+msgstr "Umumiy"
+
+#: config.qml:19
+#, kde-format
+msgctxt "@title"
+msgid "Predefined Timers"
+msgstr "Oldindan belgilangan taymerlar"
+
+#: configGeneral.qml:35
+#, kde-format
+msgctxt "@label:textbox timer name"
+msgid "Title:"
+msgstr "Sarlavha:"
+
+#: configGeneral.qml:39
+#, kde-format
+msgctxt "@info:placeholder for empty timer title"
+msgid "Set a title for notification and/or widget"
+msgstr "Bildirişnoma va/yoki vidjet uçun sarlavha belgilang"
+
+#: configGeneral.qml:43
+#, kde-format
+msgctxt "@label:listbox completes e.g. … Only in tooltip"
+msgid "Show seconds:"
+msgstr "Soniyalarni körsatiş:"
+
+#: configGeneral.qml:48
+#, kde-format
+msgctxt "item:inlistbox completes Show seconds…"
+msgid "Always"
+msgstr "Doim"
+
+#: configGeneral.qml:49
+#, kde-format
+msgctxt "item:inlistbox completes Show seconds…"
+msgid "Only in tooltip"
+msgstr "Faqat maslahat oynasida"
+
+#: configGeneral.qml:57
+#, kde-format
+msgctxt "@title:label FormGroup title"
+msgid "Appearance"
+msgstr "Köriniş"
+
+#: configGeneral.qml:59
+#, kde-format
+msgctxt "@label:listbox completes e.g. … Always show"
+msgid "Timer title:"
+msgstr "Taymer sarlavhasi:"
+
+#: configGeneral.qml:65
+#, kde-format
+msgctxt "item:inlistbox completes Timer title…"
+msgid "Always show"
+msgstr "Doim körsatiş"
+
+#: configGeneral.qml:66
+#, kde-format
+msgctxt "item:inlistbox completes Timer title…"
+msgid "Never show"
+msgstr "Heç qaçon körsatmaslik"
+
+#: configGeneral.qml:73
+#, kde-format
+msgctxt "@label:listbox completes e.g. … Always show"
+msgid "Progress bar:"
+msgstr "Jarayon indikatori:"
+
+#: configGeneral.qml:78
+#, kde-format
+msgctxt "item:inlistbox completes Progress bar…"
+msgid "Always show"
+msgstr "Doim körsatiş"
+
+#: configGeneral.qml:79
+#, kde-format
+msgctxt "item:inlistbox completes Progress bar…"
+msgid "Never show"
+msgstr "Heç qaçon körsatmaslik"
+
+#: configGeneral.qml:86
+#, kde-format
+msgctxt "@label:listbox completes e.g. … Always show"
+msgid "Remaining time:"
+msgstr "Qolgan vaqt:"
+
+#: configGeneral.qml:91
+#, kde-format
+msgctxt "item:inlistbox completes Remaining Time…"
+msgid "Always show"
+msgstr "Doim körsatiş"
+
+#: configGeneral.qml:92
+#, kde-format
+msgctxt "item:inlistbox completes Remaining Time…"
+msgid "Show only in popups"
+msgstr "Faqat qalqib çiquvçi oynalarda körsatiş"
+
+#: configGeneral.qml:99
+#, kde-format
+msgctxt "@label:listbox completes e.g. … Never show"
+msgid "Timer toggle:"
+msgstr "Taymerni yoqiş/öçiriş:"
+
+#: configGeneral.qml:104
+#, kde-format
+msgctxt "item:inlistbox completes Timer toggle…"
+msgid "Show on small widgets"
+msgstr "Kiçik vidjetlarda körsatiş"
+
+#: configGeneral.qml:105
+#, kde-format
+msgctxt "item:inlistbox completes Timer toggle…"
+msgid "Never show"
+msgstr "Heç qaçon körsatmaslik"
+
+#: configGeneral.qml:114
+#, kde-format
+msgctxt "@title:label FormGroup title"
+msgid "When timer finished"
+msgstr "Taymer tugaganda"
+
+#: configGeneral.qml:116
+#, kde-format
+msgctxt ""
+"@option:check prefix for checkbox with text field for notification text"
+msgid "Show notification:"
+msgstr "Bildirişnoma körsatiş:"
+
+#: configGeneral.qml:131
+#, kde-format
+msgctxt ""
+"@info:placeholder default notification text if no custom notification set, "
+"keep in sync with the one in main.qml"
+msgid "Timer finished"
+msgstr "Taymer tugadi"
+
+#: configGeneral.qml:139
+#, kde-format
+msgctxt "@action:button opens system settings on timer notification page"
+msgid "Open notification settings"
+msgstr "Bildirişnoma sozlamalarini oçiş"
+
+#: configGeneral.qml:144
+#, kde-format
+msgctxt "@option:check prefix for checkbox with text field for command"
+msgid "Run command:"
+msgstr "Buyruqni bajariş:"
+
+#: configGeneral.qml:162
+#, kde-format
+msgctxt "@info:placeholder, only translate the message in single quotes"
+msgid "kdialog --msgbox 'Timer finished'"
+msgstr "kdialog --msgbox 'Taymer tugadi'"
+
+#: configTimes.qml:26
+#, kde-format
+msgctxt "@action:button Add timer"
+msgid "Add"
+msgstr "Qöşiş"
+
+#: configTimes.qml:85
+#, kde-format
+msgctxt "@info:usagetip PlaceHolderMessage empty ListView"
+msgid ""
+"If you add predefined timers here, they will appear in the widget’s context "
+"menu."
+msgstr ""
+"Agar bu yerda oldindan belgilangan taymerlarni qöşsangiz, ular vidjet "
+"kontekst menyusida paydo böladi."
+
+#: configTimes.qml:191
+#, kde-format
+msgctxt "@action:button accepts change timer"
+msgid "Apply"
+msgstr "Qöllaş"
+
+#: configTimes.qml:210
+#, kde-format
+msgctxt "@action:button aborts editing timer"
+msgid "Cancel"
+msgstr "Bekor qiliş"
+
+#: configTimes.qml:229
+#, kde-format
+msgctxt "@action:button enter tmer edit mode"
+msgid "Edit"
+msgstr "Tahrirlaş"
+
+#: configTimes.qml:251
+#, kde-format
+msgctxt "@action:button delete timer"
+msgid "Delete"
+msgstr "Öçiriş"
+
+#: main.qml:39
+#, kde-format
+msgctxt "@info:tooltip for widget, %1 is timer name"
+msgid "%1 is running"
+msgstr "%1 işlamoqda"
+
+#: main.qml:41
+#, kde-format
+msgctxt "@info:tooltip for widget, %1 is timer name"
+msgid "%1 not running"
+msgstr "%1 işlamayapti"
+
+#: main.qml:45
+#, kde-format
+msgctxt ""
+"@info:tooltip for widget, %1 is remaining time, %2 is total duration, both "
+"in hh:mm:ss"
+msgid "%1 of %2 left"
+msgstr "%2 dan %1 qoldi"
+
+#: main.qml:46
+#, kde-format
+msgctxt "@info:tooltip for widget, subtitle, timer not running"
+msgid ""
+"Use mouse wheel to change digits or choose from predefined timers in the "
+"context menu"
+msgstr ""
+"Raqamlarni özgartiriş uçun siçqonça ğildiragidan foydalaning yoki kontekst "
+"menyusidan tanlang"
+
+#: main.qml:60
+#, kde-format
+msgctxt ""
+"@info:accessibility, %1 is remaining time, %2 is total duration, both as "
+"localized durations"
+msgid "%1 left of %2"
+msgstr "%2 dan %1 qoldi"
+
+#: main.qml:86
+#, kde-format
+msgctxt "@title:window notification title with no custom timer name set"
+msgid "Timer"
+msgstr "Taymer"
+
+#: main.qml:87
+#, kde-format
+msgctxt "@info:progress notification body when no custom message set"
+msgid "Timer finished"
+msgstr "Taymer yakunlandi"
+
+#: main.qml:117
+#, kde-format
+msgctxt "@action %1 is the duration that will be started, e.g. 00:05:00"
+msgid "&Start (%1)"
+msgstr "&Boşlaş (%1)"
+
+#: main.qml:118
+#, kde-format
+msgctxt "@action"
+msgid "&Start"
+msgstr "&Boşlaş"
+
+#: main.qml:124
+#, kde-format
+msgctxt "@action"
+msgid "S&top"
+msgstr "&Töxtatiş"
+
+#: main.qml:130
+#, kde-format
+msgctxt "@action"
+msgid "&Reset"
+msgstr "&Tiklaş"
+
+#~ msgctxt "@title:label"
+#~ msgid "Display:"
+#~ msgstr "Displey:"
+
+#~ msgctxt "@option:check"
+#~ msgid "Show title:"
+#~ msgstr "Sarlavhani körsatiş:"
+
+#~ msgctxt "@option:check"
+#~ msgid "Show remaining time"
+#~ msgstr "Qolgan vaqtni körsatiş"
+
+#~ msgctxt "@option:check"
+#~ msgid "Show seconds"
+#~ msgstr "Soniyalarni körsatiş"
+
+#~ msgctxt "@option:check"
+#~ msgid "Show timer toggle"
+#~ msgstr "Taymer tugmaçasini körsatiş"
+
+#~ msgctxt "@option:check"
+#~ msgid "Show progress bar"
+#~ msgstr "Jarayon panelini körsatiş"
+
+#~ msgctxt "@title:label"
+#~ msgid "On timeout:"
+#~ msgstr "Vaqt tugaganda:"
+
+#~ msgctxt "@option:check"
+#~ msgid "Show notification:"
+#~ msgstr "Bildirişnomani körsatiş:"
+
+#~ msgctxt "@placeholder"
+#~ msgid "Timer finished"
+#~ msgstr "Taymer yakunlandi"
+
+#~ msgctxt "@option:check"
+#~ msgid "Run command:"
+#~ msgstr "Buyruqni işga tuşiriş:"
+
+#~ msgctxt "@placeholder, only translate the message in single quotes"
+#~ msgid "kdialog --msgbox 'Timer finished'"
+#~ msgstr "kdialog --msgbox 'Taymer tugadi'"

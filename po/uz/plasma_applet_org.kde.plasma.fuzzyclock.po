@@ -1,0 +1,1043 @@
+# Uzbek (New Latin) translation for KDE.
+# Copyright (C) 2026 KDE Community
+# This file is distributed under the same license as the package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_org.kde.plasma.fuzzyclock\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-11-17 13:06+0000\n"
+"PO-Revision-Date: 2026-11-20 15:46+0500\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
+"Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: qml/config.qml:13
+#, kde-format
+msgctxt "@title"
+msgid "Appearance"
+msgstr "Taşqi köriniş"
+
+#: qml/configAppearance.qml:24
+#, kde-format
+msgctxt "@title:group"
+msgid "Font:"
+msgstr "Şrift:"
+
+#: qml/configAppearance.qml:27
+#, kde-format
+msgctxt "@option:check"
+msgid "Bold text"
+msgstr "Qalin matn"
+
+#: qml/configAppearance.qml:32
+#, kde-format
+msgctxt "@option:check"
+msgid "Italic text"
+msgstr "Qiya matn"
+
+#: qml/configAppearance.qml:39
+#, kde-format
+msgctxt "@title:group"
+msgid "Fuzzyness:"
+msgstr "Noaniqlik darajasi:"
+
+#: qml/configAppearance.qml:52
+#, kde-format
+msgctxt "@item:inrange"
+msgid "Accurate"
+msgstr "Aniq"
+
+#: qml/configAppearance.qml:61
+#, kde-format
+msgctxt "@item:inrange"
+msgid "Fuzzy"
+msgstr "Taxminiy"
+
+#: qml/FuzzyClock.qml:37
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "One o’clock"
+msgstr "Soat Bir"
+
+#: qml/FuzzyClock.qml:38
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Five past one"
+msgstr "Soat Birdan beş daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:39
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Ten past one"
+msgstr "Soat Birdan ön daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:40
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Quarter past one"
+msgstr "Soat Birdan ön beş daqiqa ötdi (çorak ötdi)"
+
+#: qml/FuzzyClock.qml:41
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty past one"
+msgstr "Soat Birdan yigirma daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:42
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty-five past one"
+msgstr "Soat Birdan yigirma beş daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:43
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Half past one"
+msgstr "Soat Bir yarim"
+
+#: qml/FuzzyClock.qml:44
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty-five to two"
+msgstr "Soat Ikkiga yigirma beş daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:45
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty to two"
+msgstr "Soat Ikkiga yigirma daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:46
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Quarter to two"
+msgstr "Soat Ikkiga ön beş daqiqa qoldi (çorak kam)"
+
+#: qml/FuzzyClock.qml:47
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Ten to two"
+msgstr "Soat Ikkiga ön daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:48
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Five to two"
+msgstr "Soat Ikkiga beş daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:49
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Two o’clock"
+msgstr "Soat Ikki"
+
+#: qml/FuzzyClock.qml:50
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Five past two"
+msgstr "Soat Ikkidan beş daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:51
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Ten past two"
+msgstr "Soat Ikkidan ön daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:52
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Quarter past two"
+msgstr "Soat Ikkidan ön beş daqiqa ötdi (çorak ötdi)"
+
+#: qml/FuzzyClock.qml:53
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty past two"
+msgstr "Soat Ikkidan yigirma daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:54
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty-five past two"
+msgstr "Soat Ikkidan yigirma beş daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:55
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Half past two"
+msgstr "Soat Ikki yarim"
+
+#: qml/FuzzyClock.qml:56
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty-five to three"
+msgstr "Soat Uçga yigirma beş daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:57
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty to three"
+msgstr "Soat Uçga yigirma daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:58
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Quarter to three"
+msgstr "Soat Uçga ön beş daqiqa qoldi (çorak kam)"
+
+#: qml/FuzzyClock.qml:59
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Ten to three"
+msgstr "Soat Uçga ön daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:60
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Five to three"
+msgstr "Soat Uçga beş daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:61
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Three o’clock"
+msgstr "Soat Uç"
+
+#: qml/FuzzyClock.qml:62
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Five past three"
+msgstr "Soat Uçdan beş daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:63
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Ten past three"
+msgstr "Soat Uçdan ön daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:64
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Quarter past three"
+msgstr "Soat Uçdan ön beş daqiqa ötdi (çorak ötdi)"
+
+#: qml/FuzzyClock.qml:65
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty past three"
+msgstr "Soat Uçdan yigirma daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:66
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty-five past three"
+msgstr "Soat Uçdan yigirma beş daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:67
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Half past three"
+msgstr "Soat Uç yarim"
+
+#: qml/FuzzyClock.qml:68
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty-five to four"
+msgstr "Soat Törtga yigirma beş daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:69
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty to four"
+msgstr "Soat Törtga yigirma daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:70
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Quarter to four"
+msgstr "Soat Törtga ön beş daqiqa qoldi (çorak kam)"
+
+#: qml/FuzzyClock.qml:71
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Ten to four"
+msgstr "Soat Törtga ön daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:72
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Five to four"
+msgstr "Soat Törtga beş daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:73
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Four o’clock"
+msgstr "Soat Tört"
+
+#: qml/FuzzyClock.qml:74
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Five past four"
+msgstr "Soat Törtdan beş daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:75
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Ten past four"
+msgstr "Soat Törtdan ön daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:76
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Quarter past four"
+msgstr "Soat Törtdan ön beş daqiqa ötdi (çorak ötdi)"
+
+#: qml/FuzzyClock.qml:77
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty past four"
+msgstr "Soat Törtdan yigirma daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:78
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty-five past four"
+msgstr "Soat Törtdan yigirma beş daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:79
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Half past four"
+msgstr "Soat Tört yarim"
+
+#: qml/FuzzyClock.qml:80
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty-five to five"
+msgstr "Soat Beşga yigirma beş daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:81
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty to five"
+msgstr "Soat Beşga yigirma daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:82
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Quarter to five"
+msgstr "Soat Beşga ön beş daqiqa qoldi (çorak kam)"
+
+#: qml/FuzzyClock.qml:83
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Ten to five"
+msgstr "Soat Beşga ön daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:84
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Five to five"
+msgstr "Soat Beşga beş daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:85
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Five o’clock"
+msgstr "Soat Beş"
+
+#: qml/FuzzyClock.qml:86
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Five past five"
+msgstr "Soat Beşdan beş daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:87
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Ten past five"
+msgstr "Soat Beşdan ön daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:88
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Quarter past five"
+msgstr "Soat Beşdan ön beş daqiqa ötdi (çorak ötdi)"
+
+#: qml/FuzzyClock.qml:89
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty past five"
+msgstr "Soat Beşdan yigirma daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:90
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty-five past five"
+msgstr "Soat Beşdan yigirma beş daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:91
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Half past five"
+msgstr "Soat Beş yarim"
+
+#: qml/FuzzyClock.qml:92
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty-five to six"
+msgstr "Soat Oltiga yigirma beş daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:93
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty to six"
+msgstr "Soat Oltiga yigirma daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:94
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Quarter to six"
+msgstr "Soat Oltiga ön beş daqiqa qoldi (çorak kam)"
+
+#: qml/FuzzyClock.qml:95
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Ten to six"
+msgstr "Soat Oltiga ön daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:96
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Five to six"
+msgstr "Soat Oltiga beş daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:97
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Six o’clock"
+msgstr "Soat Olti"
+
+#: qml/FuzzyClock.qml:98
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Five past six"
+msgstr "Soat Oltidan beş daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:99
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Ten past six"
+msgstr "Soat Oltidan ön daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:100
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Quarter past six"
+msgstr "Soat Oltidan ön beş daqiqa ötdi (çorak ötdi)"
+
+#: qml/FuzzyClock.qml:101
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty past six"
+msgstr "Soat Oltidan yigirma daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:102
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty-five past six"
+msgstr "Soat Oltidan yigirma beş daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:103
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Half past six"
+msgstr "Soat Olti yarim"
+
+#: qml/FuzzyClock.qml:104
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty-five to seven"
+msgstr "Soat Yettiga yigirma beş daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:105
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty to seven"
+msgstr "Soat Yettiga yigirma daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:106
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Quarter to seven"
+msgstr "Soat Yettiga ön beş daqiqa qoldi (çorak kam)"
+
+#: qml/FuzzyClock.qml:107
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Ten to seven"
+msgstr "Soat Yettiga ön daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:108
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Five to seven"
+msgstr "Soat Yettiga beş daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:109
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Seven o’clock"
+msgstr "Soat Yetti"
+
+#: qml/FuzzyClock.qml:110
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Five past seven"
+msgstr "Soat Yettidan beş daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:111
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Ten past seven"
+msgstr "Soat Yettidan ön daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:112
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Quarter past seven"
+msgstr "Soat Yettidan ön beş daqiqa ötdi (çorak ötdi)"
+
+#: qml/FuzzyClock.qml:113
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty past seven"
+msgstr "Soat Yettidan yigirma daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:114
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty-five past seven"
+msgstr "Soat Yettidan yigirma beş daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:115
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Half past seven"
+msgstr "Soat Yetti yarim"
+
+#: qml/FuzzyClock.qml:116
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty-five to eight"
+msgstr "Soat Sakkizga yigirma beş daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:117
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty to eight"
+msgstr "Soat Sakkizga yigirma daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:118
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Quarter to eight"
+msgstr "Soat Sakkizga ön beş daqiqa qoldi (çorak kam)"
+
+#: qml/FuzzyClock.qml:119
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Ten to eight"
+msgstr "Soat Sakkizga ön daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:120
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Five to eight"
+msgstr "Soat Sakkizga beş daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:121
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Eight o’clock"
+msgstr "Soat Sakkiz"
+
+#: qml/FuzzyClock.qml:122
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Five past eight"
+msgstr "Soat Sakkizdan beş daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:123
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Ten past eight"
+msgstr "Soat Sakkizdan ön daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:124
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Quarter past eight"
+msgstr "Soat Sakkizdan ön beş daqiqa ötdi (çorak ötdi)"
+
+#: qml/FuzzyClock.qml:125
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty past eight"
+msgstr "Soat Sakkizdan yigirma daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:126
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty-five past eight"
+msgstr "Soat Sakkizdan yigirma beş daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:127
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Half past eight"
+msgstr "Soat Sakkiz yarim"
+
+#: qml/FuzzyClock.qml:128
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty-five to nine"
+msgstr "Soat Töqqizga yigirma beş daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:129
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty to nine"
+msgstr "Soat Töqqizga yigirma daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:130
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Quarter to nine"
+msgstr "Soat Töqqizga ön beş daqiqa qoldi (çorak kam)"
+
+#: qml/FuzzyClock.qml:131
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Ten to nine"
+msgstr "Soat Töqqizga ön daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:132
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Five to nine"
+msgstr "Soat Töqqizga beş daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:133
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Nine o’clock"
+msgstr "Soat Töqqiz"
+
+#: qml/FuzzyClock.qml:134
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Five past nine"
+msgstr "Soat Töqqizdan beş daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:135
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Ten past nine"
+msgstr "Soat Töqqizdan ön daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:136
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Quarter past nine"
+msgstr "Soat Töqqizdan ön beş daqiqa ötdi (çorak ötdi)"
+
+#: qml/FuzzyClock.qml:137
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty past nine"
+msgstr "Soat Töqqizdan yigirma daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:138
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty-five past nine"
+msgstr "Soat Töqqizdan yigirma beş daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:139
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Half past nine"
+msgstr "Soat Töqqiz yarim"
+
+#: qml/FuzzyClock.qml:140
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty-five to ten"
+msgstr "Soat Önga yigirma beş daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:141
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty to ten"
+msgstr "Soat Önga yigirma daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:142
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Quarter to ten"
+msgstr "Soat Önga ön beş daqiqa qoldi (çorak kam)"
+
+#: qml/FuzzyClock.qml:143
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Ten to ten"
+msgstr "Soat Önga ön daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:144
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Five to ten"
+msgstr "Soat Önga beş daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:145
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Ten o’clock"
+msgstr "Soat Ön"
+
+#: qml/FuzzyClock.qml:146
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Five past ten"
+msgstr "Soat Öndan beş daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:147
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Ten past ten"
+msgstr "Soat Öndan ön daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:148
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Quarter past ten"
+msgstr "Soat Öndan ön beş daqiqa ötdi (çorak ötdi)"
+
+#: qml/FuzzyClock.qml:149
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty past ten"
+msgstr "Soat Öndan yigirma daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:150
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty-five past ten"
+msgstr "Soat Öndan yigirma beş daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:151
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Half past ten"
+msgstr "Soat Ön yarim"
+
+#: qml/FuzzyClock.qml:152
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty-five to eleven"
+msgstr "Soat Ön birga yigirma beş daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:153
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty to eleven"
+msgstr "Soat Ön birga yigirma daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:154
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Quarter to eleven"
+msgstr "Soat Ön birga ön beş daqiqa qoldi (çorak kam)"
+
+#: qml/FuzzyClock.qml:155
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Ten to eleven"
+msgstr "Soat Ön birga ön daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:156
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Five to eleven"
+msgstr "Soat Ön birga beş daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:157
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Eleven o’clock"
+msgstr "Soat Ön bir"
+
+#: qml/FuzzyClock.qml:158
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Five past eleven"
+msgstr "Soat Ön birdan beş daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:159
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Ten past eleven"
+msgstr "Soat Ön birdan ön daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:160
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Quarter past eleven"
+msgstr "Soat Ön birdan ön beş daqiqa ötdi (çorak ötdi)"
+
+#: qml/FuzzyClock.qml:161
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty past eleven"
+msgstr "Soat Ön birdan yigirma daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:162
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty-five past eleven"
+msgstr "Soat Ön birdan yigirma beş daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:163
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Half past eleven"
+msgstr "Soat Ön bir yarim"
+
+#: qml/FuzzyClock.qml:164
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty-five to twelve"
+msgstr "Soat Ön ikkiga yigirma beş daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:165
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty to twelve"
+msgstr "Soat Ön ikkiga yigirma daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:166
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Quarter to twelve"
+msgstr "Soat Ön ikkiga ön beş daqiqa qoldi (çorak kam)"
+
+#: qml/FuzzyClock.qml:167
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Ten to twelve"
+msgstr "Soat Ön ikkiga ön daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:168
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Five to twelve"
+msgstr "Soat Ön ikkiga beş daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:169
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twelve o’clock"
+msgstr "Soat Ön ikki"
+
+#: qml/FuzzyClock.qml:170
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Five past twelve"
+msgstr "Soat Ön ikkidan beş daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:171
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Ten past twelve"
+msgstr "Soat Ön ikkidan ön daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:172
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Quarter past twelve"
+msgstr "Soat Ön ikkidan ön beş daqiqa ötdi (çorak ötdi)"
+
+#: qml/FuzzyClock.qml:173
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty past twelve"
+msgstr "Soat Ön ikkidan yigirma daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:174
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty-five past twelve"
+msgstr "Soat Ön ikkidan yigirma beş daqiqa ötdi"
+
+#: qml/FuzzyClock.qml:175
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Half past twelve"
+msgstr "Soat Ön ikki yarim"
+
+#: qml/FuzzyClock.qml:176
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty-five to one"
+msgstr "Soat Birga yigirma beş daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:177
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Twenty to one"
+msgstr "Soat Birga yigirma daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:178
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Quarter to one"
+msgstr "Soat Birga ön beş daqiqa qoldi (çorak kam)"
+
+#: qml/FuzzyClock.qml:179
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Ten to one"
+msgstr "Soat Birga ön daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:180
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Five to one"
+msgstr "Soat Birga beş daqiqa qoldi"
+
+#: qml/FuzzyClock.qml:184
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Sleep"
+msgstr "Kutiş rejimi"
+
+#: qml/FuzzyClock.qml:184
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Breakfast"
+msgstr "Nonuşta"
+
+#: qml/FuzzyClock.qml:184
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Second Breakfast"
+msgstr "Ikkinçi nonuşta"
+
+#: qml/FuzzyClock.qml:184
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Elevenses"
+msgstr "Çoy vaqti (ön birda)"
+
+#: qml/FuzzyClock.qml:185
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Lunch"
+msgstr "Tuşlik"
+
+#: qml/FuzzyClock.qml:185
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Afternoon tea"
+msgstr "Peşin çoyi"
+
+#: qml/FuzzyClock.qml:185
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Dinner"
+msgstr "Keçki ovqat"
+
+#: qml/FuzzyClock.qml:185
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Supper"
+msgstr "Keçki tamaddi"
+
+#: qml/FuzzyClock.qml:189
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Night"
+msgstr "Tun"
+
+#: qml/FuzzyClock.qml:189
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Early morning"
+msgstr "Tong sahar"
+
+#: qml/FuzzyClock.qml:189
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Morning"
+msgstr "Ertalab"
+
+#: qml/FuzzyClock.qml:189
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Almost noon"
+msgstr "Tuşga yaqin"
+
+#: qml/FuzzyClock.qml:190
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Noon"
+msgstr "Tuş vaqti"
+
+#: qml/FuzzyClock.qml:190
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Afternoon"
+msgstr "Tuşdan keyin"
+
+#: qml/FuzzyClock.qml:190
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Evening"
+msgstr "Oqşom"
+
+#: qml/FuzzyClock.qml:190
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Late evening"
+msgstr "Keçki payt"
+
+#: qml/FuzzyClock.qml:194
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Start of week"
+msgstr "Hafta boşi"
+
+#: qml/FuzzyClock.qml:194
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Middle of week"
+msgstr "Hafta örtasi"
+
+#: qml/FuzzyClock.qml:194
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "End of week"
+msgstr "Hafta oxiri"
+
+#: qml/FuzzyClock.qml:194
+#, kde-format
+msgctxt "@info:status fuzzy clock time"
+msgid "Weekend!"
+msgstr "Dam oliş kuni!"

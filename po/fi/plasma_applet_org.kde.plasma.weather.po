@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: plasma_applet_weather\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-04 01:03+0000\n"
-"PO-Revision-Date: 2026-10-06 13:12+0300\n"
+"PO-Revision-Date: 2026-11-05 17:33+0200\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
 "Language: fi\n"
@@ -406,7 +406,7 @@ msgstr "poutaa"
 #, kde-format
 msgctxt "weather credit"
 msgid "Weather data by Open-Meteo"
-msgstr ""
+msgstr "Säätieto Open-Meteolta"
 
 #: qml/cards/ForecastDelegate.qml:95
 #, kde-format
@@ -418,7 +418,7 @@ msgstr "%1 (%2 %)"
 #, kde-format
 msgctxt "High and low temperature wrapper"
 msgid "%1/<font color='%2'>%3</font>"
-msgstr ""
+msgstr "%1/<font color='%2'>%3</font>"
 
 #: qml/cards/ForecastDelegate.qml:124
 #, kde-format
@@ -513,28 +513,22 @@ msgid "Humidity"
 msgstr "Ilmankosteus"
 
 #: qml/config/ConfigAppearance.qml:120
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Show temperature:"
+#, kde-format
 msgctxt "@label"
 msgid "Show temperature graph:"
-msgstr "Näytä lämpötila:"
+msgstr "Näytä lämpötilakaavio:"
 
 #: qml/config/ConfigAppearance.qml:123
-#, fuzzy, kde-format
-#| msgctxt "@title:tab Weather forecast"
-#| msgid "Forecast"
+#, kde-format
 msgctxt "@option:check"
 msgid "Hourly Forecast"
-msgstr "Ennuste"
+msgstr "Tuntiennuste"
 
 #: qml/config/ConfigAppearance.qml:130
-#, fuzzy, kde-format
-#| msgctxt "@title:tab Weather forecast"
-#| msgid "Forecast"
+#, kde-format
 msgctxt "@option:check"
 msgid "Day Forecast"
-msgstr "Ennuste"
+msgstr "Päiväennuste"
 
 #: qml/config/ConfigUnits.qml:36
 #, kde-format
@@ -640,122 +634,100 @@ msgstr ""
 "myöhemmin uudelleen."
 
 #: qml/DayForecastGraph.qml:42 qml/HourlyForecastGraph.qml:44
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Temperature"
+#, kde-format
 msgctxt "@label"
 msgid "Temperature"
 msgstr "Lämpötila"
 
 #: qml/DayForecastGraph.qml:59 qml/HourlyForecastGraph.qml:61
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Temperature"
+#, kde-format
 msgctxt "@label"
 msgid "High Temperature"
-msgstr "Lämpötila"
+msgstr "Ylin lämpötila"
 
 #: qml/DayForecastGraph.qml:76 qml/HourlyForecastGraph.qml:78
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Temperature"
+#, kde-format
 msgctxt "@label"
 msgid "Low Temperature"
-msgstr "Lämpötila"
+msgstr "Alin lämpötila"
 
 #: qml/DayForecastGraph.qml:93 qml/HourlyForecastGraph.qml:95
 #, kde-format
 msgctxt "@label"
 msgid "Chance of precipitation"
-msgstr ""
+msgstr "Sateen mahdollisuus"
 
 #: qml/DetailsView.qml:35
-#, fuzzy, kde-format
-#| msgctxt "@label ground temperature"
-#| msgid "Dewpoint:"
+#, kde-format
 msgctxt "@label ground temperature"
 msgid "Dewpoint"
-msgstr "Kastepiste:"
+msgstr "Kastepiste"
 
 #: qml/DetailsView.qml:40
-#, fuzzy, kde-format
-#| msgctxt "@option:check Show in tooltip: pressure"
-#| msgid "Pressure"
+#, kde-format
 msgctxt "@label"
 msgid "Pressure"
 msgstr "Ilmanpaine"
 
 #: qml/DetailsView.qml:45
-#, fuzzy, kde-format
-#| msgctxt "@label pressure tendency, rising/falling/steady"
-#| msgid "Pressure Tendency:"
+#, kde-format
 msgctxt "@label pressure tendency, rising/falling/steady"
 msgid "Pressure tendency"
-msgstr "Ilmanpaineen muutos:"
+msgstr "Ilmanpaineen muutos"
 
 #: qml/DetailsView.qml:50
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Visibility:"
+#, kde-format
 msgctxt "@label"
 msgid "Visibility"
-msgstr "Näkyvyys:"
+msgstr "Näkyvyys"
 
 #: qml/DetailsView.qml:63
-#, fuzzy, kde-format
-#| msgctxt "@option:check Show in tooltip: humidity"
-#| msgid "Humidity"
+#, kde-format
 msgctxt "@label"
 msgid "Humidity"
 msgstr "Ilmankosteus"
 
 #: qml/DetailsView.qml:68
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Wind Gust:"
+#, kde-format
 msgctxt "@label"
 msgid "Wind gust"
-msgstr "Puuska:"
+msgstr "Tuulenpuuska"
 
 #: qml/DetailsView.qml:73
-#, fuzzy, kde-format
-#| msgctxt "@label:listbox"
-#| msgid "Wind speed:"
+#, kde-format
 msgctxt "@label"
 msgid "Wind speed"
-msgstr "Tuulen nopeus:"
+msgstr "Tuulen nopeus"
 
 #: qml/ForecastNavigation.qml:35
 #, kde-format
 msgctxt "@action"
 msgid "Go to first day"
-msgstr ""
+msgstr "Siirry ensimmäiseen päivään"
 
 #: qml/ForecastNavigation.qml:54
 #, kde-format
 msgctxt "@action"
 msgid "Go to previous day"
-msgstr ""
+msgstr "Siirry edelliseen päivään"
 
 #: qml/ForecastNavigation.qml:135
 #, kde-format
 msgctxt "@action"
 msgid "Go to next day"
-msgstr ""
+msgstr "Siirry seuraavaan päivään"
 
 #: qml/ForecastNavigation.qml:154
 #, kde-format
 msgctxt "@action"
 msgid "Go to last day"
-msgstr ""
+msgstr "Siirry viimeiseen päivään"
 
 #: qml/FullRepresentation.qml:61
-#, fuzzy, kde-format
-#| msgctxt "@info:placeholder"
-#| msgid "Unable to load weather forecast"
+#, kde-format
 msgctxt "@action:button"
 msgid "Return to Weather Forecast"
-msgstr "Sääennustetta ei voi ladata"
+msgstr "Palaa sääennusteeseen"
 
 #: qml/FullRepresentation.qml:78
 #, fuzzy, kde-format
@@ -885,37 +857,30 @@ msgid "Show more information"
 msgstr "Näytä lisätietoa"
 
 #: qml/StackedView.qml:56
-#, fuzzy, kde-format
-#| msgctxt "@title:tab Weather forecast"
-#| msgid "Forecast"
+#, kde-format
 msgctxt "@title"
 msgid "Hourly Forecast"
-msgstr "Ennuste"
+msgstr "Tuntiennuste"
 
 #: qml/StackedView.qml:86
-#, fuzzy, kde-format
-#| msgctxt "@title:tab Weather forecast"
-#| msgid "Forecast"
+#, kde-format
 msgctxt "@title %1 is a number of days"
 msgid "%1-Day Forecast"
-msgstr "Ennuste"
+msgstr "%1 päivän ennuste"
 
 #: qml/TabbedView.qml:62
 #, kde-format
 msgctxt "@title:tab"
 msgid "Hourly"
-msgstr ""
+msgstr "Tunneittain"
 
 #: qml/TabbedView.qml:77
-#, fuzzy, kde-format
-#| msgctxt "Forecast period timeframe"
-#| msgid "1 Day"
-#| msgid_plural "%1 Days"
+#, kde-format
 msgctxt "@title:tab"
 msgid "%1 Day"
 msgid_plural "%1 Days"
-msgstr[0] "1 päivän"
-msgstr[1] "%1 päivän"
+msgstr[0] "1 päivä"
+msgstr[1] "%1 päivää"
 
 #: qml/TopPanel.qml:129
 #, kde-format
@@ -927,8 +892,7 @@ msgid "Feels like %1"
 msgstr "Tuntuu kuin %1"
 
 #: qml/WeatherPage.qml:96
-#, fuzzy, kde-format
-#| msgid "Today"
+#, kde-format
 msgctxt "@label"
 msgid "Today"
 msgstr "Tänään"
@@ -937,20 +901,20 @@ msgstr "Tänään"
 #, kde-format
 msgctxt "@label"
 msgid "Tomorrow"
-msgstr ""
+msgstr "Huomenna"
 
 #: qml/WeatherPage.qml:104
 #, kde-format
 msgctxt "@label"
 msgid "Today to Tomorrow"
-msgstr ""
+msgstr "Tästä päivästä huomiseen"
 
+# *** PARANNA! Ongelma on, että keskiviikkoa (”%1on”) lukuunottamatta voisi olla ”%1hin”.
 #: qml/WeatherPage.qml:106
-#, fuzzy, kde-format
-#| msgid "Today"
+#, kde-format
 msgctxt "@label %1 is a day of the week"
 msgid "Today to %1"
-msgstr "Tänään"
+msgstr "Tänään–%1"
 
 #: util.cpp:42
 #, kde-format
@@ -959,12 +923,10 @@ msgid "°"
 msgstr "°"
 
 #: util.cpp:46 util.cpp:50
-#, fuzzy, kde-format
-#| msgctxt "temperature, unit"
-#| msgid "%1%2"
+#, kde-format
 msgctxt "temperature unitsymbol"
 msgid "%1%2"
-msgstr "%1%2"
+msgstr "%1 %2"
 
 #: util.cpp:60
 #, kde-format
@@ -988,15 +950,13 @@ msgstr "%1 (%2)"
 #, kde-format
 msgctxt "Short for Day"
 msgid "D"
-msgstr ""
+msgstr "P"
 
 #: weatherdata/futuredays.cpp:295
-#, fuzzy, kde-format
-#| msgctxt "wind direction"
-#| msgid "N"
+#, kde-format
 msgctxt "Short for Night"
 msgid "N"
-msgstr "P"
+msgstr "Y"
 
 #: weatherdata/lastobservation.cpp:262
 #, kde-format

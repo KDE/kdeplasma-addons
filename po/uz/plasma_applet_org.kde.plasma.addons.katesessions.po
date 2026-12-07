@@ -1,0 +1,53 @@
+# Uzbek (New Latin) translation for KDE.
+# Copyright (C) 2026 KDE Community
+# This file is distributed under the same license as the package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_org.kde.plasma.addons.katesessions\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-11-17 22:08+0000\n"
+"PO-Revision-Date: 2026-11-20 15:46+0500\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
+"Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: qml/KateSessionsItemDelegate.qml:58
+#, kde-format
+msgctxt "@info:placeholder for text field to create new Kate session with name"
+msgid "Session name"
+msgstr "Seans nomi"
+
+#: qml/KateSessionsItemDelegate.qml:69
+#, kde-format
+msgctxt "@action:button tooltip/accessible for icon only button"
+msgid "Create new session and start Kate"
+msgstr "Yangi seans yaratiş va Kateʼni işga tuşiriş"
+
+#: qml/KateSessionsItemDelegate.qml:84
+#, kde-format
+msgctxt "@action:button tooltip/accessible for icon only button"
+msgid "Cancel session creation"
+msgstr "Seans yaratişni bekor qiliş"
+
+#: qml/main.qml:39
+#, kde-format
+msgctxt "@info:tooltip title for widget tooltip"
+msgid "Kate Sessions"
+msgstr "Kate seanslari"
+
+#~ msgid "Session name"
+#~ msgstr "Seans nomi"
+
+#~ msgid "Create new session and start Kate"
+#~ msgstr "Yangi seans yaratiş va Kate-ni işga tuşiriş"
+
+#~ msgid "Cancel session creation"
+#~ msgstr "Seans yaratişni bekor qiliş"
+
+#~ msgid "Kate Sessions"
+#~ msgstr "Kate seanslari"

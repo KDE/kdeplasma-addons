@@ -1,0 +1,252 @@
+# Uzbek (New Latin) translation for KDE.
+# Copyright (C) 2026 KDE Community
+# This file is distributed under the same license as the package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_org.kde.plasma.mediaframe\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-11-18 01:12+0000\n"
+"PO-Revision-Date: 2026-11-20 15:46+0500\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
+"Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: qml/config.qml:13
+#, kde-format
+msgctxt "@title"
+msgid "Media"
+msgstr "Media"
+
+#: qml/config.qml:18
+#, kde-format
+msgctxt "@title"
+msgid "Behavior"
+msgstr "Xulq-atvor"
+
+#: qml/ConfigBehavior.qml:33
+#, kde-format
+msgctxt "@label:group form label for spinboxes"
+msgid "Change picture every:"
+msgstr "Rasmni har doim almaştiriş oraliği:"
+
+#: qml/ConfigBehavior.qml:52
+#, kde-format
+msgctxt "@item:valuesuffix"
+msgid "Hours"
+msgstr "Soat"
+
+#: qml/ConfigBehavior.qml:66
+#, kde-format
+msgctxt "@item:valuesuffix"
+msgid "Minutes"
+msgstr "Daqiqa"
+
+#: qml/ConfigBehavior.qml:80
+#, kde-format
+msgctxt "@item:valuesuffix"
+msgid "Seconds"
+msgstr "Soniya"
+
+#: qml/ConfigBehavior.qml:88
+#, kde-format
+msgctxt "@option:check"
+msgid "Randomize order"
+msgstr "Tasodifiy tartibda"
+
+#: qml/ConfigBehavior.qml:95
+#, kde-format
+msgctxt "@option:check"
+msgid "Pause slideshow when hovered"
+msgstr "Kursor ustiga olib borilganda slayd-şouni töxtatib turiş"
+
+#: qml/ConfigBehavior.qml:101
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Image fill mode:"
+msgstr "Rasmni töldiriş rejimi:"
+
+#: qml/ConfigBehavior.qml:109
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Stretch"
+msgstr "Çöziş"
+
+#: qml/ConfigBehavior.qml:110
+#, kde-format
+msgctxt "@info"
+msgid "The image is scaled to fit the frame"
+msgstr "Rasm freymga mos ravişda masştablanadi"
+
+#: qml/ConfigBehavior.qml:114
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Preserve aspect fit"
+msgstr "Nisbatni saqlab siğdiriş"
+
+#: qml/ConfigBehavior.qml:115
+#, kde-format
+msgctxt "@info"
+msgid "The image is scaled uniformly to fit without cropping"
+msgstr "Rasm qirqilmasdan töliq siğişi uçun bir xilda masştablanadi"
+
+#: qml/ConfigBehavior.qml:119
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Preserve aspect crop"
+msgstr "Nisbatni saqlab qirqiş"
+
+#: qml/ConfigBehavior.qml:120
+#, kde-format
+msgctxt "@info"
+msgid "The image is scaled uniformly to fill, cropping if necessary"
+msgstr ""
+"Rasm töliq töldiriş uçun bir xilda masştablanadi (zarur bölsa qirqiladi)"
+
+#: qml/ConfigBehavior.qml:124
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Tile"
+msgstr "Koşinlaş"
+
+#: qml/ConfigBehavior.qml:125
+#, kde-format
+msgctxt "@info"
+msgid "The image is duplicated horizontally and vertically"
+msgstr "Rasm gorizontal va vertikal ravişda takrorlanadi"
+
+#: qml/ConfigBehavior.qml:129
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Tile vertically"
+msgstr "Vertikal koşinlaş"
+
+#: qml/ConfigBehavior.qml:130
+#, kde-format
+msgctxt "@info"
+msgid "The image is stretched horizontally and tiled vertically"
+msgstr "Rasm gorizontal çöziladi va vertikal koşinlanadi"
+
+#: qml/ConfigBehavior.qml:134
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Tile horizontally"
+msgstr "Gorizontal koşinlaş"
+
+#: qml/ConfigBehavior.qml:135
+#, kde-format
+msgctxt "@info"
+msgid "The image is stretched vertically and tiled horizontally"
+msgstr "Rasm vertikal çöziladi va gorizontal koşinlanadi"
+
+#: qml/ConfigBehavior.qml:139
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Pad"
+msgstr "Boşqaruv paneli (Pad)"
+
+#: qml/ConfigBehavior.qml:140
+#, kde-format
+msgctxt "@info"
+msgid "The image is not transformed"
+msgstr "Rasm özgartirilmaydi"
+
+#: qml/ConfigBehavior.qml:150
+#, kde-format
+msgctxt "@option:check prefix completes … Open in external application"
+msgid "When clicking image:"
+msgstr "Rasm bosilganda:"
+
+#: qml/ConfigBehavior.qml:153
+#, kde-format
+msgctxt "@option:check"
+msgid "Open in external application"
+msgstr "Taşqi ilovada oçiş"
+
+#: qml/ConfigMedia.qml:26
+#, kde-format
+msgctxt "@action:button"
+msgid "Add Folder…"
+msgstr "Jild qöşiş…"
+
+#: qml/ConfigMedia.qml:31
+#, kde-format
+msgctxt "@action:button"
+msgid "Add Files…"
+msgstr "Fayllar qöşiş…"
+
+#: qml/ConfigMedia.qml:80
+#, kde-format
+msgctxt "@action:button tooltip on icon-only button"
+msgid "Remove path"
+msgstr "Yölni olib taşlaş"
+
+#: qml/ConfigMedia.qml:93
+#, kde-format
+msgctxt "@info placeholdermessage if no paths set"
+msgid "No media configured"
+msgstr "Heç qanday media sozlanmagan"
+
+#: qml/ConfigMedia.qml:94
+#, kde-format
+msgctxt "@info placeholdermessage explanation"
+msgid "Add files or folders to display them in the widget."
+msgstr "Ularni vidjetda körsatiş uçun fayl yoki jildlarni qöşing."
+
+#: qml/ConfigMedia.qml:100
+#, kde-format
+msgctxt "@title:window"
+msgid "Choose Files"
+msgstr "Fayllarni tanlaş"
+
+#: qml/ConfigMedia.qml:120
+#, kde-format
+msgctxt "@title:window"
+msgid "Choose a Folder"
+msgstr "Jildni tanlang"
+
+#: qml/main.qml:162
+#, kde-format
+msgctxt "@action:button icon-only"
+msgid "Show previous image"
+msgstr "Oldingi rasmni körsatiş"
+
+#: qml/main.qml:173
+#, kde-format
+msgctxt "@action:button icon-only"
+msgid "Show next image"
+msgstr "Keyingi rasmni körsatiş"
+
+#: qml/main.qml:183
+#, kde-format
+msgctxt "@action:button icon-only"
+msgid "Open in default image viewer"
+msgstr "Standart rasm köruvçida oçiş"
+
+#: qml/main.qml:355
+#, kde-format
+msgctxt "@info placeholdermessage if no media loaded"
+msgid "No media selected"
+msgstr "Media tanlanmagan"
+
+#: qml/main.qml:359 qml/main.qml:369
+#, kde-format
+msgctxt "@action:button opens settings dialog"
+msgid "Choose media…"
+msgstr "Mediani tanlang…"
+
+#~ msgctxt "@label:checkbox"
+#~ msgid "General:"
+#~ msgstr "Umumiy:"
+
+#~ msgctxt "@option:check"
+#~ msgid "Pause slideshow when cursor is over image"
+#~ msgstr "Kursor rasm ustida bölganda slayd-şouni vaqtinça töxtatiş"
+
+#~ msgctxt "@option:check"
+#~ msgid "Click on image to open in external application"
+#~ msgstr "Taşqi ilovada oçiş uçun rasmga bosing"
