@@ -49,6 +49,7 @@
                 "Name[ta]": "எய்கே ஹைன்",
                 "Name[tr]": "Eike Hein",
                 "Name[uk]": "Eike Hein",
+                "Name[uz]": "Eike Hein",
                 "Name[vi]": "Eike Hein",
                 "Name[zh_CN]": "Eike Hein",
                 "Name[zh_TW]": "Eike Hein"
@@ -101,6 +102,7 @@
         "Description[ta]": "முழுத்திரை செயலி ஏவி",
         "Description[tr]": "Tam ekran uygulama başlatıcısı",
         "Description[uk]": "Повноекранний засіб запуску програм",
+        "Description[uz]": "Butun ekranni egallovçi ilovalarni işga tuşirgiç",
         "Description[vi]": "Trình khởi chạy ứng dụng, với kích cỡ toàn màn hình",
         "Description[zh_CN]": "全屏应用程序启动器",
         "Description[zh_TW]": "一個全螢幕應用程式啟動器",
@@ -155,6 +157,7 @@
         "Name[ta]": "செயலி கருவிப்பலகை",
         "Name[tr]": "Uygulama Gösterge Tablosu",
         "Name[uk]": "Панель приладів програм",
+        "Name[uz]": "Ilovalar paneli",
         "Name[vi]": "Bảng điều khiển ứng dụng",
         "Name[zh_CN]": "应用程序面板",
         "Name[zh_TW]": "應用程式儀表板",

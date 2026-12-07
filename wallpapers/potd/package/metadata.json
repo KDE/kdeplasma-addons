@@ -48,6 +48,7 @@
                 "Name[ta]": "வெங்க் ஸூஷியான்",
                 "Name[tr]": "Veng Şütien",
                 "Name[uk]": "Weng Xuetian",
+                "Name[uz]": "Weng Xuetian",
                 "Name[vi]": "Weng Xuetian",
                 "Name[zh_CN]": "Weng Xuetian",
                 "Name[zh_TW]": "Weng Xuetian"
@@ -97,6 +98,7 @@
         "Description[sv]": "En ny bild från Internet varje dag",
         "Description[tr]": "Her gün internetten yeni bir resim",
         "Description[uk]": "Нове зображення з інтернету щодня",
+        "Description[uz]": "Har kuni internetdan yangi ajoyib rasm",
         "Description[vi]": "Mỗi ngày một ảnh mới từ Liên Mạng",
         "Description[zh_CN]": "每天从互联网获取一张新图片",
         "Description[zh_TW]": "每天一張來自網路上的新影像",
@@ -150,6 +152,7 @@
         "Name[ta]": "இன்றைய படம்",
         "Name[tr]": "Günün Resmi",
         "Name[uk]": "Картинка дня",
+        "Name[uz]": "Kun rasmi",
         "Name[vi]": "Ảnh của ngày",
         "Name[zh_CN]": "每日一图",
         "Name[zh_TW]": "本日圖片",

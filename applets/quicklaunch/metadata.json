@@ -48,6 +48,7 @@
                 "Name[ta]": "டேவிட் ராஸ்கா",
                 "Name[tr]": "David Rosca",
                 "Name[uk]": "David Rosca",
+                "Name[uz]": "David Rosca",
                 "Name[vi]": "David Rosca",
                 "Name[zh_CN]": "David Rosca",
                 "Name[zh_TW]": "David Rosca"
@@ -98,6 +99,7 @@
         "Description[ta]": "பிடித்த செயலிகளை எளிதில் திறக்க உதவும்",
         "Description[tr]": "Favori uygulamaları çalıştırın",
         "Description[uk]": "Запуск ваших улюблених програм",
+        "Description[uz]": "Sevimli ilovalaringizni işga tuşiring",
         "Description[zh_CN]": "启动您最常用的程序",
         "Description[zh_TW]": "啟動您最愛的應用程式",
         "FormFactors": [
@@ -150,6 +152,7 @@
         "Name[ta]": "விரை ஏவி",
         "Name[tr]": "Hizlı Başlat",
         "Name[uk]": "Швидкий запуск",
+        "Name[uz]": "Tezkor işga tuşirgiç",
         "Name[vi]": "Khởi chạy nhanh",
         "Name[zh_CN]": "快速启动",
         "Name[zh_TW]": "快速啟動",

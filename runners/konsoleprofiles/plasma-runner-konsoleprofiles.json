@@ -48,6 +48,7 @@
                 "Name[ta]": "லாரெண்டு மாண்டெல்",
                 "Name[tr]": "Laurent Montel",
                 "Name[uk]": "Laurent Montel",
+                "Name[uz]": "Laurent Montel",
                 "Name[vi]": "Laurent Montel",
                 "Name[zh_CN]": "Laurent Montel",
                 "Name[zh_TW]": "Laurent Montel"
@@ -97,6 +98,7 @@
         "Description[sv]": "Matchar terminalprofiler",
         "Description[tr]": "Konsole profillerini eşleştirir",
         "Description[uk]": "Шукає профілі Konsole",
+        "Description[uz]": "Konsole profillariga mos keladi",
         "Description[vi]": "Tìm các hồ sơ Konsole",
         "Description[zh_CN]": "匹配 Konsole 配置方案",
         "Description[zh_TW]": "比對 Konsole 設定檔",
@@ -149,6 +151,7 @@
         "Name[tr]": "Konsol Profilleri",
         "Name[ug]": "Konsole سەپلىمە ھۆججەت",
         "Name[uk]": "Профілі Konsole",
+        "Name[uz]": "Konsole profillari",
         "Name[vi]": "Hồ sơ Konsole",
         "Name[zh_CN]": "Konsole 配置方案",
         "Name[zh_TW]": "Konsole 設定檔"

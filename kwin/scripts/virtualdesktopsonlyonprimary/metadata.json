@@ -40,6 +40,7 @@
                 "Name[sv]": "Kristen McWilliam",
                 "Name[tr]": "Kristen McWilliam",
                 "Name[uk]": "Kristen McWilliam",
+                "Name[uz]": "Kristen McWilliam",
                 "Name[zh_CN]": "Kristen McWilliam",
                 "Name[zh_TW]": "Kristen McWilliam"
             }
@@ -81,6 +82,7 @@
         "Description[ta]": "மேய்நிகர் பணிமேடையை மாற்றுவது, பிரதான திரையில் மட்டும் செயல்படும்",
         "Description[tr]": "Sanal masaüstleri arasında geçiş yapmak yalnızca ana ekranı etkiler",
         "Description[uk]": "Перемикання віртуальних стільниць стосується лише основного екрана",
+        "Description[uz]": "Virtual iş stollarini almaştiriş faqat asosiy ekranga taʼsir qiladi",
         "Description[zh_CN]": "切换虚拟桌面仅影响主屏幕",
         "Description[zh_TW]": "讓切換虛擬桌面只影響主螢幕",
         "Icon": "preferences-system-windows-script-test",
@@ -123,6 +125,7 @@
         "Name[ta]": "பிரதான திரையில் மட்டும் மெய்நிகர் பணிமேடைகள்",
         "Name[tr]": "Sanal Masaüstleri Yalnızca Ana Ekranda",
         "Name[uk]": "Віртуальні стільниці лише на основному",
+        "Name[uz]": "Virtual iş stollari faqat asosiy ekranda",
         "Name[zh_CN]": "虚拟桌面仅在主屏幕生效",
         "Name[zh_TW]": "虛擬桌面僅限主螢幕"
     },

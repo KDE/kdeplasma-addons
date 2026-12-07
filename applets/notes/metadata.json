@@ -47,6 +47,7 @@
                 "Name[sv]": "Davide Bettio, Lukas Kropatschek",
                 "Name[tr]": "Davide Bettio, Lukas Kropatschek",
                 "Name[uk]": "Davide Bettio, Lukas Kropatschek",
+                "Name[uz]": "Davide Bettio, Lukas Kropatschek",
                 "Name[vi]": "Davide Bettio, Lukas Kropatschek",
                 "Name[zh_CN]": "Davide Bettio, Lukas Kropatschek",
                 "Name[zh_TW]": "Davide Bettio, Lukas Kropatschek"
@@ -99,6 +100,7 @@
         "Description[ta]": "பணிமேடையில் வைக்கக்கூடிய ஒட்டுகுறிப்பு",
         "Description[tr]": "Masaüstü yapışkan notu",
         "Description[uk]": "Стільничні липкі нотатки",
+        "Description[uz]": "Iş stolidagi qaydlar stikeri",
         "Description[vi]": "GIấy nhớ trên bàn làm việc",
         "Description[zh_CN]": "桌面记事贴",
         "Description[zh_TW]": "桌面便條貼",
@@ -149,6 +151,7 @@
         "Name[ta]": "ஒட்டுகுறிப்பு",
         "Name[tr]": "Yapışkan Not",
         "Name[uk]": "Липка нотатка",
+        "Name[uz]": "Qayd qoğozi (Stiker)",
         "Name[vi]": "Giấy nhớ",
         "Name[zh_CN]": "记事贴",
         "Name[zh_TW]": "便條貼",

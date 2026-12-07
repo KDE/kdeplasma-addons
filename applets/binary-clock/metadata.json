@@ -47,6 +47,7 @@
                 "Name[sv]": "Joseph Wenninger",
                 "Name[tr]": "Joseph Wenninger",
                 "Name[uk]": "Joseph Wenninger",
+                "Name[uz]": "Joseph Wenninger",
                 "Name[vi]": "Joseph Wenninger",
                 "Name[zh_CN]": "Joseph Wenninger",
                 "Name[zh_TW]": "Joseph Wenninger"
@@ -97,6 +98,7 @@
                 "Name[sv]": "Davide Bettio",
                 "Name[tr]": "Davide Bettio",
                 "Name[uk]": "Davide Bettio",
+                "Name[uz]": "Davide Bettio",
                 "Name[vi]": "Davide Bettio",
                 "Name[zh_CN]": "Davide Bettio",
                 "Name[zh_TW]": "Davide Bettio"
@@ -148,6 +150,7 @@
                 "Name[tr]": "Piotr Kąkol",
                 "Name[ug]": "Davide Bettio",
                 "Name[uk]": "Piotr Kąkol",
+                "Name[uz]": "Piotr Kąkol",
                 "Name[vi]": "Piotr Kąkol",
                 "Name[zh_CN]": "Piotr Kąkol",
                 "Name[zh_TW]": "Piotr Kąkol"
@@ -200,6 +203,7 @@
         "Description[ta]": "இரும வடிவத்தில் நேரத்தைக் காட்டும்",
         "Description[tr]": "İkili biçimde gösterilen zaman",
         "Description[uk]": "Час, показаний у двійковому форматі",
+        "Description[uz]": "Vaqt ikkilik sanoq tizimida körsatiladi",
         "Description[vi]": "Thời gian hiển thị ở dạng nhị phân",
         "Description[zh_CN]": "以二进制格式显示时间",
         "Description[zh_TW]": "以二進位制顯示時間",
@@ -251,6 +255,7 @@
         "Name[ta]": "இரும கடிகாரம்",
         "Name[tr]": "İkili Saat",
         "Name[uk]": "Двійковий годинник",
+        "Name[uz]": "Ikkilik soati",
         "Name[vi]": "Đồng hồ nhị phân",
         "Name[zh_CN]": "二进制时钟",
         "Name[zh_TW]": "二進位時鐘",

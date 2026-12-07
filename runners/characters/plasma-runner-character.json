@@ -47,6 +47,7 @@
                 "Name[sv]": "Anton Kreuzkamp",
                 "Name[tr]": "Anton Kreuzkamp",
                 "Name[uk]": "Anton Kreuzkamp",
+                "Name[uz]": "Anton Kreuzkamp",
                 "Name[vi]": "Anton Kreuzkamp",
                 "Name[zh_CN]": "Anton Kreuzkamp",
                 "Name[zh_TW]": "Anton Kreuzkamp"
@@ -97,6 +98,7 @@
         "Description[ta]": "பதினறும குறியெண்களுக்குரிய வேறுவகையான எழுத்துகளை உருவாக்க உதவும்",
         "Description[tr]": "Onaltılık kodlarından özel karakterler oluşturur",
         "Description[uk]": "Створення спеціальних символів за їхнім шістнадцятковим кодом",
+        "Description[uz]": "Ön oltilik kodlari asosida maxsus belgilarni kiritiş",
         "Description[vi]": "Tạo ra các kí tự đặc biệt từ mã thập lục phân",
         "Description[zh_CN]": "输入十六进制码生成特殊字符",
         "Description[zh_TW]": "用十六進位代碼建立特殊字元",
@@ -150,6 +152,7 @@
         "Name[tr]": "Özel Karakterler",
         "Name[ug]": "ئالاھىدە ھەرپلەر",
         "Name[uk]": "Спеціальні символи",
+        "Name[uz]": "Maxsus belgilar",
         "Name[vi]": "Kí tự đặc biệt",
         "Name[zh_CN]": "特殊字符",
         "Name[zh_TW]": "特殊字元"

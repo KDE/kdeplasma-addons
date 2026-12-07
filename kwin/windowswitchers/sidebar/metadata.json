@@ -48,6 +48,7 @@
                 "Name[tr]": "KDE Görsel Tasarım Grubu",
                 "Name[ug]": "KDE كۆرۈنۈشچان لايىھە گۇرۇپپىسى",
                 "Name[uk]": "Група з візуального дизайну KDE",
+                "Name[uz]": "KDE Vizual Dizayn Guruhi",
                 "Name[vi]": "Đội Thiết kế Trực quan KDE",
                 "Name[zh_CN]": "KDE 视觉设计团队",
                 "Name[zh_TW]": "KDE Visual Design Group"
@@ -96,6 +97,7 @@
         "Description[ta]": "செங்குத்தான ஓரப்பட்டையைப் பயன்படுத்தும் சாளர மாற்றி",
         "Description[tr]": "Dikey bir kenar çubuğu kullanan pencere değiştirici yerleşimi",
         "Description[uk]": "Компонування перемикача вікон за допомогою вертикальної бічної панелі",
+        "Description[uz]": "Vertikal yon paneldan foydalanuvçi oyna almaştirgiç tartibi",
         "Description[vi]": "Bố cục trình chuyển cửa sổ dùng một thanh bên dọc",
         "Description[zh_CN]": "使用垂直侧边栏的窗口切换器布局",
         "Description[zh_TW]": "使用垂直側邊欄的視窗切換器佈局",
@@ -145,6 +147,7 @@
         "Name[tr]": "Kenar çubuğu",
         "Name[ug]": "يان قورال بالداق",
         "Name[uk]": "Бічна панель",
+        "Name[uz]": "Yon panel",
         "Name[vi]": "Thanh bên",
         "Name[zh_CN]": "侧边栏",
         "Name[zh_TW]": "側邊欄"

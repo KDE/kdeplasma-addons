@@ -48,6 +48,7 @@
                 "Name[sv]": "Ismael Asensio",
                 "Name[tr]": "Ismael Asensio",
                 "Name[uk]": "Ismael Asensio",
+                "Name[uz]": "Ismael Asensio",
                 "Name[vi]": "Ismael Asensio",
                 "Name[zh_CN]": "Ismael Asensio",
                 "Name[zh_TW]": "Ismael Asensio"
@@ -97,6 +98,7 @@
         "Description[sv]": "En layout för fönsterbyte som visar miniatyrbilder som en tredimensionell karusell",
         "Description[tr]": "Küçük görselleri 3B atlıkarınca olarak gösteren bir pencere değiştirici yerleşimi",
         "Description[uk]": "Компонування засобу перемикання вікон з мініатюрами у вигляді просторово каруселі",
+        "Description[uz]": "Eskizlarni 3D karusel körinişida körsatuvçi oyna almaştirgiç tartibi",
         "Description[vi]": "Bố cục trình chuyển cửa sổ hiển thị các hình nhỏ thành một băng chuyền 3D",
         "Description[zh_CN]": "使用 3D 转盘风格显示缩略图的窗口切换器",
         "Description[zh_TW]": "用 3D 幻燈片顯示預覽的視窗切換器佈局",
@@ -148,6 +150,7 @@
         "Name[ta]": "மூடும் நிலைமாற்றி",
         "Name[tr]": "Kayar görüntüler",
         "Name[uk]": "Перемикач обкладинок",
+        "Name[uz]": "Muqovalar almaştirgiçi (Cover Switch)",
         "Name[vi]": "Chuyển kiểu trang bìa",
         "Name[zh_CN]": "3D 封面切换",
         "Name[zh_TW]": "封面切換"

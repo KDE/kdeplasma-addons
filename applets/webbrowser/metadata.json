@@ -47,6 +47,7 @@
                 "Name[sv]": "Mikhail Ivchenko",
                 "Name[tr]": "Mihail İvçenko",
                 "Name[uk]": "Михайло Івченко",
+                "Name[uz]": "Mikhail Ivchenko",
                 "Name[vi]": "Mikhail Ivchenko",
                 "Name[zh_CN]": "Mikhail Ivchenko",
                 "Name[zh_TW]": "Mikhail Ivchenko"
@@ -99,6 +100,7 @@
         "Description[ta]": "இணையபக்கத்தை பணிமேடையில் காட்ட விடும்",
         "Description[tr]": "Masaüstüne bir web sayfası ekleyin",
         "Description[uk]": "Додати сторінку інтернету на вашу стільницю.",
+        "Description[uz]": "Iş stolingizga veb-sahifa qöşing.",
         "Description[vi]": "Thêm một trang web vào bàn làm việc",
         "Description[zh_CN]": "添加网页到您的桌面",
         "Description[zh_TW]": "加一個網站在您的桌面上。",
@@ -148,6 +150,7 @@
         "Name[tr]": "Web Tarayıcısı",
         "Name[ug]": "توركۆرگۈ",
         "Name[uk]": "Браузер",
+        "Name[uz]": "Veb-brauzer",
         "Name[zh_CN]": "网页浏览器",
         "Name[zh_TW]": "網頁瀏覽器",
         "Website": "https://kde.org/plasma-desktop"

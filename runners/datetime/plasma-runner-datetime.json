@@ -49,6 +49,7 @@
                 "Name[tr]": "Plasma Takımı",
                 "Name[ug]": "Plasma قوشۇنى",
                 "Name[uk]": "Команда розробників Плазми",
+                "Name[uz]": "Plasma jamoasi",
                 "Name[vi]": "Đội Plasma",
                 "Name[zh_CN]": "Plasma Team",
                 "Name[zh_TW]": "Plasma 團隊"
@@ -99,6 +100,7 @@
         "Description[ta]": "தற்போதைய தேதியும் நேரமும் (வட்டாரத்திலும் விருப்பமான மற்ற நேர மண்டலங்களிலும்)",
         "Description[tr]": "Geçerli tarih ve zaman, yerel olarak veya değişik zaman dilimlerinde",
         "Description[uk]": "Поточна дата і час, місцевий або час будь-якого часового поясу",
+        "Description[uz]": "Mahalliy yoki istalgan vaqt mintaqasidagi joriy sana va vaqt",
         "Description[vi]": "Ngày giờ hiện tại, ở địa phương hoặc bất kì múi giờ nào",
         "Description[zh_CN]": "显示当前日期和时间，可以是本地时间或者任意时区的时间",
         "Description[zh_TW]": "任何時區下的目前時間與日期",
@@ -152,6 +154,7 @@
         "Name[tr]": "Tarih ve Zaman",
         "Name[ug]": "چېسلا ۋە ۋاقىت",
         "Name[uk]": "Дата і час",
+        "Name[uz]": "Sana va vaqt",
         "Name[vi]": "Ngày giờ",
         "Name[zh_CN]": "日期和时间",
         "Name[zh_TW]": "日期與時間"

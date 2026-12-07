@@ -49,6 +49,7 @@
                 "Name[ta]": "விலாட் ஜாஹொரிடுனி",
                 "Name[tr]": "Vlad Zahorodnii",
                 "Name[uk]": "Влад Загородній",
+                "Name[uz]": "Vlad Zahorodnii",
                 "Name[vi]": "Vlad Zahorodnii",
                 "Name[zh_CN]": "Vlad Zahorodnii",
                 "Name[zh_TW]": "Vlad Zahorodnii"
@@ -90,6 +91,7 @@
         "Description[sv]": "Skrivbordsunderlägg med bilder",
         "Description[tr]": "Döşeli duvar kâğıdı görünümü",
         "Description[uk]": "Перегляд фонового зображення для зображень плитки",
+        "Description[uz]": "Mozaika (tiled) rasmlar uçun fon körinişi",
         "Description[zh_CN]": "平铺图像壁纸视图",
         "Description[zh_TW]": "平鋪影像的桌布檢視",
         "Icon": "preferences-desktop-wallpaper",
@@ -142,6 +144,7 @@
         "Name[tr]": "Döşeli",
         "Name[ug]": "يېيىلغان",
         "Name[uk]": "Плиткою",
+        "Name[uz]": "Koşinlangan (Tiled)",
         "Name[zh_CN]": "平铺",
         "Name[zh_TW]": "平鋪",
         "Website": "https://kde.org/plasma-desktop"

@@ -49,6 +49,7 @@
                 "Name[ta]": "மார்ட்டின் கிராஸ்லின்",
                 "Name[tr]": "Martin Gräßlin",
                 "Name[uk]": "Martin Gräßlin",
+                "Name[uz]": "Martin Gräßlin",
                 "Name[vi]": "Martin Gräßlin",
                 "Name[zh_CN]": "Martin Gräßlin",
                 "Name[zh_TW]": "Martin Gräßlin"
@@ -99,6 +100,7 @@
         "Description[ta]": "சுருக்கமான சாளர மாற்றி",
         "Description[tr]": "Sıkışık bir pencere değiştirici yerleşimi",
         "Description[uk]": "Компактне компонування засобу перемикання вікон",
+        "Description[uz]": "Ixçam oynalarni almaştirgiç maketi",
         "Description[vi]": "Bố cục gọn cho trình chuyển cửa sổ",
         "Description[zh_CN]": "紧凑的窗口切换器布局",
         "Description[zh_TW]": "簡潔的視窗切換器佈局",
@@ -151,6 +153,7 @@
         "Name[tr]": "Kompakt",
         "Name[ug]": "ئىخچام",
         "Name[uk]": "Компактне",
+        "Name[uz]": "Qisqaça (Ixçam)",
         "Name[vi]": "Gọn",
         "Name[zh_CN]": "紧凑",
         "Name[zh_TW]": "簡潔"

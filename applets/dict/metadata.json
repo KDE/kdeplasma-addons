@@ -50,6 +50,7 @@
                 "Name[tr]": "Plasma Takımı",
                 "Name[ug]": "Plasma قوشۇنى",
                 "Name[uk]": "Команда розробників Плазми",
+                "Name[uz]": "Plasma jamoasi",
                 "Name[vi]": "Đội Plasma",
                 "Name[zh_CN]": "The Plasma Team",
                 "Name[zh_TW]": "Plasma 團隊"
@@ -102,6 +103,7 @@
         "Description[ta]": "சொற்களின் விளக்கங்களையும் மொழிபெயர்ப்புகளையும் காட்டும்",
         "Description[tr]": "Sözcüklerin anlamlarına ve diğer dillerdeki çevirilerine bakın",
         "Description[uk]": "Погляньте на значення слів та на їхній переклад іншими мовами",
+        "Description[uz]": "Sözlar maʼnosini va turli tillarga tarjimasini topiş",
         "Description[vi]": "Tra nghĩa của các từ và phần dịch của chúng sang các ngôn ngữ khác nhau",
         "Description[zh_CN]": "查找单词的含义和翻译",
         "Description[zh_TW]": "查詢詞彙的意思以及它們在不同語言的翻譯",
@@ -154,6 +156,7 @@
         "Name[tr]": "Sözlük",
         "Name[ug]": "لۇغەت",
         "Name[uk]": "Словник",
+        "Name[uz]": "Luğat",
         "Name[vi]": "Từ điển",
         "Name[zh_CN]": "词典",
         "Name[zh_TW]": "字典",

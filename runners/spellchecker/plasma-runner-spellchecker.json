@@ -47,6 +47,7 @@
                 "Name[sv]": "Ryan P. Bitanga",
                 "Name[tr]": "Ryan P. Bitanga",
                 "Name[uk]": "Ryan P. Bitanga",
+                "Name[uz]": "Ryan P. Bitanga",
                 "Name[vi]": "Ryan P. Bitanga",
                 "Name[zh_CN]": "Ryan P. Bitanga",
                 "Name[zh_TW]": "Ryan P. Bitanga"
@@ -97,6 +98,7 @@
         "Description[ta]": "எழுத்தாக்கத்தை சரிபார்க்கும்",
         "Description[tr]": "Bir sözcüğün yazımını denetleyin",
         "Description[uk]": "Перевірте правопис слова",
+        "Description[uz]": "Sözning töğri yozilişini tekşiriş",
         "Description[vi]": "Kiểm tra cách đánh vần của một chữ",
         "Description[zh_CN]": "检查单词拼写",
         "Description[zh_TW]": "檢查詞彙的拼字",
@@ -149,6 +151,7 @@
         "Name[tr]": "Yazım Denetimi",
         "Name[ug]": "ئىملا تەكشۈرگۈچ",
         "Name[uk]": "Перевірка правопису",
+        "Name[uz]": "Imlo tekşiruvçisi",
         "Name[vi]": "Trình kiểm tra đánh vần",
         "Name[zh_CN]": "拼写检查",
         "Name[zh_TW]": "拼字檢查"

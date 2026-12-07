@@ -48,6 +48,7 @@
                 "Name[ta]": "டொமினிக் ஹவுமேன்",
                 "Name[tr]": "Dominik Haumann",
                 "Name[uk]": "Dominik Haumann",
+                "Name[uz]": "Dominik Haumann",
                 "Name[vi]": "Dominik Haumann",
                 "Name[zh_CN]": "Dominik Haumann",
                 "Name[zh_TW]": "Dominik Haumann"
@@ -100,6 +101,7 @@
         "Description[ta]": "வட்டு பயன்பாட்டு விவரங்களைக் காட்டும்",
         "Description[tr]": "Disk kotası hakkında ayrıntılar gösterin",
         "Description[uk]": "Показати дані щодо квот на диску",
+        "Description[uz]": "Disk kvotasi haqida maʼlumotlarni körsatadi",
         "Description[vi]": "Hiện các chi tiết về hạn ngạch đĩa",
         "Description[zh_CN]": "显示磁盘配额详情",
         "Description[zh_TW]": "顯示磁碟配額詳細資訊",
@@ -152,6 +154,7 @@
         "Name[tr]": "Disk Kotası",
         "Name[ug]": "دىسكا نورمىسى",
         "Name[uk]": "Квота на диску",
+        "Name[uz]": "Disk kvotasi",
         "Name[vi]": "Hạn ngạch đĩa",
         "Name[zh_CN]": "磁盘配额",
         "Name[zh_TW]": "磁碟配額",

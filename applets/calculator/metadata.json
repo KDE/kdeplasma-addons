@@ -47,6 +47,7 @@
                 "Name[sv]": "Henry Stanaland, Davide Bettio",
                 "Name[tr]": "Henry Stanaland, Davide Bettio",
                 "Name[uk]": "Henry Stanaland, Davide Bettio",
+                "Name[uz]": "Henry Stanaland, Davide Bettio",
                 "Name[vi]": "Henry Stanaland, Davide Bettio",
                 "Name[zh_CN]": "Henry Stanaland, Davide Bettio",
                 "Name[zh_TW]": "Henry Stanaland, Davide Bettio"
@@ -99,6 +100,7 @@
         "Description[ta]": "எளிய கணக்குகளை கணிக்கும்",
         "Description[tr]": "Yalın toplamaları hesaplayın",
         "Description[uk]": "Обчисліть прості суми",
+        "Description[uz]": "Oddiy hisob-kitoblarni bajariş",
         "Description[vi]": "Tính các phép tính đơn giản",
         "Description[zh_CN]": "简易四则运算计算器",
         "Description[zh_TW]": "做些基本計算",
@@ -150,6 +152,7 @@
         "Name[tr]": "Hesap Makinesi",
         "Name[ug]": "ھېسابلىغۇچ",
         "Name[uk]": "Калькулятор",
+        "Name[uz]": "Kalkulyator",
         "Name[vi]": "Máy tính bỏ túi",
         "Name[zh_CN]": "计算器",
         "Name[zh_TW]": "計算機",
