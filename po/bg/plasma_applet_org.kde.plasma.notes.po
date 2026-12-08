@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kdeplasma-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-01 21:35+0000\n"
-"PO-Revision-Date: 2026-11-07 22:28+0200\n"
+"PO-Revision-Date: 2026-12-06 13:02+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
 "Language: bg\n"
@@ -87,13 +87,13 @@ msgstr "Прозрачна бележка с светъл текст"
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A sticky note with a custom color"
-msgstr ""
+msgstr "Бележка с персонализиран цвят"
 
 #: qml/configAppearance.qml:69
 #, kde-format
 msgctxt "@title:window"
 msgid "Choose Note Color"
-msgstr ""
+msgstr "Избор на цвят на бележката"
 
 #: qml/configAppearance.qml:76
 #, kde-format
@@ -111,7 +111,7 @@ msgstr "%1 pt"
 #, kde-format
 msgctxt "@label"
 msgid "Note color:"
-msgstr ""
+msgstr "Цвят на бележката:"
 
 #: qml/configAppearance.qml:126
 #, kde-format
@@ -119,13 +119,13 @@ msgctxt ""
 "@label one letter standing for text, shown on the button of the transparent "
 "sticky note with light text"
 msgid "A"
-msgstr ""
+msgstr "А"
 
 #: qml/configAppearance.qml:160
 #, kde-format
 msgctxt "@label"
 msgid "Preview:"
-msgstr ""
+msgstr "Предварителен преглед:"
 
 #: qml/main.qml:319
 #, kde-format
