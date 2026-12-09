@@ -62,7 +62,7 @@ void ProfilesModel::loadProfiles()
 
     for (const auto &profilePath : std::as_const(profilesPaths)) {
         QFileInfo info(profilePath);
-        const QString profileIdentifier = QUrl::fromPercentEncoding(info.baseName().toLatin1());
+        const QString profileIdentifier = QUrl::fromPercentEncoding(info.completeBaseName().toLatin1());
         QString name = profileIdentifier;
         QString iconName;
         if (m_appName == QLatin1String("konsole")) {
