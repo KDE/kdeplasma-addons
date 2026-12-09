@@ -13,6 +13,7 @@ import org.kde.plasma.private.kicker as Kicker
 import org.kde.kirigami as Kirigami
 
 import org.kde.plasma.components as PlasmaComponents3
+import org.kde.plasma.extras as PlasmaExtras
 import org.kde.ksvg as KSvg
 import plasma.applet.org.kde.plasma.quicklaunch
 
@@ -108,7 +109,7 @@ PlasmoidItem {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
                             source: crDelegate.icon.name
-                            active: crDelegate.hovered
+                            active: crDelegate.hovered && ContextMenu.status === PlasmaExtras.Menu.Closed
                             implicitWidth: Kirigami.Units.iconSizes.medium
                             implicitHeight: Kirigami.Units.iconSizes.medium
                         }
@@ -202,6 +203,7 @@ PlasmoidItem {
             id: popupArrow
             visible: Plasmoid.configuration.enablePopup
             location: Plasmoid.location
+            active: ContextMenu.status === PlasmaExtras.Menu.Closed
 
             anchors {
                 top: root.vertical ? undefined : parent.top

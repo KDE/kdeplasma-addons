@@ -9,6 +9,7 @@ import QtQuick
 import org.kde.plasma.core as PlasmaCore
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents3
+import org.kde.plasma.extras as PlasmaExtras
 import org.kde.plasma.plasmoid
 import org.kde.plasma.private.kicker as Kicker
 
@@ -135,7 +136,7 @@ PlasmaComponents3.ItemDelegate {
 
     PlasmaCore.ToolTipArea {
         anchors.fill: parent
-        active: !iconItem.Drag.active
+        active: !iconItem.Drag.active && ContextMenu.status === PlasmaExtras.Menu.Closed
         mainText: iconItem.text ?? ""
         subText: iconItem.description ?? ""
         icon: iconItem.icon.name
