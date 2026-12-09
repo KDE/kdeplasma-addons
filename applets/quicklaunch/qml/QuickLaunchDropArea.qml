@@ -38,7 +38,7 @@ DropArea {
 
         if (!above || above === eventSource) {
             return
-        } else if (eventSource && model.isFavorite(eventSource.model.favoriteId)) {
+        } else if (eventSource && model.isFavorite(eventSource.model.favoriteId) && eventSource.ListView.view == above.ListView.view) {
             model.moveRow(eventSource.index, above.index);
             root.internalDragIndex = eventSource.index;
             event.accept(Qt.MoveAction)
