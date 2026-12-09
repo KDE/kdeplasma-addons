@@ -52,7 +52,6 @@ impl Helper {
         let hsv = hex.to_hsv();
         let hue = (hsv.hue() as f32 / 360.0 * 255.0) as u8;
         let saturation = (hsv.saturation() as f32 / 100.0 * 255.0) as u8;
-        let brightness = (hsv.value() as f32 / 100.0 * 255.0) as u8;
 
         let devices = scan_keyboards()
             .map_err(|e| zbus::fdo::Error::Failed(format!("Failed to scan keyboards: {e}")))?;
@@ -79,13 +78,6 @@ impl Helper {
                             device.product
                         ))
                     })?;
-                api.set_rgb_matrix_brightness(brightness as u8)
-                    .map_err(|e| {
-                        zbus::fdo::Error::Failed(format!(
-                            "Failed to set matrix brightness for device {:?}: {e}",
-                            device.product
-                        ))
-                    })?;
                 continue;
             }
 
@@ -99,12 +91,6 @@ impl Helper {
                 api.set_rgblight_color(hue, saturation).map_err(|e| {
                     zbus::fdo::Error::Failed(format!(
                         "Failed to set rgblight color for device {:?}: {e}",
-                        device.product
-                    ))
-                })?;
-                api.set_rgblight_brightness(brightness).map_err(|e| {
-                    zbus::fdo::Error::Failed(format!(
-                        "Failed to set rgblight brightness for device {:?}: {e}",
                         device.product
                     ))
                 })?;
