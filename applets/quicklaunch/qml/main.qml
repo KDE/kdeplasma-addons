@@ -149,7 +149,7 @@ PlasmoidItem {
                 id: defaultIcon
                 anchors.fill: parent
                 source: "fork"
-                visible: !gridView.visible
+                visible: !gridView.visible && !popupArrow.visible
 
                 PlasmaCore.ToolTipArea {
                     anchors.fill: parent
