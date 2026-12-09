@@ -463,6 +463,9 @@ PlasmoidItem {
 
                 MouseArea {
                     anchors.fill: parent
+                    anchors.leftMargin: scrollview.leftPadding
+                    anchors.rightMargin: scrollview.rightPadding
+                    anchors.bottomMargin: scrollview.bottomPadding
                     cursorShape: mainTextArea.hoveredLink ? Qt.PointingHandCursor : Qt.IBeamCursor
                     acceptedButtons: Qt.NoButton
                 }
