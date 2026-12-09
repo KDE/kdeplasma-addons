@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_notes\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 21:35+0000\n"
+"POT-Creation-Date: 2026-12-08 18:09+0000\n"
 "PO-Revision-Date: 2026-12-02 17:33+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
@@ -30,270 +30,322 @@ msgctxt "@title"
 msgid "Appearance"
 msgstr "外觀"
 
-#: qml/configAppearance.qml:32
+#: qml/configAppearance.qml:40
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A white sticky note"
 msgstr "白色便條"
 
-#: qml/configAppearance.qml:33
+#: qml/configAppearance.qml:41
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A black sticky note"
 msgstr "黑色便條"
 
-#: qml/configAppearance.qml:34
+#: qml/configAppearance.qml:42
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A red sticky note"
 msgstr "紅色便條"
 
-#: qml/configAppearance.qml:35
+#: qml/configAppearance.qml:43
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "An orange sticky note"
 msgstr "紅色便條"
 
-#: qml/configAppearance.qml:36
+#: qml/configAppearance.qml:44
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A yellow sticky note"
 msgstr "橘色便條"
 
-#: qml/configAppearance.qml:37
+#: qml/configAppearance.qml:45
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A green sticky note"
 msgstr "綠色便條"
 
-#: qml/configAppearance.qml:38
+#: qml/configAppearance.qml:46
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A blue sticky note"
 msgstr "藍色便條"
 
-#: qml/configAppearance.qml:39
+#: qml/configAppearance.qml:47
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A pink sticky note"
 msgstr "粉紅色便條"
 
-#: qml/configAppearance.qml:40
+#: qml/configAppearance.qml:49
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A transparent sticky note"
 msgstr "透明便條"
 
-#: qml/configAppearance.qml:41
-#, kde-format
+#: qml/configAppearance.qml:50
+#, fuzzy, kde-format
+#| msgctxt "@item text on sticky note color option"
+#| msgid "A transparent sticky note"
 msgctxt "@item text on sticky note color option"
-msgid "A transparent sticky note with light text"
+msgid "A translucent sticky note"
+msgstr "透明便條"
+
+#: qml/configAppearance.qml:51
+#, fuzzy, kde-format
+#| msgctxt "@item text on sticky note color option"
+#| msgid "A transparent sticky note with light text"
+msgctxt "@item text on sticky note color option"
+msgid "A translucent sticky note with light text"
 msgstr "淺色文字的透明便條"
 
-#: qml/configAppearance.qml:42
+#: qml/configAppearance.qml:52
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A sticky note with a custom color"
 msgstr "自訂顏色的便條"
 
-#: qml/configAppearance.qml:69
+#: qml/configAppearance.qml:79
 #, kde-format
 msgctxt "@title:window"
 msgid "Choose Note Color"
 msgstr "選擇便條顏色"
 
-#: qml/configAppearance.qml:76
-#, kde-format
-msgctxt "@label:spinbox"
-msgid "Text font size:"
-msgstr "文字字型大小："
-
-#: qml/configAppearance.qml:83
-#, kde-format
-msgctxt "@item:valuesuffix %1 is font size in points"
-msgid "%1pt"
-msgstr "%1pt"
-
-#: qml/configAppearance.qml:92
+#: qml/configAppearance.qml:86
 #, kde-format
 msgctxt "@label"
 msgid "Note color:"
 msgstr "便條顏色："
 
-#: qml/configAppearance.qml:126
-#, kde-format
+#: qml/configAppearance.qml:120
+#, fuzzy, kde-format
+#| msgctxt ""
+#| "@label one letter standing for text, shown on the button of the "
+#| "transparent sticky note with light text"
+#| msgid "A"
 msgctxt ""
-"@label one letter standing for text, shown on the button of the transparent "
+"@label one letter standing for text, shown on the button of the translucent "
 "sticky note with light text"
 msgid "A"
 msgstr "文"
 
-#: qml/configAppearance.qml:160
+#: qml/configAppearance.qml:156
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Text font size:"
+msgstr "文字字型大小："
+
+#: qml/configAppearance.qml:163
+#, kde-format
+msgctxt "@item:valuesuffix %1 is font size in points"
+msgid "%1pt"
+msgstr "%1pt"
+
+#: qml/configAppearance.qml:172
+#, fuzzy, kde-format
+#| msgctxt "@label"
+#| msgid "Note color:"
+msgctxt "@label:group radio button group"
+msgid "Text color:"
+msgstr "便條顏色："
+
+#: qml/configAppearance.qml:177
+#, kde-format
+msgctxt "@option:radio"
+msgid "Automatically chosen"
+msgstr ""
+
+#: qml/configAppearance.qml:190
+#, kde-format
+msgctxt "@option:radio opens the text color picker"
+msgid "Custom:"
+msgstr ""
+
+#: qml/configAppearance.qml:198
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "Choose Note Color"
+msgctxt "@title:window"
+msgid "Choose Text Color"
+msgstr "選擇便條顏色"
+
+#: qml/configAppearance.qml:207
 #, kde-format
 msgctxt "@label"
 msgid "Preview:"
 msgstr "預覽："
 
-#: qml/main.qml:319
+#: qml/main.qml:322
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Undo"
 msgstr "復原"
 
-#: qml/main.qml:327
+#: qml/main.qml:330
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Redo"
 msgstr "重做"
 
-#: qml/main.qml:337
+#: qml/main.qml:340
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Cut"
 msgstr "剪下"
 
-#: qml/main.qml:345
+#: qml/main.qml:348
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Copy"
 msgstr "複製"
 
-#: qml/main.qml:353
+#: qml/main.qml:356
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Paste"
 msgstr "貼上"
 
-#: qml/main.qml:359
+#: qml/main.qml:362
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Paste with Full Formatting"
 msgstr "貼上（包含格式）"
 
-#: qml/main.qml:366
+#: qml/main.qml:369
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Remove Formatting"
 msgstr "移除格式設定"
 
-#: qml/main.qml:381
+#: qml/main.qml:384
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Delete"
 msgstr "刪除"
 
-#: qml/main.qml:388
+#: qml/main.qml:391
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Clear"
 msgstr "清除"
 
-#: qml/main.qml:398
+#: qml/main.qml:401
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Select All"
 msgstr "全部選取"
 
-#: qml/main.qml:530
+#: qml/main.qml:533
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Bold"
 msgstr "粗體"
 
-#: qml/main.qml:543
+#: qml/main.qml:546
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Italic"
 msgstr "斜體"
 
-#: qml/main.qml:556
+#: qml/main.qml:559
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Underline"
 msgstr "底線"
 
-#: qml/main.qml:569
+#: qml/main.qml:572
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Strikethrough"
 msgstr "刪除線"
 
-#: qml/main.qml:643
+#: qml/main.qml:646
 #, kde-format
 msgctxt "@action:button pin popup for panel widget"
 msgid "Keep Open"
 msgstr "保持開啟"
 
-#: qml/main.qml:673
+#: qml/main.qml:676
 #, kde-format
 msgctxt "@title;window dialog title"
 msgid "Discard this note?"
 msgstr "要捨棄這個便條嗎？"
 
-#: qml/main.qml:674
+#: qml/main.qml:677
 #, kde-format
 msgctxt "@info"
 msgid "Are you sure you want to discard this note?"
 msgstr "您確定要捨棄這個便條嗎？"
 
-#: qml/main.qml:699
+#: qml/main.qml:702
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "White"
 msgstr "白"
 
-#: qml/main.qml:700
+#: qml/main.qml:703
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Black"
 msgstr "黑"
 
-#: qml/main.qml:701
+#: qml/main.qml:704
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Red"
 msgstr "紅"
 
-#: qml/main.qml:702
+#: qml/main.qml:705
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Orange"
 msgstr "橘"
 
-#: qml/main.qml:703
+#: qml/main.qml:706
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Yellow"
 msgstr "黃"
 
-#: qml/main.qml:704
+#: qml/main.qml:707
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Green"
 msgstr "綠"
 
-#: qml/main.qml:705
+#: qml/main.qml:708
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Blue"
 msgstr "藍"
 
-#: qml/main.qml:706
+#: qml/main.qml:709
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Pink"
 msgstr "粉紅"
 
-#: qml/main.qml:707
+#: qml/main.qml:711
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Transparent"
 msgstr "透明"
 
 #: qml/main.qml:711
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "@item:inmenu"
+#| msgid "Transparent"
 msgctxt "@item:inmenu"
-msgid "Transparent Light"
+msgid "Translucent"
+msgstr "透明"
+
+#: qml/main.qml:715
+#, fuzzy, kde-format
+#| msgctxt "@item:inmenu"
+#| msgid "Transparent Light"
+msgctxt "@item:inmenu"
+msgid "Translucent Light"
 msgstr "淺色透明"
 
 #~ msgid "Background color"

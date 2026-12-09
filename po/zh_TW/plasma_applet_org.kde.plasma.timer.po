@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: plasma_applet_timer\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-24 01:07+0000\n"
-"PO-Revision-Date: 2026-12-02 17:33+0900\n"
+"PO-Revision-Date: 2026-12-09 00:42+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
 "Language: zh_TW\n"
@@ -204,7 +204,7 @@ msgctxt "@info:usagetip PlaceHolderMessage empty ListView"
 msgid ""
 "If you add predefined timers here, they will appear in the widget’s context "
 "menu."
-msgstr "如果您在此新增預先設定的計時器，它們會出現在元件的內文選單裡。"
+msgstr "如果您在此新增預先設定的計時器，它們會出現在元件的情境選單裡。"
 
 #: configTimes.qml:191
 #, kde-format

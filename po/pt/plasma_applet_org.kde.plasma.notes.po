@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_notes\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 21:35+0000\n"
+"POT-Creation-Date: 2026-12-08 18:09+0000\n"
 "PO-Revision-Date: 2023-01-09 18:55+0000\n"
 "Last-Translator: José Nuno Coelho Pires <zepires@gmail.com>\n"
 "Language-Team: pt <kde-i18n-pt@kde.org>\n"
@@ -19,284 +19,315 @@ msgctxt "@title"
 msgid "Appearance"
 msgstr "Aparência"
 
-#: qml/configAppearance.qml:32
+#: qml/configAppearance.qml:40
 #, fuzzy, kde-format
 #| msgid "A white sticky note"
 msgctxt "@item text on sticky note color option"
 msgid "A white sticky note"
 msgstr "Uma nota autocolante branca"
 
-#: qml/configAppearance.qml:33
+#: qml/configAppearance.qml:41
 #, fuzzy, kde-format
 #| msgid "A black sticky note"
 msgctxt "@item text on sticky note color option"
 msgid "A black sticky note"
 msgstr "Uma nota autocolante preta"
 
-#: qml/configAppearance.qml:34
+#: qml/configAppearance.qml:42
 #, fuzzy, kde-format
 #| msgid "A red sticky note"
 msgctxt "@item text on sticky note color option"
 msgid "A red sticky note"
 msgstr "Uma nota autocolante vermelha"
 
-#: qml/configAppearance.qml:35
+#: qml/configAppearance.qml:43
 #, fuzzy, kde-format
 #| msgid "An orange sticky note"
 msgctxt "@item text on sticky note color option"
 msgid "An orange sticky note"
 msgstr "Uma nota autocolante laranja"
 
-#: qml/configAppearance.qml:36
+#: qml/configAppearance.qml:44
 #, fuzzy, kde-format
 #| msgid "A yellow sticky note"
 msgctxt "@item text on sticky note color option"
 msgid "A yellow sticky note"
 msgstr "Uma nota autocolante amarela"
 
-#: qml/configAppearance.qml:37
+#: qml/configAppearance.qml:45
 #, fuzzy, kde-format
 #| msgid "A green sticky note"
 msgctxt "@item text on sticky note color option"
 msgid "A green sticky note"
 msgstr "Uma nota autocolante verde"
 
-#: qml/configAppearance.qml:38
+#: qml/configAppearance.qml:46
 #, fuzzy, kde-format
 #| msgid "A blue sticky note"
 msgctxt "@item text on sticky note color option"
 msgid "A blue sticky note"
 msgstr "Uma nota autocolante azul"
 
-#: qml/configAppearance.qml:39
+#: qml/configAppearance.qml:47
 #, fuzzy, kde-format
 #| msgid "A pink sticky note"
 msgctxt "@item text on sticky note color option"
 msgid "A pink sticky note"
 msgstr "Uma nota autocolante rosa"
 
-#: qml/configAppearance.qml:40
+#: qml/configAppearance.qml:49
 #, fuzzy, kde-format
 #| msgid "A translucent sticky note"
 msgctxt "@item text on sticky note color option"
 msgid "A transparent sticky note"
 msgstr "Uma nota autocolante translúcida"
 
-#: qml/configAppearance.qml:41
+#: qml/configAppearance.qml:50
+#, fuzzy, kde-format
+#| msgid "A translucent sticky note"
+msgctxt "@item text on sticky note color option"
+msgid "A translucent sticky note"
+msgstr "Uma nota autocolante translúcida"
+
+#: qml/configAppearance.qml:51
 #, fuzzy, kde-format
 #| msgid "A translucent sticky note with light text"
 msgctxt "@item text on sticky note color option"
-msgid "A transparent sticky note with light text"
+msgid "A translucent sticky note with light text"
 msgstr "Uma nota autocolante translúcida com texto claro"
 
-#: qml/configAppearance.qml:42
+#: qml/configAppearance.qml:52
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A sticky note with a custom color"
 msgstr ""
 
-#: qml/configAppearance.qml:69
+#: qml/configAppearance.qml:79
 #, kde-format
 msgctxt "@title:window"
 msgid "Choose Note Color"
 msgstr ""
 
-#: qml/configAppearance.qml:76
+#: qml/configAppearance.qml:86
+#, kde-format
+msgctxt "@label"
+msgid "Note color:"
+msgstr ""
+
+#: qml/configAppearance.qml:120
+#, kde-format
+msgctxt ""
+"@label one letter standing for text, shown on the button of the translucent "
+"sticky note with light text"
+msgid "A"
+msgstr ""
+
+#: qml/configAppearance.qml:156
 #, fuzzy, kde-format
 #| msgid "Text font size:"
 msgctxt "@label:spinbox"
 msgid "Text font size:"
 msgstr "Tamanho do texto:"
 
-#: qml/configAppearance.qml:83
+#: qml/configAppearance.qml:163
 #, fuzzy, kde-format
 #| msgid "%1pt"
 msgctxt "@item:valuesuffix %1 is font size in points"
 msgid "%1pt"
 msgstr "%1pt"
 
-#: qml/configAppearance.qml:92
+#: qml/configAppearance.qml:172
 #, kde-format
-msgctxt "@label"
-msgid "Note color:"
+msgctxt "@label:group radio button group"
+msgid "Text color:"
 msgstr ""
 
-#: qml/configAppearance.qml:126
+#: qml/configAppearance.qml:177
 #, kde-format
-msgctxt ""
-"@label one letter standing for text, shown on the button of the transparent "
-"sticky note with light text"
-msgid "A"
+msgctxt "@option:radio"
+msgid "Automatically chosen"
 msgstr ""
 
-#: qml/configAppearance.qml:160
+#: qml/configAppearance.qml:190
+#, kde-format
+msgctxt "@option:radio opens the text color picker"
+msgid "Custom:"
+msgstr ""
+
+#: qml/configAppearance.qml:198
+#, kde-format
+msgctxt "@title:window"
+msgid "Choose Text Color"
+msgstr ""
+
+#: qml/configAppearance.qml:207
 #, kde-format
 msgctxt "@label"
 msgid "Preview:"
 msgstr ""
 
-#: qml/main.qml:319
+#: qml/main.qml:322
 #, fuzzy, kde-format
 #| msgid "Undo"
 msgctxt "@action:inmenu"
 msgid "Undo"
 msgstr "Desfazer"
 
-#: qml/main.qml:327
+#: qml/main.qml:330
 #, fuzzy, kde-format
 #| msgid "Redo"
 msgctxt "@action:inmenu"
 msgid "Redo"
 msgstr "Refazer"
 
-#: qml/main.qml:337
+#: qml/main.qml:340
 #, fuzzy, kde-format
 #| msgid "Cut"
 msgctxt "@action:inmenu"
 msgid "Cut"
 msgstr "Cortar"
 
-#: qml/main.qml:345
+#: qml/main.qml:348
 #, fuzzy, kde-format
 #| msgid "Copy"
 msgctxt "@action:inmenu"
 msgid "Copy"
 msgstr "Copiar"
 
-#: qml/main.qml:353
+#: qml/main.qml:356
 #, fuzzy, kde-format
 #| msgid "Paste"
 msgctxt "@action:inmenu"
 msgid "Paste"
 msgstr "Colar"
 
-#: qml/main.qml:359
+#: qml/main.qml:362
 #, fuzzy, kde-format
 #| msgid "Paste with Full Formatting"
 msgctxt "@action:inmenu"
 msgid "Paste with Full Formatting"
 msgstr "Colar sem Nenhuma Formatação"
 
-#: qml/main.qml:366
+#: qml/main.qml:369
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Remove Formatting"
 msgstr "Remover a Formatação"
 
-#: qml/main.qml:381
+#: qml/main.qml:384
 #, fuzzy, kde-format
 #| msgid "Delete"
 msgctxt "@action:inmenu"
 msgid "Delete"
 msgstr "Apagar"
 
-#: qml/main.qml:388
+#: qml/main.qml:391
 #, fuzzy, kde-format
 #| msgid "Clear"
 msgctxt "@action:inmenu"
 msgid "Clear"
 msgstr "Limpar"
 
-#: qml/main.qml:398
+#: qml/main.qml:401
 #, fuzzy, kde-format
 #| msgid "Select All"
 msgctxt "@action:inmenu"
 msgid "Select All"
 msgstr "Seleccionar Tudo"
 
-#: qml/main.qml:530
+#: qml/main.qml:533
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Bold"
 msgstr "Negrito"
 
-#: qml/main.qml:543
+#: qml/main.qml:546
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Italic"
 msgstr "Itálico"
 
-#: qml/main.qml:556
+#: qml/main.qml:559
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Underline"
 msgstr "Sublinhado"
 
-#: qml/main.qml:569
+#: qml/main.qml:572
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Strikethrough"
 msgstr "Traçado"
 
-#: qml/main.qml:643
+#: qml/main.qml:646
 #, kde-format
 msgctxt "@action:button pin popup for panel widget"
 msgid "Keep Open"
 msgstr ""
 
-#: qml/main.qml:673
+#: qml/main.qml:676
 #, fuzzy, kde-format
 #| msgid "Discard this note?"
 msgctxt "@title;window dialog title"
 msgid "Discard this note?"
 msgstr "Eliminar esta nota?"
 
-#: qml/main.qml:674
+#: qml/main.qml:677
 #, fuzzy, kde-format
 #| msgid "Are you sure you want to discard this note?"
 msgctxt "@info"
 msgid "Are you sure you want to discard this note?"
 msgstr "Tem a certeza que deseja eliminar esta nota?"
 
-#: qml/main.qml:699
+#: qml/main.qml:702
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "White"
 msgstr "Branco"
 
-#: qml/main.qml:700
+#: qml/main.qml:703
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Black"
 msgstr "Preto"
 
-#: qml/main.qml:701
+#: qml/main.qml:704
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Red"
 msgstr "Vermelho"
 
-#: qml/main.qml:702
+#: qml/main.qml:705
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Orange"
 msgstr "Laranja"
 
-#: qml/main.qml:703
+#: qml/main.qml:706
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Yellow"
 msgstr "Amarelo"
 
-#: qml/main.qml:704
+#: qml/main.qml:707
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Green"
 msgstr "Verde"
 
-#: qml/main.qml:705
+#: qml/main.qml:708
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Blue"
 msgstr "Azul"
 
-#: qml/main.qml:706
+#: qml/main.qml:709
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Pink"
 msgstr "Rosa"
 
-#: qml/main.qml:707
+#: qml/main.qml:711
 #, fuzzy, kde-format
 #| msgctxt "@item:inmenu"
 #| msgid "Translucent"
@@ -307,9 +338,17 @@ msgstr "Translúcido"
 #: qml/main.qml:711
 #, fuzzy, kde-format
 #| msgctxt "@item:inmenu"
+#| msgid "Translucent"
+msgctxt "@item:inmenu"
+msgid "Translucent"
+msgstr "Translúcido"
+
+#: qml/main.qml:715
+#, fuzzy, kde-format
+#| msgctxt "@item:inmenu"
 #| msgid "Translucent Light"
 msgctxt "@item:inmenu"
-msgid "Transparent Light"
+msgid "Translucent Light"
 msgstr "Translúcido Claro"
 
 #~ msgid "Background color"

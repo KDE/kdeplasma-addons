@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_notes\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 21:35+0000\n"
+"POT-Creation-Date: 2026-12-08 18:09+0000\n"
 "PO-Revision-Date: 2023-05-04 19:41+0200\n"
 "Last-Translator: Ferdinand Galko <galko.ferdinand@gmail.com>\n"
 "Language-Team: Slovak <opensuse-translation@opensuse.org>\n"
@@ -26,273 +26,319 @@ msgctxt "@title"
 msgid "Appearance"
 msgstr "Vzhľad"
 
-#: qml/configAppearance.qml:32
+#: qml/configAppearance.qml:40
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A white sticky note"
 msgstr "Biela nálepka"
 
-#: qml/configAppearance.qml:33
+#: qml/configAppearance.qml:41
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A black sticky note"
 msgstr "Čierna nálepka"
 
-#: qml/configAppearance.qml:34
+#: qml/configAppearance.qml:42
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A red sticky note"
 msgstr "Červená nálepka"
 
-#: qml/configAppearance.qml:35
+#: qml/configAppearance.qml:43
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "An orange sticky note"
 msgstr "Oranžová nálepka"
 
-#: qml/configAppearance.qml:36
+#: qml/configAppearance.qml:44
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A yellow sticky note"
 msgstr "Žltá nálepka"
 
-#: qml/configAppearance.qml:37
+#: qml/configAppearance.qml:45
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A green sticky note"
 msgstr "Zelená nálepka"
 
-#: qml/configAppearance.qml:38
+#: qml/configAppearance.qml:46
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A blue sticky note"
 msgstr "Modrá nálepka"
 
-#: qml/configAppearance.qml:39
+#: qml/configAppearance.qml:47
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A pink sticky note"
 msgstr "Ružová nálepka"
 
-#: qml/configAppearance.qml:40
+#: qml/configAppearance.qml:49
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A transparent sticky note"
 msgstr "Priesvitná nálepka"
 
-#: qml/configAppearance.qml:41
-#, kde-format
+#: qml/configAppearance.qml:50
+#, fuzzy, kde-format
+#| msgctxt "@item text on sticky note color option"
+#| msgid "A transparent sticky note"
 msgctxt "@item text on sticky note color option"
-msgid "A transparent sticky note with light text"
+msgid "A translucent sticky note"
+msgstr "Priesvitná nálepka"
+
+#: qml/configAppearance.qml:51
+#, fuzzy, kde-format
+#| msgctxt "@item text on sticky note color option"
+#| msgid "A transparent sticky note with light text"
+msgctxt "@item text on sticky note color option"
+msgid "A translucent sticky note with light text"
 msgstr "Priesvitná nálepka so svetlým textom"
 
-#: qml/configAppearance.qml:42
+#: qml/configAppearance.qml:52
 #, fuzzy, kde-format
 #| msgid "Use custom color:"
 msgctxt "@item text on sticky note color option"
 msgid "A sticky note with a custom color"
 msgstr "Použiť vlastnú farbu:"
 
-#: qml/configAppearance.qml:69
+#: qml/configAppearance.qml:79
 #, fuzzy, kde-format
 #| msgid "Notes Color"
 msgctxt "@title:window"
 msgid "Choose Note Color"
 msgstr "Farba poznámok"
 
-#: qml/configAppearance.qml:76
-#, kde-format
-msgctxt "@label:spinbox"
-msgid "Text font size:"
-msgstr "Veľkosť písma textu:"
-
-#: qml/configAppearance.qml:83
-#, kde-format
-msgctxt "@item:valuesuffix %1 is font size in points"
-msgid "%1pt"
-msgstr "%1pt"
-
-#: qml/configAppearance.qml:92
+#: qml/configAppearance.qml:86
 #, fuzzy, kde-format
 #| msgid "Notes color:"
 msgctxt "@label"
 msgid "Note color:"
 msgstr "Farba poznámok:"
 
-#: qml/configAppearance.qml:126
+#: qml/configAppearance.qml:120
 #, kde-format
 msgctxt ""
-"@label one letter standing for text, shown on the button of the transparent "
+"@label one letter standing for text, shown on the button of the translucent "
 "sticky note with light text"
 msgid "A"
 msgstr ""
 
-#: qml/configAppearance.qml:160
+#: qml/configAppearance.qml:156
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Text font size:"
+msgstr "Veľkosť písma textu:"
+
+#: qml/configAppearance.qml:163
+#, kde-format
+msgctxt "@item:valuesuffix %1 is font size in points"
+msgid "%1pt"
+msgstr "%1pt"
+
+#: qml/configAppearance.qml:172
+#, fuzzy, kde-format
+#| msgid "Notes color:"
+msgctxt "@label:group radio button group"
+msgid "Text color:"
+msgstr "Farba poznámok:"
+
+#: qml/configAppearance.qml:177
+#, kde-format
+msgctxt "@option:radio"
+msgid "Automatically chosen"
+msgstr ""
+
+#: qml/configAppearance.qml:190
+#, kde-format
+msgctxt "@option:radio opens the text color picker"
+msgid "Custom:"
+msgstr ""
+
+#: qml/configAppearance.qml:198
+#, fuzzy, kde-format
+#| msgid "Notes Color"
+msgctxt "@title:window"
+msgid "Choose Text Color"
+msgstr "Farba poznámok"
+
+#: qml/configAppearance.qml:207
 #, kde-format
 msgctxt "@label"
 msgid "Preview:"
 msgstr ""
 
-#: qml/main.qml:319
+#: qml/main.qml:322
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Undo"
 msgstr "Vrátiť späť"
 
-#: qml/main.qml:327
+#: qml/main.qml:330
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Redo"
 msgstr "Znovu"
 
-#: qml/main.qml:337
+#: qml/main.qml:340
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Cut"
 msgstr "Vystrihnúť"
 
-#: qml/main.qml:345
+#: qml/main.qml:348
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Copy"
 msgstr "Kopírovať"
 
-#: qml/main.qml:353
+#: qml/main.qml:356
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Paste"
 msgstr "Prilepiť"
 
-#: qml/main.qml:359
+#: qml/main.qml:362
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Paste with Full Formatting"
 msgstr "Vložiť s úplným formátovaním"
 
-#: qml/main.qml:366
+#: qml/main.qml:369
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Remove Formatting"
 msgstr "Odstrániť formátovanie"
 
-#: qml/main.qml:381
+#: qml/main.qml:384
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Delete"
 msgstr "Vymazať"
 
-#: qml/main.qml:388
+#: qml/main.qml:391
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Clear"
 msgstr "Vyčistiť"
 
-#: qml/main.qml:398
+#: qml/main.qml:401
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Select All"
 msgstr "Vybrať všetko"
 
-#: qml/main.qml:530
+#: qml/main.qml:533
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Bold"
 msgstr "Tučné"
 
-#: qml/main.qml:543
+#: qml/main.qml:546
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Italic"
 msgstr "Kurzíva"
 
-#: qml/main.qml:556
+#: qml/main.qml:559
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Underline"
 msgstr "Podčiarknuté"
 
-#: qml/main.qml:569
+#: qml/main.qml:572
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Strikethrough"
 msgstr "Prečiarknuté"
 
-#: qml/main.qml:643
+#: qml/main.qml:646
 #, kde-format
 msgctxt "@action:button pin popup for panel widget"
 msgid "Keep Open"
 msgstr "Ponechať otvorené"
 
-#: qml/main.qml:673
+#: qml/main.qml:676
 #, kde-format
 msgctxt "@title;window dialog title"
 msgid "Discard this note?"
 msgstr "Zahodiť túto poznámku?"
 
-#: qml/main.qml:674
+#: qml/main.qml:677
 #, kde-format
 msgctxt "@info"
 msgid "Are you sure you want to discard this note?"
 msgstr "Naozaj chcete zahodiť túto poznámku?"
 
-#: qml/main.qml:699
+#: qml/main.qml:702
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "White"
 msgstr "Biela"
 
-#: qml/main.qml:700
+#: qml/main.qml:703
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Black"
 msgstr "Čierna"
 
-#: qml/main.qml:701
+#: qml/main.qml:704
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Red"
 msgstr "Červena"
 
-#: qml/main.qml:702
+#: qml/main.qml:705
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Orange"
 msgstr "Oranžová"
 
-#: qml/main.qml:703
+#: qml/main.qml:706
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Yellow"
 msgstr "Žltá"
 
-#: qml/main.qml:704
+#: qml/main.qml:707
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Green"
 msgstr "Zelená"
 
-#: qml/main.qml:705
+#: qml/main.qml:708
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Blue"
 msgstr "Modrá"
 
-#: qml/main.qml:706
+#: qml/main.qml:709
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Pink"
 msgstr "Ružová"
 
-#: qml/main.qml:707
+#: qml/main.qml:711
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Transparent"
 msgstr "Priesvitná"
 
 #: qml/main.qml:711
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "@item:inmenu"
+#| msgid "Transparent"
 msgctxt "@item:inmenu"
-msgid "Transparent Light"
+msgid "Translucent"
+msgstr "Priesvitná"
+
+#: qml/main.qml:715
+#, fuzzy, kde-format
+#| msgctxt "@item:inmenu"
+#| msgid "Transparent Light"
+msgctxt "@item:inmenu"
+msgid "Translucent Light"
 msgstr "Priesvitná svetlá"
 
 #~ msgid "Background color"
