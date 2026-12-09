@@ -8,8 +8,6 @@
 #define QUICKLAUNCH_P_H
 
 #include <QObject>
-#include <QUrl>
-#include <QVariantMap>
 #include <qqmlregistration.h>
 
 class QuicklaunchPrivate : public QObject

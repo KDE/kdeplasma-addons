@@ -9,24 +9,9 @@
 
 #include "quicklaunch_p.h"
 
-#include <QDir>
-#include <QFileInfo>
-#include <QMimeDatabase>
-#include <QMimeType>
-#include <QRandomGenerator>
-#include <QStandardPaths>
+#include <QUrl>
 
-#include <KConfig>
-#include <KConfigGroup>
-#include <KDesktopFile>
-#include <KFileItem>
-#include <KIO/CommandLauncherJob>
-#include <KIO/OpenUrlJob>
-#include <KNotificationJobUiDelegate>
 #include <KOpenWithDialog>
-#include <KPropertiesDialog>
-
-#include <kio/global.h>
 
 QuicklaunchPrivate::QuicklaunchPrivate(QObject *parent)
     : QObject(parent)
