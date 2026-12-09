@@ -46,6 +46,7 @@ KCM.ScrollViewKCM {
         weatherStationConfigPage.cfg_placeDisplayName = Plasmoid.configuration.placeDisplayName;
     }
 
+    headerPaddingEnabled: false
     forceFooterSeparator: true
 
     header: ColumnLayout {
@@ -53,6 +54,8 @@ KCM.ScrollViewKCM {
 
         Kirigami.InlineMessage {
             Layout.fillWidth: true
+            Layout.bottomMargin: Kirigami.Units.smallSpacing
+            position: Kirigami.InlineMessage.Position.Header
             visible: ['wettercom', 'dwd'].includes(weatherStationConfigPage.cfg_provider)
             text: i18nc("@label:info. %1 is the name of a weather service",
                         "“%1” may not offer the current temperature or other weather conditions for this location.",
@@ -60,8 +63,9 @@ KCM.ScrollViewKCM {
         }
 
         Kirigami.Form {
+            Layout.topMargin: weatherStationConfigPage.margins
+            Layout.bottomMargin: weatherStationConfigPage.margins
             Layout.fillWidth: true
-            Layout.topMargin: -Kirigami.Units.largeSpacing // HACK default FormGroup margin is too large for a header
             Kirigami.FormGroup {
                 Kirigami.FormEntry {
                     title: i18nc("@label:spinbox", "Update every:")
