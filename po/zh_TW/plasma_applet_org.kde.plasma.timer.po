@@ -11,14 +11,14 @@ msgstr ""
 "Project-Id-Version: plasma_applet_timer\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-09 02:53+0000\n"
-"PO-Revision-Date: 2026-05-12 02:59+0900\n"
+"PO-Revision-Date: 2026-12-09 00:42+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
 "Language: zh_TW\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 26.07.70\n"
+"X-Generator: Lokalize 27.03.70\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: CompactRepresentation.qml:133
@@ -129,7 +129,7 @@ msgstr "新增"
 msgid ""
 "If you add predefined timers here, they will appear in the widget’s context "
 "menu."
-msgstr "如果您在此新增預先設定的計時器，它們會出現在元件的內文選單裡。"
+msgstr "如果您在此新增預先設定的計時器，它們會出現在元件的情境選單裡。"
 
 #: configTimes.qml:130
 #, kde-format
