@@ -107,7 +107,7 @@ PlasmaComponents3.ItemDelegate {
         } else if (event.key === Qt.Key_Up || event.key === Qt.Key_Left) {
             favoritesModel.moveRow(iconItem.index, Math.max(iconItem.index - 1, 0))
         } else if (event.key === Qt.Key_Down || event.key === Qt.Key_Right) {
-            favoritesModel.moveRow(iconItem.index, Math.max(iconItem.index + 1))
+            favoritesModel.moveRow(iconItem.index, Math.min(iconItem.index + 1, favoritesModel.count - 1))
         }
     }
 
