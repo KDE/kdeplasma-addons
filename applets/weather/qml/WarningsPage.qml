@@ -43,7 +43,7 @@ Kirigami.ScrollablePage {
                 Layout.alignment: Qt.AlignTop
                 Layout.minimumWidth: implicitWidth
                 implicitWidth: Kirigami.Units.iconSizes.smallMedium
-                source: (model.priority === WeatherData.Warnings.High) ? 'flag-red-symbolic' : (model.priority === WeatherData.Warnings.Medium) ? 'flag-yellow-symbolic' : 'flag-blue-symbolic'
+                source: (model.priority >= WeatherData.Warnings.High) ? 'flag-red-symbolic' : (model.priority >= WeatherData.Warnings.Medium) ? 'flag-yellow-symbolic' : 'flag-blue-symbolic'
             }
 
             Kirigami.SelectableLabel {
