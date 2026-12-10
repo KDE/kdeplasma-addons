@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeplasma-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-05-12 00:46+0000\n"
+"POT-Creation-Date: 2026-12-09 17:57+0000\n"
 "PO-Revision-Date: 2025-04-05 05:27+0200\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
@@ -135,101 +135,101 @@ msgstr "გასუფთავება"
 msgid "Select All"
 msgstr "ყველაფრის მონიშვნა"
 
-#: qml/main.qml:505
+#: qml/main.qml:508
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Bold"
 msgstr "მუქი"
 
-#: qml/main.qml:518
+#: qml/main.qml:521
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Italic"
 msgstr "დახრილი"
 
-#: qml/main.qml:531
+#: qml/main.qml:534
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Underline"
 msgstr "ხაზგასმული"
 
-#: qml/main.qml:544
+#: qml/main.qml:547
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Strikethrough"
 msgstr "ხაზგადასმული"
 
-#: qml/main.qml:618
+#: qml/main.qml:621
 #, kde-format
 msgctxt "@action:button pin popup for panel widget"
 msgid "Keep Open"
 msgstr "ღიად დატოვება"
 
-#: qml/main.qml:647
+#: qml/main.qml:650
 #, kde-format
 msgid "Discard this note?"
 msgstr "გავაუქმო ეს შენიშვნა?"
 
-#: qml/main.qml:648
+#: qml/main.qml:651
 #, kde-format
 msgid "Are you sure you want to discard this note?"
 msgstr "დარწმუნებული ბრძანდებით, რომ გნებავთ, მოაცილოთ ეს შენიშვნა?"
 
-#: qml/main.qml:673
+#: qml/main.qml:676
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "White"
 msgstr "თეთრი"
 
-#: qml/main.qml:674
+#: qml/main.qml:677
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Black"
 msgstr "შავი"
 
-#: qml/main.qml:675
+#: qml/main.qml:678
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Red"
 msgstr "წითელი"
 
-#: qml/main.qml:676
+#: qml/main.qml:679
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Orange"
 msgstr "ნარინჯისფერი"
 
-#: qml/main.qml:677
+#: qml/main.qml:680
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Yellow"
 msgstr "ყვითელი"
 
-#: qml/main.qml:678
+#: qml/main.qml:681
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Green"
 msgstr "მწვანე"
 
-#: qml/main.qml:679
+#: qml/main.qml:682
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Blue"
 msgstr "ლურჯი"
 
-#: qml/main.qml:680
+#: qml/main.qml:683
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Pink"
 msgstr "ვარდისფერი"
 
-#: qml/main.qml:681
+#: qml/main.qml:684
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Transparent"
 msgstr "გამჭვირვალე"
 
-#: qml/main.qml:685
+#: qml/main.qml:688
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Transparent Light"

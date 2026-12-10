@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_notes\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-05-12 00:46+0000\n"
+"POT-Creation-Date: 2026-12-09 17:57+0000\n"
 "PO-Revision-Date: 2026-05-31 16:43-0400\n"
 "Last-Translator: Abduqadir Abliz <sahranbay@gmail.com>\n"
 "Language-Team: Uyghur Computer Science Association <UKIJ@yahoogroups.com>\n"
@@ -135,101 +135,101 @@ msgstr "تازىلا"
 msgid "Select All"
 msgstr "ھەممىنى تاللا"
 
-#: qml/main.qml:505
+#: qml/main.qml:508
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Bold"
 msgstr "توم"
 
-#: qml/main.qml:518
+#: qml/main.qml:521
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Italic"
 msgstr "يانتۇ"
 
-#: qml/main.qml:531
+#: qml/main.qml:534
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Underline"
 msgstr "ئاستى سىزىق"
 
-#: qml/main.qml:544
+#: qml/main.qml:547
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Strikethrough"
 msgstr "ئۆچۈرۈش سىزىقى"
 
-#: qml/main.qml:618
+#: qml/main.qml:621
 #, kde-format
 msgctxt "@action:button pin popup for panel widget"
 msgid "Keep Open"
 msgstr "ئوچۇق تۇت"
 
-#: qml/main.qml:647
+#: qml/main.qml:650
 #, kde-format
 msgid "Discard this note?"
 msgstr "بۇ ئەسكەرتىشنى تاشلىۋېتەمدۇ؟"
 
-#: qml/main.qml:648
+#: qml/main.qml:651
 #, kde-format
 msgid "Are you sure you want to discard this note?"
 msgstr "بۇ ئەسكەرتىشنى راستتىنلا تاشلىۋېتەمسىز؟"
 
-#: qml/main.qml:673
+#: qml/main.qml:676
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "White"
 msgstr "ئاق"
 
-#: qml/main.qml:674
+#: qml/main.qml:677
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Black"
 msgstr "قارا"
 
-#: qml/main.qml:675
+#: qml/main.qml:678
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Red"
 msgstr "قىزىل"
 
-#: qml/main.qml:676
+#: qml/main.qml:679
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Orange"
 msgstr "قىزغۇچ سېرىق"
 
-#: qml/main.qml:677
+#: qml/main.qml:680
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Yellow"
 msgstr "سېرىق"
 
-#: qml/main.qml:678
+#: qml/main.qml:681
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Green"
 msgstr "يېشىل"
 
-#: qml/main.qml:679
+#: qml/main.qml:682
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Blue"
 msgstr "كۆك"
 
-#: qml/main.qml:680
+#: qml/main.qml:683
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Pink"
 msgstr "ھالرەڭ"
 
-#: qml/main.qml:681
+#: qml/main.qml:684
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Transparent"
 msgstr "سۈزۈك"
 
-#: qml/main.qml:685
+#: qml/main.qml:688
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Transparent Light"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-05-12 00:46+0000\n"
+"POT-Creation-Date: 2026-12-09 17:57+0000\n"
 "PO-Revision-Date: 2025-04-06 23:04+0200\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -134,101 +134,101 @@ msgstr "지우기"
 msgid "Select All"
 msgstr "모두 선택"
 
-#: qml/main.qml:505
+#: qml/main.qml:508
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Bold"
 msgstr "굵게"
 
-#: qml/main.qml:518
+#: qml/main.qml:521
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Italic"
 msgstr "이탤릭"
 
-#: qml/main.qml:531
+#: qml/main.qml:534
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Underline"
 msgstr "밑줄"
 
-#: qml/main.qml:544
+#: qml/main.qml:547
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Strikethrough"
 msgstr "취소선"
 
-#: qml/main.qml:618
+#: qml/main.qml:621
 #, kde-format
 msgctxt "@action:button pin popup for panel widget"
 msgid "Keep Open"
 msgstr "열린 상태로 유지"
 
-#: qml/main.qml:647
+#: qml/main.qml:650
 #, kde-format
 msgid "Discard this note?"
 msgstr "이 메모를 삭제하시겠습니까?"
 
-#: qml/main.qml:648
+#: qml/main.qml:651
 #, kde-format
 msgid "Are you sure you want to discard this note?"
 msgstr "이 메모를 삭제하시겠습니까?"
 
-#: qml/main.qml:673
+#: qml/main.qml:676
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "White"
 msgstr "흰색"
 
-#: qml/main.qml:674
+#: qml/main.qml:677
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Black"
 msgstr "검은색"
 
-#: qml/main.qml:675
+#: qml/main.qml:678
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Red"
 msgstr "빨간색"
 
-#: qml/main.qml:676
+#: qml/main.qml:679
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Orange"
 msgstr "주황색"
 
-#: qml/main.qml:677
+#: qml/main.qml:680
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Yellow"
 msgstr "노란색"
 
-#: qml/main.qml:678
+#: qml/main.qml:681
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Green"
 msgstr "녹색"
 
-#: qml/main.qml:679
+#: qml/main.qml:682
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Blue"
 msgstr "파란색"
 
-#: qml/main.qml:680
+#: qml/main.qml:683
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Pink"
 msgstr "분홍색"
 
-#: qml/main.qml:681
+#: qml/main.qml:684
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Transparent"
 msgstr "투명"
 
-#: qml/main.qml:685
+#: qml/main.qml:688
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Transparent Light"
