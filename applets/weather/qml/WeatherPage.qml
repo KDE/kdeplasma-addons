@@ -106,7 +106,7 @@ Kirigami.ScrollablePage {
                     return i18nc("@label %1 is a day of the week", "Today to %1", getDayName(lastDate));
                 }
             }
-            return i18nc("@label %1 and %2 are days of the week", getDayName(firstDate), getDayName(lastDate));
+            return i18nc("@label %1 and %2 are days of the week", "%1 to %2", getDayName(firstDate), getDayName(lastDate));
         }
 
         return "";
