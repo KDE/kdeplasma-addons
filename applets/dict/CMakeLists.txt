@@ -30,7 +30,6 @@ plasma_add_applet(org.kde.plasma_applet_dict GENERATE_APPLET_CLASS
 
 target_link_libraries(org.kde.plasma_applet_dict PRIVATE
     KF6::I18n
-    Qt::Quick
     Qt::WebEngineQuick
     engine_dict_static
 )

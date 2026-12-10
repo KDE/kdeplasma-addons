@@ -12,7 +12,6 @@ plasma_add_applet(org.kde.plasma.diskquota
 )
 
 target_link_libraries(org.kde.plasma.diskquota PRIVATE
-    Qt::Quick
     KF6::CoreAddons
     KF6::I18n
 )

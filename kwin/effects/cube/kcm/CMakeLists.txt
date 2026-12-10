@@ -12,7 +12,6 @@ target_sources(kwin_cube_config PRIVATE
 target_link_libraries(kwin_cube_config
     KF6::ConfigCore
     KF6::ConfigGui
-    KF6::ConfigWidgets
     KF6::CoreAddons
     KF6::GlobalAccel
     KF6::I18n

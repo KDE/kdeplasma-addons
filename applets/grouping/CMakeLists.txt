@@ -15,7 +15,6 @@ plasma_add_applet(org.kde.plasma.grouping
 target_link_libraries(org.kde.plasma.grouping PRIVATE
     Qt::Gui
     Qt::Quick
-    Qt::DBus
     Qt::Widgets
     Plasma::Plasma
     KF6::XmlGui

@@ -23,7 +23,6 @@ ecm_qt_declare_logging_category(org.kde.plasma.mediaframe
 target_link_libraries(org.kde.plasma.mediaframe PRIVATE
     Qt::Core
     Qt::Qml
-    Qt::Quick
     KF6::I18n
     KF6::KIOCore
 )
