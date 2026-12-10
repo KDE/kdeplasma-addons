@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_notes\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-08 18:09+0000\n"
+"POT-Creation-Date: 2026-12-09 13:53+0000\n"
 "PO-Revision-Date: 2025-07-26 19:46+0200\n"
 "Last-Translator: Łukasz Wojniłowicz <lukasz.wojnilowicz@gmail.com>\n"
 "Language-Team: pl\n"
@@ -249,105 +249,105 @@ msgctxt "@action:inmenu"
 msgid "Select All"
 msgstr "Zaznacz wszystko"
 
-#: qml/main.qml:533
+#: qml/main.qml:536
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Bold"
 msgstr "Pogrubienie"
 
-#: qml/main.qml:546
+#: qml/main.qml:549
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Italic"
 msgstr "Pochylenie"
 
-#: qml/main.qml:559
+#: qml/main.qml:562
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Underline"
 msgstr "Podkreślenie"
 
-#: qml/main.qml:572
+#: qml/main.qml:575
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Strikethrough"
 msgstr "Przekreślenie"
 
-#: qml/main.qml:646
+#: qml/main.qml:649
 #, kde-format
 msgctxt "@action:button pin popup for panel widget"
 msgid "Keep Open"
 msgstr "Pozostaw otwartym"
 
-#: qml/main.qml:676
+#: qml/main.qml:679
 #, fuzzy, kde-format
 #| msgid "Discard this note?"
 msgctxt "@title;window dialog title"
 msgid "Discard this note?"
 msgstr "Porzucić tę uwagę?"
 
-#: qml/main.qml:677
+#: qml/main.qml:680
 #, fuzzy, kde-format
 #| msgid "Are you sure you want to discard this note?"
 msgctxt "@info"
 msgid "Are you sure you want to discard this note?"
 msgstr "Czy na pewno porzucić tę uwagę?"
 
-#: qml/main.qml:702
+#: qml/main.qml:705
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "White"
 msgstr "Biała"
 
-#: qml/main.qml:703
+#: qml/main.qml:706
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Black"
 msgstr "Czarna"
 
-#: qml/main.qml:704
+#: qml/main.qml:707
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Red"
 msgstr "Czerwona"
 
-#: qml/main.qml:705
+#: qml/main.qml:708
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Orange"
 msgstr "Pomarańczowa"
 
-#: qml/main.qml:706
+#: qml/main.qml:709
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Yellow"
 msgstr "Żółta"
 
-#: qml/main.qml:707
+#: qml/main.qml:710
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Green"
 msgstr "Zielona"
 
-#: qml/main.qml:708
+#: qml/main.qml:711
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Blue"
 msgstr "Niebieska"
 
-#: qml/main.qml:709
+#: qml/main.qml:712
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Pink"
 msgstr "Różowa"
 
-#: qml/main.qml:711
+#: qml/main.qml:714
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Transparent"
 msgstr "Przezroczysta"
 
-#: qml/main.qml:711
+#: qml/main.qml:714
 #, fuzzy, kde-format
 #| msgctxt "@item:inmenu"
 #| msgid "Transparent"
@@ -355,7 +355,7 @@ msgctxt "@item:inmenu"
 msgid "Translucent"
 msgstr "Przezroczysta"
 
-#: qml/main.qml:715
+#: qml/main.qml:718
 #, fuzzy, kde-format
 #| msgctxt "@item:inmenu"
 #| msgid "Transparent Light"
