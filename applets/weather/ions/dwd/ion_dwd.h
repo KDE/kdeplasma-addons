@@ -69,6 +69,7 @@ private:
     bool isNightTime(const QDateTime &dateTime) const;
     std::optional<qreal> parseNumber(const QVariant &number) const;
     std::optional<QDateTime> parseDateFromMSecs(const QVariant &timestamp) const;
+    Warnings::PriorityClass mapWarningLevel(const QVariant &level) const;
 
     // Clear unneeded data
     void clearForecastData();

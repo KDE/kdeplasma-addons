@@ -510,13 +510,9 @@ bool DWDIon::parseForecastData(const QByteArray &data)
             continue;
         }
 
-        bool priorityValid = false;
-        auto priority = warningMap[u"level"_s].toInt(&priorityValid);
-        if (!priorityValid) {
-            priority = Warnings::Low;
-        }
+        const Warnings::PriorityClass priority = mapWarningLevel(warningMap[u"level"_s]);
 
-        Warning warning(static_cast<Warnings::PriorityClass>(priority), u"<p><b>%1</b></p>%2"_s.arg(headline, description));
+        Warning warning(priority, u"<p><b>%1</b></p>%2"_s.arg(headline, description));
         const auto timestamp = parseDateFromMSecs(warningMap[u"start"_s]);
         if (timestamp.has_value()) {
             warning.setTimestamp(timestamp.value());
@@ -672,6 +668,20 @@ void DWDIon::updateWeather()
 /*
  * Helper methods
  */
+Warnings::PriorityClass DWDIon::mapWarningLevel(const QVariant &level) const
+{
+    switch (level.toInt()) {
+    case 3:
+        return Warnings::Medium;
+    case 4:
+        return Warnings::High;
+    case 5:
+        return Warnings::Extreme;
+    default:
+        return Warnings::Low;
+    }
+}
+
 std::optional<qreal> DWDIon::parseNumber(const QVariant &number) const
 {
     bool isValid = false;
