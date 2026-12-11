@@ -35,8 +35,7 @@ plasma_add_applet(org.kde.plasma.weather
     QML_SOURCES
         qml/CompactRepresentation.qml
         qml/DetailsView.qml
-        qml/HourlyForecastChart.qml
-        qml/HourlyForecastPanel.qml
+        qml/HourlyForecastGraph.qml
         qml/DayForecastCards.qml
         qml/FullRepresentation.qml
         qml/IconAndTextItem.qml
@@ -52,11 +51,11 @@ plasma_add_applet(org.kde.plasma.weather
         qml/cards/ForecastDelegate.qml
         qml/cards/HourlyForecastList.qml
         qml/graph/ForecastGraph.qml
+        qml/graph/ForecastGraphGrid.qml
         qml/graph/ForecastGraphLine.qml
         qml/graph/ForecastGraphLabels.qml
-        qml/graph/ForecastGraphSpline.qml
-        qml/graph/ForecastGraphArea.qml
-        qml/graph/ForecastGraphMinMaxLabels.qml
+        qml/graph/ForecastGraphSeries.qml
+        qml/graph/ForecastGraphLegend.qml
         qml/graph/ForecastEmptyPlaceholder.qml
     CPP_SOURCES
         util.cpp

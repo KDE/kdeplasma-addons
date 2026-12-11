@@ -93,7 +93,7 @@ Kirigami.ScrollablePage {
             visible: status == Loader.Ready
             active: root.hasHourlyForecast
             sourceComponent: Component {
-                HourlyForecastPanel {
+                HourlyForecastGraph {
 
                     Layout.fillWidth: true
                     Layout.fillHeight: true
