@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeplasma-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 01:03+0000\n"
+"POT-Creation-Date: 2026-12-11 01:07+0000\n"
 "PO-Revision-Date: 2019-02-13 03:37+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Swathanthra|സ്വതന്ത്ര Malayalam|മലയാളം Computing|കമ്പ്യൂട്ടിങ്ങ് <smc."
@@ -895,6 +895,12 @@ msgstr ""
 #, kde-format
 msgctxt "@label %1 is a day of the week"
 msgid "Today to %1"
+msgstr ""
+
+#: qml/WeatherPage.qml:109
+#, kde-format
+msgctxt "@label %1 and %2 are days of the week"
+msgid "%1 to %2"
 msgstr ""
 
 #: util.cpp:42

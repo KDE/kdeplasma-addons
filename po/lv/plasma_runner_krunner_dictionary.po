@@ -34,7 +34,7 @@ msgstr "%1:q:"
 #: dictionaryrunner.cpp:41
 #, kde-format
 msgid "Finds the definition of :q:."
-msgstr "Atrod :q: definīciju"
+msgstr "Atrod :q: definīciju."
 
 #: dictionaryrunner.cpp:118
 #, kde-format
@@ -45,4 +45,4 @@ msgstr "„%1“ definīcija ir nokopēta starpliktuvē"
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Trigger word:"
-msgstr "Aktivizācijas vārds:"
+msgstr "Aktivizēšanas vārds:"

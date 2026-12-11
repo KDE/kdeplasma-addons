@@ -39,7 +39,7 @@ msgctxt ""
 "e.g. 'current time in Berlin' or '18:00 UTC to CET', separated by '|' (will "
 "be used as a regex)"
 msgid "to|in|as|at"
-msgstr "uz|iekš"
+msgstr "uz|iekš|kā|pie"
 
 #: datetimerunner.cpp:34
 #, kde-format

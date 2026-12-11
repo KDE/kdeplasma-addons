@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: plasma_applet_notes\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 13:53+0000\n"
-"PO-Revision-Date: 2026-11-05 00:58+0200\n"
+"PO-Revision-Date: 2026-12-11 01:27+0200\n"
 "Last-Translator: Moo\n"
 "Language-Team: Lithuanian <kde-i18n-lt@kde.org>\n"
 "Language: lt\n"
@@ -81,38 +81,34 @@ msgid "A transparent sticky note"
 msgstr "Permatomas lipnus lapelis"
 
 #: qml/configAppearance.qml:50
-#, fuzzy, kde-format
-#| msgctxt "@item text on sticky note color option"
-#| msgid "A transparent sticky note"
+#, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A translucent sticky note"
-msgstr "Permatomas lipnus lapelis"
+msgstr "Pusiau permatomas lipnus lapelis"
 
 #: qml/configAppearance.qml:51
-#, fuzzy, kde-format
-#| msgctxt "@item text on sticky note color option"
-#| msgid "A transparent sticky note with light text"
+#, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A translucent sticky note with light text"
-msgstr "Permatomas lipnus lapelis su šviesiu tekstu"
+msgstr "Pusiau permatomas lipnus lapelis su šviesiu tekstu"
 
 #: qml/configAppearance.qml:52
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A sticky note with a custom color"
-msgstr ""
+msgstr "Tinkintos spalvos lipnus lapelis"
 
 #: qml/configAppearance.qml:79
 #, kde-format
 msgctxt "@title:window"
 msgid "Choose Note Color"
-msgstr ""
+msgstr "Pasirinkite lapelio spalvą"
 
 #: qml/configAppearance.qml:86
 #, kde-format
 msgctxt "@label"
 msgid "Note color:"
-msgstr ""
+msgstr "Lapelio spalva:"
 
 #: qml/configAppearance.qml:120
 #, kde-format
@@ -120,7 +116,7 @@ msgctxt ""
 "@label one letter standing for text, shown on the button of the translucent "
 "sticky note with light text"
 msgid "A"
-msgstr ""
+msgstr "A"
 
 #: qml/configAppearance.qml:156
 #, kde-format
@@ -138,31 +134,31 @@ msgstr "%1tšk."
 #, kde-format
 msgctxt "@label:group radio button group"
 msgid "Text color:"
-msgstr ""
+msgstr "Teksto spalva:"
 
 #: qml/configAppearance.qml:177
 #, kde-format
 msgctxt "@option:radio"
 msgid "Automatically chosen"
-msgstr ""
+msgstr "Parenkama automatiškai"
 
 #: qml/configAppearance.qml:190
 #, kde-format
 msgctxt "@option:radio opens the text color picker"
 msgid "Custom:"
-msgstr ""
+msgstr "Tinkinta:"
 
 #: qml/configAppearance.qml:198
 #, kde-format
 msgctxt "@title:window"
 msgid "Choose Text Color"
-msgstr ""
+msgstr "Pasirinkite teksto spalvą"
 
 #: qml/configAppearance.qml:207
 #, kde-format
 msgctxt "@label"
 msgid "Preview:"
-msgstr ""
+msgstr "Peržiūra:"
 
 #: qml/main.qml:322
 #, kde-format
@@ -321,20 +317,16 @@ msgid "Transparent"
 msgstr "Permatomas"
 
 #: qml/main.qml:714
-#, fuzzy, kde-format
-#| msgctxt "@item:inmenu"
-#| msgid "Transparent"
+#, kde-format
 msgctxt "@item:inmenu"
 msgid "Translucent"
-msgstr "Permatomas"
+msgstr "Pusiau permatomas"
 
 #: qml/main.qml:718
-#, fuzzy, kde-format
-#| msgctxt "@item:inmenu"
-#| msgid "Transparent Light"
+#, kde-format
 msgctxt "@item:inmenu"
 msgid "Translucent Light"
-msgstr "Permatomas, šviesus"
+msgstr "Pusiau permatomas, šviesus"
 
 #~ msgid "Background color"
 #~ msgstr "Fono spalva"

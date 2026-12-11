@@ -351,20 +351,16 @@ msgid "Transparent"
 msgstr "Transparent"
 
 #: qml/main.qml:714
-#, fuzzy, kde-format
-#| msgctxt "@item:inmenu"
-#| msgid "Transparent"
+#, kde-format
 msgctxt "@item:inmenu"
 msgid "Translucent"
-msgstr "Transparent"
+msgstr "Translucide"
 
 #: qml/main.qml:718
-#, fuzzy, kde-format
-#| msgctxt "@item:inmenu"
-#| msgid "Transparent Light"
+#, kde-format
 msgctxt "@item:inmenu"
 msgid "Translucent Light"
-msgstr "Transparent clair"
+msgstr "Translucide clair"
 
 #~ msgid "Background color"
 #~ msgstr "Couleur d'arrière-plan"

@@ -32,7 +32,7 @@ msgstr "Pārslēgt kubu"
 #: kcm/cubeeffectkcm.ui:23
 #, kde-format
 msgid "Cube face displacement:"
-msgstr "Kuba sāna izspiešanās:"
+msgstr "Kuba skaldņu atstatums:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_less)
 #: kcm/cubeeffectkcm.ui:48
@@ -122,14 +122,14 @@ msgid_plural ""
 "At least 3 virtual desktops are required to display the Cube, but only %1 "
 "are present"
 msgstr[0] ""
-"Lai parādītu kubu, ir nepieciešamas vismaz trīs darbvirsmas, bet šobrīd ir "
-"tikai %1"
+"Lai parādītu kubu, ir nepieciešamas vismaz trīs virtuālās darbvirsmas, bet "
+"šobrīd ir tikai %1"
 msgstr[1] ""
-"Lai parādītu kubu, ir nepieciešamas vismaz trīs darbvirsmas, bet šobrīd ir "
-"tikai %1"
+"Lai parādītu kubu, ir nepieciešamas vismaz trīs virtuālās darbvirsmas, bet "
+"šobrīd ir tikai %1"
 msgstr[2] ""
-"Lai parādītu kubu, ir nepieciešamas vismaz trīs darbvirsmas, bet šobrīd ir "
-"tikai %1"
+"Lai parādītu kubu, ir nepieciešamas vismaz trīs virtuālās darbvirsmas, bet "
+"šobrīd ir tikai %1"
 
 #: package/contents/ui/PlaceholderView.qml:32
 #, kde-format

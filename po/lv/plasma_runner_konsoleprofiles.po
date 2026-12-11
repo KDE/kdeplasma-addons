@@ -26,4 +26,4 @@ msgstr "Atrod „Konsole“ profilus, kas atbilst :q:."
 #: konsoleprofiles.cpp:24
 #, kde-format
 msgid "Lists all the Konsole profiles in your account."
-msgstr "Uzskaita konta „Konsole“ profilus"
+msgstr "Uzskaita visus jūsu konta „Konsole“ profilus."

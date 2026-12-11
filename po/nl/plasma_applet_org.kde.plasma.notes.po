@@ -13,14 +13,14 @@ msgstr ""
 "Project-Id-Version: plasma_applet_notes\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 13:53+0000\n"
-"PO-Revision-Date: 2026-12-02 12:43+0100\n"
-"Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
+"PO-Revision-Date: 2026-12-10 16:51+0100\n"
+"Last-Translator: freek <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.04.1\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 #: qml/config.qml:13
@@ -84,20 +84,16 @@ msgid "A transparent sticky note"
 msgstr "Een transparante plaknotitie"
 
 #: qml/configAppearance.qml:50
-#, fuzzy, kde-format
-#| msgctxt "@item text on sticky note color option"
-#| msgid "A transparent sticky note"
+#, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A translucent sticky note"
-msgstr "Een transparante plaknotitie"
+msgstr "Een doorschijnende plaknotitie"
 
 #: qml/configAppearance.qml:51
-#, fuzzy, kde-format
-#| msgctxt "@item text on sticky note color option"
-#| msgid "A transparent sticky note with light text"
+#, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A translucent sticky note with light text"
-msgstr "Een transparante plaknotitie met lichte tekst"
+msgstr "Een doorschijnende plaknotitie met lichte tekst"
 
 #: qml/configAppearance.qml:52
 #, kde-format
@@ -118,11 +114,7 @@ msgid "Note color:"
 msgstr "Notitiekleur:"
 
 #: qml/configAppearance.qml:120
-#, fuzzy, kde-format
-#| msgctxt ""
-#| "@label one letter standing for text, shown on the button of the "
-#| "transparent sticky note with light text"
-#| msgid "A"
+#, kde-format
 msgctxt ""
 "@label one letter standing for text, shown on the button of the translucent "
 "sticky note with light text"
@@ -142,32 +134,28 @@ msgid "%1pt"
 msgstr "%1pt"
 
 #: qml/configAppearance.qml:172
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Note color:"
+#, kde-format
 msgctxt "@label:group radio button group"
 msgid "Text color:"
-msgstr "Notitiekleur:"
+msgstr "Tekstkleur:"
 
 #: qml/configAppearance.qml:177
 #, kde-format
 msgctxt "@option:radio"
 msgid "Automatically chosen"
-msgstr ""
+msgstr "Automatisch gekozen"
 
 #: qml/configAppearance.qml:190
 #, kde-format
 msgctxt "@option:radio opens the text color picker"
 msgid "Custom:"
-msgstr ""
+msgstr "Aangepast:"
 
 #: qml/configAppearance.qml:198
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Choose Note Color"
+#, kde-format
 msgctxt "@title:window"
 msgid "Choose Text Color"
-msgstr "Notitiekleur kiezen"
+msgstr "Tekstkleur kiezen"
 
 #: qml/configAppearance.qml:207
 #, kde-format
@@ -332,20 +320,16 @@ msgid "Transparent"
 msgstr "Transparant"
 
 #: qml/main.qml:714
-#, fuzzy, kde-format
-#| msgctxt "@item:inmenu"
-#| msgid "Transparent"
+#, kde-format
 msgctxt "@item:inmenu"
 msgid "Translucent"
 msgstr "Transparant"
 
 #: qml/main.qml:718
-#, fuzzy, kde-format
-#| msgctxt "@item:inmenu"
-#| msgid "Transparent Light"
+#, kde-format
 msgctxt "@item:inmenu"
 msgid "Translucent Light"
-msgstr "Transparant licht"
+msgstr "Doorschijnende licht"
 
 #~ msgid "Background color"
 #~ msgstr "Achtergrondkleur"

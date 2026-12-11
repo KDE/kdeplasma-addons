@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_weather\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 01:03+0000\n"
+"POT-Creation-Date: 2026-12-11 01:07+0000\n"
 "PO-Revision-Date: 2020-04-25 13:42+0300\n"
 "Last-Translator: Marek Laane <qiilaq69@gmail.com>\n"
 "Language-Team: Estonian <kde-et@lists.linux.ee>\n"
@@ -943,6 +943,12 @@ msgstr ""
 #, kde-format
 msgctxt "@label %1 is a day of the week"
 msgid "Today to %1"
+msgstr ""
+
+#: qml/WeatherPage.qml:109
+#, kde-format
+msgctxt "@label %1 and %2 are days of the week"
+msgid "%1 to %2"
 msgstr ""
 
 #: util.cpp:42

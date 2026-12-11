@@ -33,4 +33,4 @@ msgstr "Mēness fāzes"
 #, kde-format
 msgctxt "@option:check"
 msgid "Astronomical seasons (solstices and equinoxes)"
-msgstr "Astronomiskie gadalaiki (saulgrieži)"
+msgstr "Astronomiskie gadalaiki (saulgrieži un ekvinokcijas)"

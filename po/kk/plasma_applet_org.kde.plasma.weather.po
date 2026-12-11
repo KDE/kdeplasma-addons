@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 01:03+0000\n"
+"POT-Creation-Date: 2026-12-11 01:07+0000\n"
 "PO-Revision-Date: 2010-04-17 07:29+0600\n"
 "Last-Translator: Sairan Kikkarin <sairan@computer.org>\n"
 "Language-Team: Kazakh <kde-i18n-doc@kde.org>\n"
@@ -950,6 +950,12 @@ msgstr ""
 #, kde-format
 msgctxt "@label %1 is a day of the week"
 msgid "Today to %1"
+msgstr ""
+
+#: qml/WeatherPage.qml:109
+#, kde-format
+msgctxt "@label %1 and %2 are days of the week"
+msgid "%1 to %2"
 msgstr ""
 
 #: util.cpp:42

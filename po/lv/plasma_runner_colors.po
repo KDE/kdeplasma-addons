@@ -24,8 +24,8 @@ msgid ""
 "Displays the value of :q: as a color when :q: is a hexadecimal color (e.g. "
 "#FF00FF) or an SVG named color."
 msgstr ""
-"Parādīt :q: vērtību kā krāsu, kad :q: ir heksadecimāla krāsa (piemēram, "
-"#FF00FF) vai SVG nosaukta krāsa."
+"Parāda :q: vērtību kā krāsu, ja :q: ir heksadecimāla krāsa (piemēram, "
+"#FF00FF) vai SVG krāsas nosaukums."
 
 #: colorsrunner.cpp:31
 #, kde-format
@@ -33,7 +33,7 @@ msgid ""
 "Displays the value of :q: as a color when :q: is an RGB color triplet (e.g. "
 "255,255,255)."
 msgstr ""
-"Rādīt :q: vērtību kā krāsu, kad :q: ir RGB krāsu trijotne (piemēram, "
+"Parāda :q: vērtību kā krāsu, ja :q: ir RGB krāsu trijotne (piemēram, "
 "255,255,255)."
 
 #: colorsrunner.cpp:34
@@ -42,7 +42,7 @@ msgid ""
 "Displays the value of :q: as a color with alpha channel when :q: is an RGBA "
 "color quadruplet (e.g. 255,255,255,255)."
 msgstr ""
-"Parāda :q: vērtību kā krāsu ar alfa kanālu, kad :q: ir RGBA krāsu trijotne "
+"Parāda :q: vērtību kā krāsu ar alfa kanālu, ja :q: ir RGBA krāsu četrinieks "
 "(piemēram, 255,255,255,255)."
 
 #: colorsrunner.cpp:139

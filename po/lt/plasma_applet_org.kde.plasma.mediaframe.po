@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kdeplasma-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-18 01:12+0000\n"
-"PO-Revision-Date: 2026-11-12 17:42+0200\n"
+"PO-Revision-Date: 2026-12-11 01:19+0200\n"
 "Last-Translator: Moo\n"
 "Language-Team: lt\n"
 "Language: lt\n"
@@ -62,12 +62,10 @@ msgid "Randomize order"
 msgstr "Rodyti atsitiktine tvarka"
 
 #: qml/ConfigBehavior.qml:95
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Pause slideshow when cursor is over image"
+#, kde-format
 msgctxt "@option:check"
 msgid "Pause slideshow when hovered"
-msgstr "Užvedus pelės žymeklį ant paveikslo, pristabdyti skaidrių rodymą"
+msgstr "Užvedus pelę pristabdyti skaidrių rodymą"
 
 #: qml/ConfigBehavior.qml:101
 #, kde-format
@@ -165,15 +163,13 @@ msgstr "Paveikslas nebus transformuojamas"
 #, kde-format
 msgctxt "@option:check prefix completes … Open in external application"
 msgid "When clicking image:"
-msgstr ""
+msgstr "Spustelėjant paveikslą:"
 
 #: qml/ConfigBehavior.qml:153
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Click on image to open in external application"
+#, kde-format
 msgctxt "@option:check"
 msgid "Open in external application"
-msgstr "Spustelėjus ant paveikslo, atverti jį naudojant išorinę programą"
+msgstr "Atverti išorinėje programoje"
 
 #: qml/ConfigMedia.qml:26
 #, kde-format

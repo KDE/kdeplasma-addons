@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_weather\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 01:03+0000\n"
-"PO-Revision-Date: 2026-11-12 17:46+0200\n"
+"POT-Creation-Date: 2026-12-11 01:07+0000\n"
+"PO-Revision-Date: 2026-12-11 01:22+0200\n"
 "Last-Translator: Moo <<>>\n"
 "Language-Team: Lithuanian <kde-i18n-lt@kde.org>\n"
 "Language: lt\n"
@@ -773,23 +773,17 @@ msgid "Unable to load weather forecast"
 msgstr "Nepavyko įkelti orų prognozės"
 
 #: qml/FullRepresentation.qml:106
-#, fuzzy, kde-kuit-format
-#| msgctxt "@info:usagetip"
-#| msgid ""
-#| "There may be a technical issue with the weather provider. If the issue "
-#| "persists for longer than a day, <link url='https://bugs.kde.org/enter_bug."
-#| "cgi?product=plasmashell&component=Weather%20widget'>submit a bug report</"
-#| "link>."
+#, kde-kuit-format
 msgctxt "@info:usagetip"
 msgid ""
 "There may be a technical issue with the weather provider. If the issue "
 "persists for longer than a day, <link url='https://bugs.kde.org/enter_bug."
 "cgi?product=plasmashell&component=Weather widget'>submit a bug report</link>."
 msgstr ""
-"Gali būti techninių problemų susijusių su orų informacijos teikėju. Jei "
-"problema išlieka ilgiau nei vieną dieną, <link url='https://bugs.kde.org/"
-"enter_bug.cgi?product=plasmashell&component=Weather%20widget'>pateikite "
-"pranešimą apie klaidą</link>."
+"Gali būti, jog yra techninių problemų, susijusių su orų informacijos "
+"teikėju. Jei problema išlieka ilgiau nei vieną dieną, <link url='https://"
+"bugs.kde.org/enter_bug.cgi?product=plasmashell&component=Weather "
+"widget'>pateikite pranešimą apie klaidą</link>."
 
 #: qml/LocationHeader.qml:48
 #, kde-format
@@ -920,6 +914,12 @@ msgstr "Nuo šiandien iki rytojaus"
 msgctxt "@label %1 is a day of the week"
 msgid "Today to %1"
 msgstr "Nuo šiandien iki %1"
+
+#: qml/WeatherPage.qml:109
+#, kde-format
+msgctxt "@label %1 and %2 are days of the week"
+msgid "%1 to %2"
+msgstr ""
 
 #: util.cpp:42
 #, kde-format

@@ -35,7 +35,7 @@ msgstr "%1:q:"
 #: spellcheck.cpp:90
 #, kde-format
 msgid "Checks the spelling of :q:."
-msgstr "Pārbauda :q: pareizrakstību"
+msgstr "Pārbauda :q: pareizrakstību."
 
 #: spellcheck.cpp:211
 #, kde-format
@@ -54,7 +54,9 @@ msgctxt "@info"
 msgid ""
 "No dictionary found. Please install <resource>hunspell</resource> package "
 "using your package manager"
-msgstr "Nav atrasta vārdnīca. Instalējiet <resource>hunspell</resource>"
+msgstr ""
+"Nav atrasta vārdnīca. Ar pakotņu pārvaldnieku instalējiet pakotni "
+"<resource>hunspell</resource>"
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox)
 #: spellcheck_config.ui:17

@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: plasma_applet_org.kde.plasma.notes\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 13:53+0000\n"
-"PO-Revision-Date: 2026-12-02 11:16+0100\n"
+"PO-Revision-Date: 2026-12-10 01:37+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -82,20 +82,16 @@ msgid "A transparent sticky note"
 msgstr "Una nota adhesiva transparente"
 
 #: qml/configAppearance.qml:50
-#, fuzzy, kde-format
-#| msgctxt "@item text on sticky note color option"
-#| msgid "A transparent sticky note"
+#, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A translucent sticky note"
-msgstr "Una nota adhesiva transparente"
+msgstr "Una nota adhesiva traslúcida"
 
 #: qml/configAppearance.qml:51
-#, fuzzy, kde-format
-#| msgctxt "@item text on sticky note color option"
-#| msgid "A transparent sticky note with light text"
+#, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A translucent sticky note with light text"
-msgstr "Una nota adhesiva transparente con texto claro"
+msgstr "Una nota adhesiva traslúcida con texto claro"
 
 #: qml/configAppearance.qml:52
 #, kde-format
@@ -116,11 +112,7 @@ msgid "Note color:"
 msgstr "Color de la nota:"
 
 #: qml/configAppearance.qml:120
-#, fuzzy, kde-format
-#| msgctxt ""
-#| "@label one letter standing for text, shown on the button of the "
-#| "transparent sticky note with light text"
-#| msgid "A"
+#, kde-format
 msgctxt ""
 "@label one letter standing for text, shown on the button of the translucent "
 "sticky note with light text"
@@ -140,32 +132,28 @@ msgid "%1pt"
 msgstr "%1 pt"
 
 #: qml/configAppearance.qml:172
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Note color:"
+#, kde-format
 msgctxt "@label:group radio button group"
 msgid "Text color:"
-msgstr "Color de la nota:"
+msgstr "Color de texto:"
 
 #: qml/configAppearance.qml:177
 #, kde-format
 msgctxt "@option:radio"
 msgid "Automatically chosen"
-msgstr ""
+msgstr "Elegido automáticamente"
 
 #: qml/configAppearance.qml:190
 #, kde-format
 msgctxt "@option:radio opens the text color picker"
 msgid "Custom:"
-msgstr ""
+msgstr "Personalizado:"
 
 #: qml/configAppearance.qml:198
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Choose Note Color"
+#, kde-format
 msgctxt "@title:window"
 msgid "Choose Text Color"
-msgstr "Escoja el color de la nota"
+msgstr "Escoja el color del texto"
 
 #: qml/configAppearance.qml:207
 #, kde-format
@@ -330,17 +318,13 @@ msgid "Transparent"
 msgstr "Transparente"
 
 #: qml/main.qml:714
-#, fuzzy, kde-format
-#| msgctxt "@item:inmenu"
-#| msgid "Transparent"
+#, kde-format
 msgctxt "@item:inmenu"
 msgid "Translucent"
-msgstr "Transparente"
+msgstr "Traslúcida"
 
 #: qml/main.qml:718
-#, fuzzy, kde-format
-#| msgctxt "@item:inmenu"
-#| msgid "Transparent Light"
+#, kde-format
 msgctxt "@item:inmenu"
 msgid "Translucent Light"
-msgstr "Transparente claro"
+msgstr "Traslúcida claro"

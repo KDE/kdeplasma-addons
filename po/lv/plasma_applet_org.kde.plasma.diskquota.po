@@ -26,12 +26,12 @@ msgstr "Diska kvota"
 #: DiskQuota.cpp:45
 #, kde-format
 msgid "Please install 'quota'"
-msgstr "Lūdzu, instalējiet „quote“"
+msgstr "Lūdzu, instalējiet „quota“"
 
 #: DiskQuota.cpp:167
 #, kde-format
 msgid "Running quota failed"
-msgstr "Neizdevās palaist kvotu"
+msgstr "Neizdevās palaist „quota“"
 
 #: DiskQuota.cpp:227
 #, kde-format
