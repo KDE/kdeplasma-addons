@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasma_applet_org.kde.plasma.notes\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 13:53+0000\n"
-"PO-Revision-Date: 2026-11-14 16:15+0100\n"
+"PO-Revision-Date: 2026-12-11 18:18+0100\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
 "Language: sr@ijekavianlatin\n"
@@ -91,18 +91,14 @@ msgstr "prozirna ljepljiva bilješka"
 
 # >> @item
 #: qml/configAppearance.qml:50
-#, fuzzy, kde-format
-#| msgctxt "@item text on sticky note color option"
-#| msgid "A transparent sticky note"
+#, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A translucent sticky note"
 msgstr "prozirna ljepljiva bilješka"
 
 # >> @item
 #: qml/configAppearance.qml:51
-#, fuzzy, kde-format
-#| msgctxt "@item text on sticky note color option"
-#| msgid "A transparent sticky note with light text"
+#, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A translucent sticky note with light text"
 msgstr "prozirna ljepljiva bilješka sa svijetlim tekstom"
@@ -111,19 +107,19 @@ msgstr "prozirna ljepljiva bilješka sa svijetlim tekstom"
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A sticky note with a custom color"
-msgstr ""
+msgstr "ljepljiva bilješka posebne boje"
 
 #: qml/configAppearance.qml:79
 #, kde-format
 msgctxt "@title:window"
 msgid "Choose Note Color"
-msgstr ""
+msgstr "Izbor boje bilješke"
 
 #: qml/configAppearance.qml:86
 #, kde-format
 msgctxt "@label"
 msgid "Note color:"
-msgstr ""
+msgstr "Boja bilješke:"
 
 #: qml/configAppearance.qml:120
 #, kde-format
@@ -131,7 +127,7 @@ msgctxt ""
 "@label one letter standing for text, shown on the button of the translucent "
 "sticky note with light text"
 msgid "A"
-msgstr ""
+msgstr "A"
 
 #: qml/configAppearance.qml:156
 #, kde-format
@@ -149,31 +145,31 @@ msgstr "%1 pt"
 #, kde-format
 msgctxt "@label:group radio button group"
 msgid "Text color:"
-msgstr ""
+msgstr "Boja teksta:"
 
 #: qml/configAppearance.qml:177
 #, kde-format
 msgctxt "@option:radio"
 msgid "Automatically chosen"
-msgstr ""
+msgstr "Automatski izabrana"
 
 #: qml/configAppearance.qml:190
 #, kde-format
 msgctxt "@option:radio opens the text color picker"
 msgid "Custom:"
-msgstr ""
+msgstr "Posebna:"
 
 #: qml/configAppearance.qml:198
 #, kde-format
 msgctxt "@title:window"
 msgid "Choose Text Color"
-msgstr ""
+msgstr "Izbor boje teksta"
 
 #: qml/configAppearance.qml:207
 #, kde-format
 msgctxt "@label"
 msgid "Preview:"
-msgstr ""
+msgstr "Pregled:"
 
 #: qml/main.qml:322
 #, kde-format
@@ -333,17 +329,13 @@ msgid "Transparent"
 msgstr "prozirna"
 
 #: qml/main.qml:714
-#, fuzzy, kde-format
-#| msgctxt "@item:inmenu"
-#| msgid "Transparent"
+#, kde-format
 msgctxt "@item:inmenu"
 msgid "Translucent"
 msgstr "prozirna"
 
 #: qml/main.qml:718
-#, fuzzy, kde-format
-#| msgctxt "@item:inmenu"
-#| msgid "Transparent Light"
+#, kde-format
 msgctxt "@item:inmenu"
 msgid "Translucent Light"
-msgstr "prozirna svijetla"
+msgstr "prozirna sa svijetlim tekstom"
