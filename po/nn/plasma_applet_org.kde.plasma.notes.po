@@ -322,17 +322,13 @@ msgid "Transparent"
 msgstr "Gjennomsiktig"
 
 #: qml/main.qml:714
-#, fuzzy, kde-format
-#| msgctxt "@item:inmenu"
-#| msgid "Transparent"
+#, kde-format
 msgctxt "@item:inmenu"
 msgid "Translucent"
 msgstr "Gjennomsiktig"
 
 #: qml/main.qml:718
-#, fuzzy, kde-format
-#| msgctxt "@item:inmenu"
-#| msgid "Transparent Light"
+#, kde-format
 msgctxt "@item:inmenu"
 msgid "Translucent Light"
 msgstr "Gjennomsiktig lys"

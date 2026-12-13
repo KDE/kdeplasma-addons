@@ -903,7 +903,7 @@ msgstr "今天到 %1"
 #, kde-format
 msgctxt "@label %1 and %2 are days of the week"
 msgid "%1 to %2"
-msgstr ""
+msgstr "%1 至 %2"
 
 #: util.cpp:42
 #, kde-format

@@ -81,41 +81,34 @@ msgid "A transparent sticky note"
 msgstr "Priesvitná nálepka"
 
 #: qml/configAppearance.qml:50
-#, fuzzy, kde-format
-#| msgctxt "@item text on sticky note color option"
-#| msgid "A transparent sticky note"
+#, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A translucent sticky note"
 msgstr "Priesvitná nálepka"
 
 #: qml/configAppearance.qml:51
-#, fuzzy, kde-format
-#| msgctxt "@item text on sticky note color option"
-#| msgid "A transparent sticky note with light text"
+#, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A translucent sticky note with light text"
 msgstr "Priesvitná nálepka so svetlým textom"
 
 #: qml/configAppearance.qml:52
-#, fuzzy, kde-format
-#| msgid "Use custom color:"
+#, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A sticky note with a custom color"
-msgstr "Použiť vlastnú farbu:"
+msgstr "Nálepka s vlastnou farbou"
 
 #: qml/configAppearance.qml:79
-#, fuzzy, kde-format
-#| msgid "Notes Color"
+#, kde-format
 msgctxt "@title:window"
 msgid "Choose Note Color"
-msgstr "Farba poznámok"
+msgstr "Vybrať farbu poznámky"
 
 #: qml/configAppearance.qml:86
-#, fuzzy, kde-format
-#| msgid "Notes color:"
+#, kde-format
 msgctxt "@label"
 msgid "Note color:"
-msgstr "Farba poznámok:"
+msgstr "Farba poznámky:"
 
 #: qml/configAppearance.qml:120
 #, kde-format
@@ -123,7 +116,7 @@ msgctxt ""
 "@label one letter standing for text, shown on the button of the translucent "
 "sticky note with light text"
 msgid "A"
-msgstr ""
+msgstr "A"
 
 #: qml/configAppearance.qml:156
 #, kde-format
@@ -138,36 +131,34 @@ msgid "%1pt"
 msgstr "%1pt"
 
 #: qml/configAppearance.qml:172
-#, fuzzy, kde-format
-#| msgid "Notes color:"
+#, kde-format
 msgctxt "@label:group radio button group"
 msgid "Text color:"
-msgstr "Farba poznámok:"
+msgstr "Farba textu:"
 
 #: qml/configAppearance.qml:177
 #, kde-format
 msgctxt "@option:radio"
 msgid "Automatically chosen"
-msgstr ""
+msgstr "Vybrané automaticky"
 
 #: qml/configAppearance.qml:190
 #, kde-format
 msgctxt "@option:radio opens the text color picker"
 msgid "Custom:"
-msgstr ""
+msgstr "Vlastné:"
 
 #: qml/configAppearance.qml:198
-#, fuzzy, kde-format
-#| msgid "Notes Color"
+#, kde-format
 msgctxt "@title:window"
 msgid "Choose Text Color"
-msgstr "Farba poznámok"
+msgstr "Vybrať farbu textu"
 
 #: qml/configAppearance.qml:207
 #, kde-format
 msgctxt "@label"
 msgid "Preview:"
-msgstr ""
+msgstr "Náhľad:"
 
 #: qml/main.qml:322
 #, kde-format
@@ -326,17 +317,13 @@ msgid "Transparent"
 msgstr "Priesvitná"
 
 #: qml/main.qml:714
-#, fuzzy, kde-format
-#| msgctxt "@item:inmenu"
-#| msgid "Transparent"
+#, kde-format
 msgctxt "@item:inmenu"
 msgid "Translucent"
-msgstr "Priesvitná"
+msgstr "Priesvitný"
 
 #: qml/main.qml:718
-#, fuzzy, kde-format
-#| msgctxt "@item:inmenu"
-#| msgid "Transparent Light"
+#, kde-format
 msgctxt "@item:inmenu"
 msgid "Translucent Light"
 msgstr "Priesvitná svetlá"

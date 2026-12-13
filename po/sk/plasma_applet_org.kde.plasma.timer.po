@@ -127,12 +127,10 @@ msgid "Always show"
 msgstr "Vždy zobraziť"
 
 #: configGeneral.qml:92
-#, fuzzy, kde-format
-#| msgctxt "item:inlistbox completes Remaining Time…"
-#| msgid "Show on large widgets and popups"
+#, kde-format
 msgctxt "item:inlistbox completes Remaining Time…"
 msgid "Show only in popups"
-msgstr "Zobraziť na veľkých widgetoch a vo vyskakovacích oknách"
+msgstr "Zobraziť len vo vyskakovacích oknách"
 
 #: configGeneral.qml:99
 #, kde-format

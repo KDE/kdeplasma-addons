@@ -77,20 +77,16 @@ msgid "A transparent sticky note"
 msgstr "Şaffof yopişqoq qoğoz"
 
 #: qml/configAppearance.qml:50
-#, fuzzy, kde-format
-#| msgctxt "@item text on sticky note color option"
-#| msgid "A transparent sticky note"
+#, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A translucent sticky note"
-msgstr "Şaffof yopişqoq qoğoz"
+msgstr "Şaffof yopişqoq eslatma"
 
 #: qml/configAppearance.qml:51
-#, fuzzy, kde-format
-#| msgctxt "@item text on sticky note color option"
-#| msgid "A transparent sticky note with light text"
+#, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A translucent sticky note with light text"
-msgstr "Oç matnli şaffof yopişqoq qoğoz"
+msgstr "Oç matnli şaffof yopişqoq eslatma"
 
 #: qml/configAppearance.qml:52
 #, kde-format
@@ -111,11 +107,7 @@ msgid "Note color:"
 msgstr "Eslatma rangi:"
 
 #: qml/configAppearance.qml:120
-#, fuzzy, kde-format
-#| msgctxt ""
-#| "@label one letter standing for text, shown on the button of the "
-#| "transparent sticky note with light text"
-#| msgid "A"
+#, kde-format
 msgctxt ""
 "@label one letter standing for text, shown on the button of the translucent "
 "sticky note with light text"
@@ -135,32 +127,28 @@ msgid "%1pt"
 msgstr "%1pt"
 
 #: qml/configAppearance.qml:172
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Note color:"
+#, kde-format
 msgctxt "@label:group radio button group"
 msgid "Text color:"
-msgstr "Eslatma rangi:"
+msgstr "Matn rangi:"
 
 #: qml/configAppearance.qml:177
 #, kde-format
 msgctxt "@option:radio"
 msgid "Automatically chosen"
-msgstr ""
+msgstr "Avtomatik tanlangan"
 
 #: qml/configAppearance.qml:190
 #, kde-format
 msgctxt "@option:radio opens the text color picker"
 msgid "Custom:"
-msgstr ""
+msgstr "Boşqa:"
 
 #: qml/configAppearance.qml:198
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Choose Note Color"
+#, kde-format
 msgctxt "@title:window"
 msgid "Choose Text Color"
-msgstr "Eslatma rangini tanlaş"
+msgstr "Matn rangini tanlaş"
 
 #: qml/configAppearance.qml:207
 #, kde-format
@@ -325,17 +313,13 @@ msgid "Transparent"
 msgstr "Şaffof"
 
 #: qml/main.qml:714
-#, fuzzy, kde-format
-#| msgctxt "@item:inmenu"
-#| msgid "Transparent"
+#, kde-format
 msgctxt "@item:inmenu"
 msgid "Translucent"
 msgstr "Şaffof"
 
 #: qml/main.qml:718
-#, fuzzy, kde-format
-#| msgctxt "@item:inmenu"
-#| msgid "Transparent Light"
+#, kde-format
 msgctxt "@item:inmenu"
 msgid "Translucent Light"
-msgstr "Şaffof oç rangli"
+msgstr "Şaffof oç"

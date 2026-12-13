@@ -910,7 +910,7 @@ msgstr "Bugundan %1 gaça"
 #, kde-format
 msgctxt "@label %1 and %2 are days of the week"
 msgid "%1 to %2"
-msgstr ""
+msgstr "%1 dan %2 gaça"
 
 #: util.cpp:42
 #, kde-format
