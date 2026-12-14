@@ -42,7 +42,6 @@ class PLASMAWEATHERDATA_EXPORT Forecast
 
     Q_PROPERTY(Warnings *warnings READ warnings CONSTANT)
     Q_PROPERTY(FutureDays *futureDays READ futureDays CONSTANT)
-    Q_PROPERTY(FutureDaysPoints *futureDaysPoints READ futureDaysPoints CONSTANT)
     Q_PROPERTY(FutureHours *futureHours READ futureHours CONSTANT)
     Q_PROPERTY(FutureHoursPoints *futureHoursPoints READ futureHoursPoints CONSTANT)
 
@@ -57,7 +56,6 @@ public:
     QVariant lastDay() const;
     QVariant lastObservation() const;
     FutureDays *futureDays() const;
-    FutureDaysPoints *futureDaysPoints() const;
     FutureHours *futureHours() const;
     FutureHoursPoints *futureHoursPoints() const;
     Warnings *warnings() const;
@@ -81,7 +79,6 @@ private:
     std::optional<LastDay> m_lastDay;
     std::optional<LastObservation> m_lastObservation;
     std::shared_ptr<FutureDays> m_futureDays;
-    std::shared_ptr<FutureDaysPoints> m_futureDaysPoints;
     std::shared_ptr<FutureHours> m_futureHours;
     std::shared_ptr<FutureHoursPoints> m_futureHoursPoints;
     std::shared_ptr<Warnings> m_warnings;

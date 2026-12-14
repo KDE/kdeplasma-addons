@@ -31,7 +31,6 @@ PlasmaExtras.Representation {
     property var futureHours: null
     property var futureHoursPoints: null
     property var futureDays: null
-    property var futureDaysPoints: null
     property var warnings: null
     property var lastObservation: null
     property var metaData: null
@@ -142,7 +141,6 @@ PlasmaExtras.Representation {
             futureHours: root.futureHours
             futureHoursPoints: root.futureHoursPoints
             futureDays: root.futureDays
-            futureDaysPoints: root.futureDaysPoints
             warnings: root.warnings
             lastObservation: root.lastObservation
             metaData: root.metaData
