@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: plasma_applet_weather\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-11 01:07+0000\n"
-"PO-Revision-Date: 2026-11-19 03:32+0100\n"
+"PO-Revision-Date: 2026-12-13 22:50+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: i18n.dat:1
 #, kde-format
@@ -917,7 +917,7 @@ msgstr "Od dneška do %1"
 #, kde-format
 msgctxt "@label %1 and %2 are days of the week"
 msgid "%1 to %2"
-msgstr ""
+msgstr "%1 pro %2"
 
 #: util.cpp:42
 #, kde-format
