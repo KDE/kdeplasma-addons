@@ -27,7 +27,6 @@ Kirigami.ScrollablePage {
 
     property var station: null
     property var futureHours: null
-    property var futureHoursPoints: null
     property var futureDays: null
     property var warnings: null
     property var lastObservation: null
@@ -46,7 +45,7 @@ Kirigami.ScrollablePage {
     rightPadding: Kirigami.Units.smallSpacing
     leftPadding: Kirigami.Units.smallSpacing
 
-    readonly property bool hasHourlyForecast: !!futureHours && futureHours.hoursNumber > 0 && !!futureHoursPoints
+    readonly property bool hasHourlyForecast: !!futureHours && futureHours.totalHours > 0
 
     readonly property bool hasDayForecast: !!futureDays && futureDays.daysNumber > 0
 
@@ -98,7 +97,7 @@ Kirigami.ScrollablePage {
 
                     visible: root.hasHourlyForecast
 
-                    futureHoursPoints: root.futureHoursPoints
+                    futureHours: root.futureHours
                     metaData: root.metaData
 
                     invalidUnit: root.invalidUnit
