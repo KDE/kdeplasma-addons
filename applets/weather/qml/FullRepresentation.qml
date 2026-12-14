@@ -29,7 +29,6 @@ PlasmaExtras.Representation {
 
     property var station: null
     property var futureHours: null
-    property var futureHoursPoints: null
     property var futureDays: null
     property var warnings: null
     property var lastObservation: null
@@ -116,7 +115,7 @@ PlasmaExtras.Representation {
 
         anchors.fill: parent
 
-        visible: root.status === ForecastControl.Normal && ((!!root.futureDays && root.futureDays.daysNumber > 0) || (!!root.futureHours && root.futureHours.hoursNumber > 0))
+        visible: root.status === ForecastControl.Normal && ((!!root.futureDays && root.futureDays.daysNumber > 0) || (!!root.futureHours && root.futureHours.totalHours > 0))
 
         initialPage: weatherPage
 
@@ -139,7 +138,6 @@ PlasmaExtras.Representation {
 
             station: root.station
             futureHours: root.futureHours
-            futureHoursPoints: root.futureHoursPoints
             futureDays: root.futureDays
             warnings: root.warnings
             lastObservation: root.lastObservation

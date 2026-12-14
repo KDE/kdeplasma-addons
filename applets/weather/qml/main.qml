@@ -193,7 +193,6 @@ PlasmoidItem {
 
         station: forecastControl.forecast?.station
         futureHours: forecastControl.forecast?.futureHours
-        futureHoursPoints: forecastControl.forecast?.futureHoursPoints
         futureDays: forecastControl.forecast?.futureDays
         warnings: forecastControl.forecast?.warnings
         lastObservation: forecastControl.forecast?.lastObservation

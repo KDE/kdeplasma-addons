@@ -6,47 +6,51 @@
 
 #include "futurehours.h"
 
-FutureHoursPoints::FutureHoursPoints(const std::shared_ptr<FutureHours> &futureHours, QObject *parent)
+FutureHours::FutureHours(QObject *parent)
     : QAbstractTableModel(parent)
-    , m_minTemp(0)
-    , m_maxTemp(0)
-    , m_futureHours(futureHours)
-{
-    if (!m_futureHours->rowCount()) {
-        return;
-    }
-
-    qreal minTemp = std::numeric_limits<qreal>::max();
-    qreal maxTemp = std::numeric_limits<qreal>::lowest();
-    qreal minPrecipitation = std::numeric_limits<qreal>::max();
-    qreal maxPrecipitation = std::numeric_limits<qreal>::lowest();
-    for (int hourIndex = 0; hourIndex < m_futureHours->rowCount(); ++hourIndex) {
-        QVariant TempVariant = m_futureHours->data(m_futureHours->index(hourIndex), FutureHours::Temperature);
-
-        if (TempVariant.canConvert<qreal>()) {
-            minTemp = std::min(TempVariant.toReal(), minTemp);
-            maxTemp = std::max(TempVariant.toReal(), maxTemp);
-        }
-
-        QVariant precipitationVariant = m_futureHours->data(m_futureHours->index(hourIndex), FutureHours::Precipitation);
-
-        if (precipitationVariant.canConvert<qreal>()) {
-            minPrecipitation = std::min(precipitationVariant.toReal(), minPrecipitation);
-            maxPrecipitation = std::max(precipitationVariant.toReal(), maxPrecipitation);
-        }
-    }
-
-    m_maxTemp = maxTemp;
-    m_minTemp = minTemp;
-    m_maxPrecipitation = maxPrecipitation;
-    m_minPrecipitation = minPrecipitation;
-}
-
-FutureHoursPoints::~FutureHoursPoints()
+    , m_hasProbability(false)
+    , m_hasPrecipitation(false)
+    , m_minTemp(std::numeric_limits<qreal>::max())
+    , m_maxTemp(std::numeric_limits<qreal>::lowest())
+    , m_minPrecipitation(std::numeric_limits<qreal>::max())
+    , m_maxPrecipitation(std::numeric_limits<qreal>::lowest())
 {
 }
 
-int FutureHoursPoints::rowCount(const QModelIndex &parent) const
+FutureHours::~FutureHours()
+{
+}
+
+void FutureHours::addHour(const FutureHourForecast &forecast)
+{
+    if ((forecast.conditionProbability().has_value()) && !qIsNaN(forecast.conditionProbability().value())) {
+        m_hasProbability = true;
+    }
+
+    if (forecast.temperature().has_value() && !qIsNaN(forecast.temperature().value())) {
+        m_minTemp = std::min(forecast.temperature().value(), m_minTemp);
+        m_maxTemp = std::max(forecast.temperature().value(), m_maxTemp);
+    }
+
+    if (forecast.precipitation().has_value() && !qIsNaN(forecast.precipitation().value())) {
+        m_hasPrecipitation = true;
+        m_minPrecipitation = std::min(forecast.precipitation().value(), m_minPrecipitation);
+        m_maxPrecipitation = std::max(forecast.precipitation().value(), m_maxPrecipitation);
+    }
+
+    beginInsertColumns(QModelIndex(), m_allHours.size(), m_allHours.size());
+    m_allHours.append(forecast);
+    endInsertColumns();
+}
+
+void FutureHours::addHours(const QList<FutureHourForecast> &forecasts)
+{
+    for (const auto &forecast : forecasts) {
+        addHour(forecast);
+    }
+}
+
+int FutureHours::rowCount(const QModelIndex &parent) const
 {
     if (parent.isValid()) {
         return 0;
@@ -55,18 +59,22 @@ int FutureHoursPoints::rowCount(const QModelIndex &parent) const
     return EndRow;
 }
 
-int FutureHoursPoints::columnCount(const QModelIndex &parent) const
+int FutureHours::columnCount(const QModelIndex &parent) const
 {
     if (parent.isValid()) {
         return 0;
     }
 
-    return m_futureHours->rowCount();
+    return m_allHours.count();
 }
 
-QVariant FutureHoursPoints::data(const QModelIndex &index, int role) const
+QVariant FutureHours::data(const QModelIndex &index, int role) const
 {
     if (!index.isValid()) {
+        return {};
+    }
+
+    if (index.column() >= m_allHours.count()) {
         return {};
     }
 
@@ -74,51 +82,69 @@ QVariant FutureHoursPoints::data(const QModelIndex &index, int role) const
         return {};
     }
 
-    auto futureHoursIndex = m_futureHours->index(index.column());
+    auto futureHour = m_allHours.at(index.column());
 
     if (index.row() == Timestamp) {
-        return m_futureHours->data(futureHoursIndex, FutureHours::Timestamp).toDateTime();
+        return futureHour.timestamp();
     } else if (index.row() == Temperature) {
-        auto generalTempVariant = m_futureHours->data(futureHoursIndex, FutureHours::Temperature);
-        if (generalTempVariant.canConvert<qreal>()) {
-            return normalize(generalTempVariant.toReal(), m_minTemp, m_maxTemp);
+        if (futureHour.temperature().has_value()) {
+            return normalize(futureHour.temperature().value(), m_minTemp, m_maxTemp);
         }
     } else if (index.row() == Precipitation) {
-        const auto precipitationVariant = m_futureHours->data(futureHoursIndex, FutureHours::Precipitation);
-        if (precipitationVariant.canConvert<qreal>()) {
-            return normalize(precipitationVariant.toReal(), m_minPrecipitation, m_maxPrecipitation);
+        if (futureHour.precipitation().has_value()) {
+            return normalize(futureHour.precipitation().value(), m_minPrecipitation, m_maxPrecipitation);
         }
     } else if (index.row() == ConditionProbability) {
-        return m_futureHours->data(futureHoursIndex, FutureHours::ConditionProbability);
+        if (futureHour.conditionProbability().has_value()) {
+            return futureHour.conditionProbability().value();
+        }
     }
     return {};
 }
 
-QVariant FutureHoursPoints::displayTemperature(int dayIndex, RowsData row) const
+QVariant FutureHours::displayTemperature(int dayIndex) const
 {
-    auto futureHoursIndex = m_futureHours->index(dayIndex);
-
-    switch (row) {
-    case Temperature:
-        return m_futureHours->data(futureHoursIndex, FutureHours::Temperature);
-    default:
+    if (dayIndex < 0 || dayIndex >= m_allHours.count()) {
         return {};
     }
+
+    auto futureHour = m_allHours.at(dayIndex);
+
+    if (futureHour.temperature().has_value()) {
+        return futureHour.temperature().value();
+    }
+    return {};
 }
 
-QVariant FutureHoursPoints::displayPrecipitation(int dayIndex) const
+QVariant FutureHours::displayPrecipitation(int dayIndex) const
 {
-    auto futureHoursIndex = m_futureHours->index(dayIndex);
-    return m_futureHours->data(futureHoursIndex, FutureHours::Precipitation);
+    if (dayIndex < 0 || dayIndex >= m_allHours.count()) {
+        return {};
+    }
+
+    auto futureHour = m_allHours.at(dayIndex);
+
+    if (futureHour.precipitation().has_value()) {
+        return futureHour.precipitation().value();
+    }
+    return {};
 }
 
-QVariant FutureHoursPoints::displayConditionProbability(int dayIndex) const
+QVariant FutureHours::displayConditionProbability(int dayIndex) const
 {
-    auto futureHoursIndex = m_futureHours->index(dayIndex);
-    return m_futureHours->data(futureHoursIndex, FutureHours::ConditionProbability);
+    if (dayIndex < 0 || dayIndex >= m_allHours.count()) {
+        return {};
+    }
+
+    auto futureHour = m_allHours.at(dayIndex);
+
+    if (futureHour.conditionProbability().has_value()) {
+        return futureHour.conditionProbability().value();
+    }
+    return {};
 }
 
-qreal FutureHoursPoints::normalize(qreal value, qreal min, qreal max) const
+qreal FutureHours::normalize(qreal value, qreal min, qreal max) const
 {
     const qreal range = max - min;
     if (qFuzzyIsNull(range)) {
@@ -127,38 +153,34 @@ qreal FutureHoursPoints::normalize(qreal value, qreal min, qreal max) const
     return (value - min) / range * 100.0;
 }
 
-bool FutureHoursPoints::hasPrecipitation() const
+bool FutureHours::hasPrecipitation() const
 {
-    return m_futureHours->hasPrecipitation();
+    return m_hasPrecipitation;
 }
 
-bool FutureHoursPoints::hasProbability() const
+bool FutureHours::hasProbability() const
 {
-    return m_futureHours->hasProbability();
+    return m_hasProbability;
 }
 
-int FutureHoursPoints::totalHours() const
+int FutureHours::totalHours() const
 {
-    return m_futureHours->rowCount();
+    return m_allHours.count();
 }
 
-int FutureHoursPoints::totalDays() const
+int FutureHours::totalDays() const
 {
-    const int count = m_futureHours->rowCount();
-    if (count == 0) {
+    if (m_allHours.isEmpty()) {
         return 0;
     }
 
-    const QDateTime firstTimestamp = m_futureHours->data(m_futureHours->index(0), FutureHours::Timestamp).toDateTime();
-    if (!firstTimestamp.isValid()) {
-        return 0;
-    }
+    const QDateTime firstTimestamp = m_allHours.at(0).timestamp();
 
     int days = 1;
     QDate currentDay = firstTimestamp.date();
 
-    for (int hourPosition = 1; hourPosition < count; ++hourPosition) {
-        const QDateTime timestamp = m_futureHours->data(m_futureHours->index(hourPosition), FutureHours::Timestamp).toDateTime();
+    for (int hourPosition = 1; hourPosition < m_allHours.count(); ++hourPosition) {
+        const QDateTime timestamp = m_allHours.at(hourPosition).timestamp();
         if (!timestamp.isValid()) {
             break;
         }
@@ -173,246 +195,56 @@ int FutureHoursPoints::totalDays() const
     return days;
 }
 
-QDateTime FutureHoursPoints::minDate() const
+QDateTime FutureHours::minDate() const
 {
-    QVariant date = m_futureHours->data(m_futureHours->index(0), FutureHours::Timestamp);
-    if (date.canConvert<QDateTime>()) {
-        return date.toDateTime();
+    if (m_allHours.isEmpty()) {
+        return {};
     }
-    return {};
+
+    return m_allHours.at(0).timestamp();
 }
 
-QDateTime FutureHoursPoints::maxDate() const
+QDateTime FutureHours::maxDate() const
 {
-    QVariant date = m_futureHours->data(m_futureHours->index(m_futureHours->rowCount() - 1), FutureHours::Timestamp);
-    if (date.canConvert<QDateTime>()) {
-        return date.toDateTime();
+    if (m_allHours.isEmpty()) {
+        return {};
     }
-    return {};
+
+    return m_allHours.at(m_allHours.count() - 1).timestamp();
 }
 
-QDateTime FutureHoursPoints::firstDayDate() const
+QDateTime FutureHours::firstDayDate() const
 {
     auto date = minDate();
     date.setTime(QTime(0, 0));
     return date;
 }
 
-QDateTime FutureHoursPoints::lastDayDate() const
+QDateTime FutureHours::lastDayDate() const
 {
     auto date = maxDate();
     date.setTime(QTime(0, 0));
     return date;
 }
 
-qreal FutureHoursPoints::minTemp() const
+qreal FutureHours::minTemp() const
 {
     return m_minTemp;
 }
 
-qreal FutureHoursPoints::maxTemp() const
+qreal FutureHours::maxTemp() const
 {
     return m_maxTemp;
 }
 
-qreal FutureHoursPoints::minPrecipitation() const
+qreal FutureHours::minPrecipitation() const
 {
     return m_minPrecipitation;
 }
 
-qreal FutureHoursPoints::maxPrecipitation() const
+qreal FutureHours::maxPrecipitation() const
 {
     return m_maxPrecipitation;
-}
-
-QVariant FutureHoursPoints::valueIndexInRange(const QDateTime &min, const QDateTime &max, RowsData rowsData, bool findMaximum) const
-{
-    if (!min.isValid() || !max.isValid() || min > max) {
-        return {};
-    }
-
-    int role;
-
-    switch (rowsData) {
-    case Temperature:
-        role = FutureHours::Temperature;
-        break;
-    case ConditionProbability:
-        role = FutureHours::ConditionProbability;
-        break;
-    default:
-        return {};
-    }
-
-    int bestIndex = -1;
-    qreal bestValue = 0;
-
-    for (int i = 0; i < m_futureHours->rowCount(); ++i) {
-        const QModelIndex index = m_futureHours->index(i);
-
-        const QDateTime timestamp = m_futureHours->data(index, FutureHours::Timestamp).toDateTime();
-
-        if (!timestamp.isValid() || timestamp < min || timestamp > max) {
-            continue;
-        }
-
-        bool ok = false;
-        const qreal value = m_futureHours->data(index, role).toReal(&ok);
-
-        if (!ok || qIsNaN(value)) {
-            continue;
-        }
-
-        if (bestIndex == -1 || (findMaximum ? value > bestValue : value < bestValue)) {
-            bestIndex = i;
-            bestValue = value;
-        }
-    }
-
-    if (bestIndex == -1) {
-        return {};
-    }
-
-    return bestIndex;
-}
-
-QVariant FutureHoursPoints::minValueIndexInRange(const QDateTime &min, const QDateTime &max, RowsData rowsData) const
-{
-    return valueIndexInRange(min, max, rowsData, false);
-}
-
-QVariant FutureHoursPoints::maxValueIndexInRange(const QDateTime &min, const QDateTime &max, RowsData rowsData) const
-{
-    return valueIndexInRange(min, max, rowsData, true);
-}
-
-FutureHours::FutureHours(QObject *parent)
-    : QAbstractListModel(parent)
-    , m_hasPrecipitation(false)
-    , m_hasProbability(false)
-{
-}
-
-FutureHours::~FutureHours()
-{
-}
-
-QHash<int, QByteArray> FutureHours::roleNames() const
-{
-    QHash<int, QByteArray> roles;
-    roles[Timestamp] = "timestamp";
-    roles[ConditionIcon] = "conditionIcon";
-    roles[Condition] = "condition";
-    roles[Temperature] = "temperature";
-    roles[Precipitation] = "precipitation";
-    roles[ConditionProbability] = "conditionProbability";
-    return roles;
-}
-
-int FutureHours::rowCount(const QModelIndex &parent) const
-{
-    if (parent.isValid()) {
-        return 0;
-    }
-
-    return m_allHours.count();
-}
-
-QVariant FutureHours::headerData(int section, Qt::Orientation orientation, int role) const
-{
-    if (orientation == Qt::Horizontal && m_allHours.count() > 1) {
-        if (section >= m_allHours.count()) {
-            return {};
-        }
-
-        if (role == Timestamp) {
-            return m_allHours.at(section).timestamp();
-        }
-    }
-    return {};
-}
-
-QVariant FutureHours::data(const QModelIndex &index, int role) const
-{
-    if (!index.isValid()) {
-        return {};
-    }
-
-    if (index.row() >= m_allHours.count()) {
-        return {};
-    }
-
-    const std::optional<FutureHourForecast> &forecast = m_allHours.at(index.row());
-
-    if (!forecast.has_value()) {
-        return {};
-    }
-
-    switch (role) {
-    case Timestamp:
-        return forecast->timestamp();
-    case ConditionIcon:
-        return forecast->conditionIcon().has_value() ? *forecast->conditionIcon() : QVariant();
-    case Condition:
-        return forecast->condition().has_value() ? *forecast->condition() : QVariant();
-    case Temperature:
-        return forecast->temperature().has_value() ? *forecast->temperature() : QVariant();
-    case Precipitation:
-        return forecast->precipitation().has_value() ? *forecast->precipitation() : QVariant();
-    case ConditionProbability:
-        return forecast->conditionProbability().has_value() ? *forecast->conditionProbability() : QVariant();
-    }
-
-    return {};
-}
-
-void FutureHours::addHour(const FutureHourForecast &forecast)
-{
-    beginInsertRows(QModelIndex(), m_allHours.size(), m_allHours.size());
-
-    if ((forecast.conditionProbability().has_value()) && !qIsNaN(forecast.conditionProbability().value())) {
-        m_hasProbability = true;
-    }
-
-    if ((forecast.precipitation().has_value()) && !qIsNaN(forecast.precipitation().value())) {
-        m_hasPrecipitation = true;
-    }
-
-    m_allHours.append(forecast);
-    endInsertRows();
-}
-
-void FutureHours::addHours(const QList<FutureHourForecast> &forecasts)
-{
-    for (const auto &forecast : forecasts) {
-        addHour(forecast);
-    }
-}
-
-QString FutureHours::firstDayIcon() const
-{
-    const auto &forecast = m_allHours.at(0);
-
-    // Check first for icon from the datetime forecast
-    if (auto conditionIcon = forecast.conditionIcon(); conditionIcon.has_value()) {
-        return *conditionIcon;
-    }
-    return {};
-}
-
-bool FutureHours::hasPrecipitation() const
-{
-    return m_hasPrecipitation;
-}
-
-bool FutureHours::hasProbability() const
-{
-    return m_hasProbability;
-}
-
-int FutureHours::hoursNumber() const
-{
-    return m_allHours.count();
 }
 
 FutureHourForecast::FutureHourForecast(const QDateTime &timestamp)
