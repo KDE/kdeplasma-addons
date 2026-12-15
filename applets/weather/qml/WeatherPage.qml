@@ -68,11 +68,14 @@ Kirigami.ScrollablePage {
 
         Loader {
             id: topPanelLoader
-            Layout.maximumHeight: Kirigami.Units.gridUnit * 12
+            Layout.fillWidth: true
             visible: status == Loader.Ready
             active: !!root.lastObservation
             sourceComponent: Component {
                 TopPanel {
+
+                    Layout.fillWidth: true
+
                     station: root.station
                     lastObservation: root.lastObservation
                     metaData: root.metaData

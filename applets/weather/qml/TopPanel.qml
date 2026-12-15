@@ -5,7 +5,6 @@
  */
 
 import QtQuick
-
 import QtQuick.Layouts
 
 import org.kde.kirigami as Kirigami
@@ -25,34 +24,27 @@ RowLayout {
     property int displayVisibilityUnit: 0
     property int displayPressureUnit: 0
 
-    readonly property bool isTemperaturePresent: !isNaN(root.lastObservation?.temperature) && !!root.metaData?.temperatureUnit
+    readonly property bool isTemperaturePresent: !isNaN(root.lastObservation?.temperature) && root.lastObservation?.temperature !== null && !!root.metaData?.temperatureUnit
 
-    spacing: Kirigami.Units.largeSpacing
-
-    function feelsLikeTemperature(windchill, heatIndex, humidex) {
+    readonly property var currentFeelsLike: {
         if (!root.isTemperaturePresent) {
-            return "";
-        }
-
-        let feelsTemperature;
-        if (!isNaN(windchill)) {
-            feelsTemperature = windchill;
-        } else if (!isNaN(heatIndex)) {
-            feelsTemperature = heatIndex;
-        } else if (!isNaN(humidex)) {
-            feelsTemperature = humidex;
-        }
-
-        if (!feelsTemperature) {
             return null;
         }
-
-        return feelsTemperature;
+        const candidates = [root.lastObservation?.windchill, root.lastObservation?.heatIndex, root.lastObservation?.humidex];
+        for (const value of candidates) {
+            if (!isNaN(value)) {
+                return value;
+            }
+        }
+        return null;
     }
 
-    readonly property int sideWidth: Math.max(tempLabel.implicitWidth, detailsView.implicitWidth)
+    spacing: Kirigami.Units.largeSpacing * 2
 
     RowLayout {
+        // Limit the maximum width to implicit width. Otherwise RowLayout will try to
+        // resize its children to fill the width and break layout.
+        Layout.maximumWidth: dataLabels.implicitWidth + conditionIcon.width + spacing
         Layout.alignment: Qt.AlignVCenter
         spacing: Kirigami.Units.smallSpacing
 
@@ -62,35 +54,31 @@ RowLayout {
             visible: !!root.lastObservation?.conditionIcon || !!root.futureDays?.firstDayIcon
 
             Layout.alignment: Qt.AlignVCenter
-
             Layout.preferredWidth: Kirigami.Units.iconSizes.huge
             Layout.preferredHeight: Kirigami.Units.iconSizes.huge
 
             fallback: Util.unknownWeatherIcon
             source: {
-                //check if there is the icon from last observation and if it exists return it
                 if (!!root.lastObservation?.conditionIcon && root.lastObservation.conditionIcon !== Util.unknownWeatherIcon) {
                     return root.lastObservation.conditionIcon;
                 }
-                //if the icon from last observation not exists use first icon from forecast
                 if (!!root.futureDays?.firstDayIcon) {
                     return root.futureDays.firstDayIcon;
                 }
-                //if there are no icons then use default unavailable icon
                 return Util.unknownWeatherIcon;
             }
         }
 
         ColumnLayout {
+            id: dataLabels
             Layout.alignment: Qt.AlignVCenter
-
             spacing: 0
 
             PlasmaComponents.Label {
                 id: tempLabel
                 visible: root.isTemperaturePresent
 
-                font.pixelSize: Kirigami.Units.iconSizes.medium
+                font.pixelSize: Kirigami.Units.gridUnit * 1.5
                 font.bold: true
                 wrapMode: Text.NoWrap
                 textFormat: Text.PlainText
@@ -101,42 +89,30 @@ RowLayout {
             PlasmaComponents.Label {
                 id: feelsLikeLabel
 
-                readonly property bool isFeelsLikeTemperaturePresent: root.isTemperaturePresent && (!isNaN(root.lastObservation.heatIndex) || !isNaN(root.lastObservation.windchill) || !isNaN(root.lastObservation.humidex))
-
-                visible: {
-                    if (feelsLikeLabel.isFeelsLikeTemperaturePresent) {
-                        let feelsTemperature = root.feelsLikeTemperature(root.lastObservation.windchill, root.lastObservation.heatIndex, root.lastObservation.humidex);
-                        return feelsTemperature !== "" && feelsTemperature !== root.lastObservation.temperature;
-                    }
-
-                    return false;
-                }
+                visible: root.currentFeelsLike !== null && root.currentFeelsLike !== root.lastObservation.temperature
 
                 wrapMode: Text.Wrap
                 textFormat: Text.PlainText
-
                 opacity: 0.75
 
                 text: {
-                    if (feelsLikeLabel.isFeelsLikeTemperaturePresent) {
-                        let feelsTemperature = root.feelsLikeTemperature(root.lastObservation.windchill, root.lastObservation.heatIndex, root.lastObservation.humidex);
-                        let feelsTemperatureString = Util.temperatureToDisplayString(root.displayTemperatureUnit, feelsTemperature, root.metaData.temperatureUnit, true, false);
-                        return i18nc("@label %1 is the perceived temperature due to conditions like wind or humidity. Use the common phrasing for this concept and keep it short, adding a colon if necessary", "Feels like %1", feelsTemperatureString);
+                    if (!visible) {
+                        return "";
                     }
-                    return "";
+                    const feelsTemperatureString = Util.temperatureToDisplayString(root.displayTemperatureUnit, root.currentFeelsLike, root.metaData.temperatureUnit, true, false);
+                    return i18nc("@label %1 is the perceived temperature due to conditions like wind or humidity. Use the common phrasing for this concept and keep it short, adding a colon if necessary", "Feels like %1", feelsTemperatureString);
                 }
             }
 
             PlasmaComponents.Label {
                 id: conditionLabel
 
+                Layout.maximumWidth: Kirigami.Units.gridUnit * 5
                 visible: !!root.lastObservation?.currentConditions
-
                 text: visible ? root.lastObservation.currentConditions : ""
 
                 wrapMode: Text.Wrap
                 textFormat: Text.PlainText
-
                 opacity: 0.75
             }
         }
@@ -145,7 +121,7 @@ RowLayout {
     DetailsView {
         id: detailsView
 
-        Layout.fillHeight: true
+        Layout.fillWidth: true
         Layout.alignment: Qt.AlignVCenter
 
         invalidUnit: root.invalidUnit
