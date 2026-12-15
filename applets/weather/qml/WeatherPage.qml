@@ -66,21 +66,25 @@ Kirigami.ScrollablePage {
             Layout.alignment: Qt.AlignTop
         }
 
-        TopPanel {
-            visible: !!root.lastObservation
+        Loader {
+            id: topPanelLoader
+            Layout.maximumHeight: Kirigami.Units.gridUnit * 12
+            visible: status == Loader.Ready
+            active: !!root.lastObservation
+            sourceComponent: Component {
+                TopPanel {
+                    station: root.station
+                    lastObservation: root.lastObservation
+                    metaData: root.metaData
+                    futureDays: root.futureDays
 
-            station: root.station
-            lastObservation: root.lastObservation
-            metaData: root.metaData
-            futureDays: root.futureDays
-
-            invalidUnit: root.invalidUnit
-            displayPressureUnit: root.displayPressureUnit
-            displaySpeedUnit: root.displaySpeedUnit
-            displayVisibilityUnit: root.displayVisibilityUnit
-            displayTemperatureUnit: root.displayTemperatureUnit
-
-            Layout.fillWidth: true
+                    invalidUnit: root.invalidUnit
+                    displayPressureUnit: root.displayPressureUnit
+                    displaySpeedUnit: root.displaySpeedUnit
+                    displayVisibilityUnit: root.displayVisibilityUnit
+                    displayTemperatureUnit: root.displayTemperatureUnit
+                }
+            }
         }
 
         Loader {
@@ -94,8 +98,6 @@ Kirigami.ScrollablePage {
                 HourlyForecastGraph {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-
-                    visible: root.hasHourlyForecast
 
                     futureHours: root.futureHours
                     metaData: root.metaData
