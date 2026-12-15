@@ -476,8 +476,8 @@ void EnvCanadaIon::findPlaces(std::shared_ptr<QPromise<std::shared_ptr<Locations
     if (m_places.isEmpty()) {
         m_searchString = searchString;
         // If network is down, we need to spin and wait
-        const QUrl url(QStringLiteral("https://dd.weather.gc.ca/today/citypage_weather/siteList.xml"));
-        qCDebug(WEATHER::ION::ENVCAN) << "Fetching station list:" << url;
+        const QUrl url(QStringLiteral("https://dd.weather.gc.ca/today/citypage_weather/xml/siteList.xml"));
+        qCDebug(WEATHER::ION::ENVCAN) << "Fetching station list: " << url;
 
         KIO::TransferJob *getJob = KIO::get(url, KIO::NoReload, KIO::HideProgressInfo);
 
@@ -511,8 +511,8 @@ void EnvCanadaIon::fetchForecast(std::shared_ptr<QPromise<std::shared_ptr<Foreca
         m_isLegacy = true;
         if (m_places.isEmpty()) {
             // If network is down, we need to spin and wait
-            const QUrl url(QStringLiteral("https://dd.weather.gc.ca/today/citypage_weather/siteList.xml"));
-            qCDebug(WEATHER::ION::ENVCAN) << "Fetching station list:" << url;
+            const QUrl url(QStringLiteral("https://dd.weather.gc.ca/today/citypage_weather/xml/siteList.xml"));
+            qCDebug(WEATHER::ION::ENVCAN) << "Fetching station list: " << url;
 
             KIO::TransferJob *getJob = KIO::get(url, KIO::NoReload, KIO::HideProgressInfo);
 
