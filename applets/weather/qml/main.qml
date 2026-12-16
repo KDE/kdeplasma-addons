@@ -122,7 +122,7 @@ PlasmoidItem {
 
         const tooltips = [];
 
-        let isTemperaturePresent = !!forecastControl.forecast.lastObservation?.temperature && !!forecastControl.forecast.metaData?.temperatureUnit;
+        let isTemperaturePresent = !isNaN(forecastControl.forecast.lastObservation?.temperature) && !!forecastControl.forecast.metaData?.temperatureUnit;
         if (Plasmoid.configuration.showTemperatureInTooltip && isTemperaturePresent) {
             let temperature = Util.temperatureToDisplayString(root.displayTemperatureUnit, forecastControl.forecast.lastObservation.temperature, forecastControl.forecast.metaData.temperatureUnit, true, false)
             if (!!forecastControl.forecast.lastObservation?.currentConditions && temperature) {

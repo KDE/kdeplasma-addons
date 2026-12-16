@@ -21,7 +21,7 @@ Loader {
 
     property int displayTemperatureUnit: 0
 
-    readonly property bool isTemperaturePresent: !!compactRoot.lastObservation?.temperature && !!compactRoot.metaData?.temperatureUnit
+    readonly property bool isTemperaturePresent: !isNaN(compactRoot.lastObservation?.temperature) && !!compactRoot.metaData?.temperatureUnit
 
     readonly property bool vertical: Plasmoid.formFactor == PlasmaCore.Types.Vertical
     readonly property bool showTemperature: Plasmoid.configuration.showTemperatureInCompactMode
