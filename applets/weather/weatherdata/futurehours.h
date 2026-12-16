@@ -169,6 +169,8 @@ public:
     Q_INVOKABLE QVariant displayConditionProbability(int dayIndex) const;
 
 private:
+    qreal normalize(qreal value, qreal min, qreal max) const;
+
     bool highLowTempPresent() const;
     bool hasPrecipitation() const;
     bool hasProbability() const;

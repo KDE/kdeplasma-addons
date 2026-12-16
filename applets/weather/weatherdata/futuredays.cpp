@@ -211,9 +211,9 @@ QVariant FutureDaysPoints::aggregatedValue(int dayIndex, RowsData row) const
 qreal FutureDaysPoints::normalize(qreal min, qreal max, qreal value) const
 {
     // If the minimum and maximum values are the same, position the point
-    // at the center of the graph to avoid division by zero during normalization.
+    // at the bottom of the graph to avoid division by zero during normalization.
     if (qFuzzyCompare(max, min)) {
-        return 50.0;
+        return 0.0;
     }
 
     return (value - min) / (max - min) * 100.0;

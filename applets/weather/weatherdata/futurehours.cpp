@@ -96,30 +96,28 @@ QVariant FutureHoursPoints::data(const QModelIndex &index, int role) const
     if (index.row() == Timestamp) {
         return m_futureHours->data(futureHoursIndex, FutureHours::Timestamp).toDateTime();
     } else if (index.row() == HighTemp) {
-        auto highTempVariant = m_futureHours->data(futureHoursIndex, FutureHours::HighTemp);
+        const auto highTempVariant = m_futureHours->data(futureHoursIndex, FutureHours::HighTemp);
         if (highTempVariant.canConvert<qreal>()) {
-            return (highTempVariant.toReal() - m_minTemp) / (m_maxTemp - m_minTemp) * 100;
+            return normalize(highTempVariant.toReal(), m_minTemp, m_maxTemp);
         }
     } else if (index.row() == LowTemp) {
-        auto lowTempVariant = m_futureHours->data(futureHoursIndex, FutureHours::LowTemp);
+        const auto lowTempVariant = m_futureHours->data(futureHoursIndex, FutureHours::LowTemp);
         if (lowTempVariant.canConvert<qreal>()) {
-            return (lowTempVariant.toReal() - m_minTemp) / (m_maxTemp - m_minTemp) * 100;
+            return normalize(lowTempVariant.toReal(), m_minTemp, m_maxTemp);
         }
     } else if (index.row() == GeneralTemp) {
-        auto generalTempVariant = m_futureHours->data(futureHoursIndex, FutureHours::GeneralTemp);
+        const auto generalTempVariant = m_futureHours->data(futureHoursIndex, FutureHours::GeneralTemp);
         if (generalTempVariant.canConvert<qreal>()) {
-            return (generalTempVariant.toReal() - m_minTemp) / (m_maxTemp - m_minTemp) * 100;
+            return normalize(generalTempVariant.toReal(), m_minTemp, m_maxTemp);
         }
     } else if (index.row() == Precipitation) {
-        auto precipitationVariant = m_futureHours->data(futureHoursIndex, FutureHours::Precipitation);
+        const auto precipitationVariant = m_futureHours->data(futureHoursIndex, FutureHours::Precipitation);
         if (precipitationVariant.canConvert<qreal>()) {
-            return (precipitationVariant.toReal() - m_minPrecipitation) / (m_maxPrecipitation - m_minPrecipitation) * 100;
+            return normalize(precipitationVariant.toReal(), m_minPrecipitation, m_maxPrecipitation);
         }
-
     } else if (index.row() == ConditionProbability) {
         return m_futureHours->data(futureHoursIndex, FutureHours::ConditionProbability);
     }
-
     return {};
 }
 
@@ -150,6 +148,15 @@ QVariant FutureHoursPoints::displayConditionProbability(int dayIndex) const
 {
     auto futureHoursIndex = m_futureHours->index(dayIndex);
     return m_futureHours->data(futureHoursIndex, FutureHours::ConditionProbability);
+}
+
+qreal FutureHoursPoints::normalize(qreal value, qreal min, qreal max) const
+{
+    const qreal range = max - min;
+    if (qFuzzyIsNull(range)) {
+        return 0.0;
+    }
+    return (value - min) / range * 100.0;
 }
 
 bool FutureHoursPoints::highLowTempPresent() const
