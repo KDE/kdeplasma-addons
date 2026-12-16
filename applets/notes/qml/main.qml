@@ -256,13 +256,17 @@ PlasmoidItem {
                         const window = Window.window;
                         if (activeFocus && window && (window.flags & Qt.WindowDoesNotAcceptFocus)) {
                             Plasmoid.status = PlasmaCore.Types.AcceptingInputStatus
-                        } else {
+                        } else if (!activeFocus) {
                             Plasmoid.status = PlasmaCore.Types.ActiveStatus
                             note.save(text);
                         }
                     }
 
                     onPressed: event => {
+                        // Ask the panel for input before taking focus: accepting input moves focus to the panel's first item
+                        if (root.inPanel && !root.compactInPanel) {
+                            Plasmoid.status = PlasmaCore.Types.AcceptingInputStatus;
+                        }
                         if (event.button === Qt.RightButton) {
                             event.accepted = true;
                             contextMenu.popup();
