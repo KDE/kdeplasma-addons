@@ -438,8 +438,11 @@ void FutureDays::addDay(const FutureDayForecast &forecast)
         endInsertRows();
     }
 
-    if ((forecast.daytime().has_value() && forecast.daytime()->conditionProbability() != 0.0)
-        || (forecast.night().has_value() && forecast.night()->conditionProbability() != 0.0)) {
+    const auto hasValidProbability = [](const auto &period) {
+        return period && period->conditionProbability() && !qIsNaN(*period->conditionProbability());
+    };
+
+    if (hasValidProbability(forecast.daytime()) || hasValidProbability(forecast.night())) {
         m_hasProbability = true;
     }
 
