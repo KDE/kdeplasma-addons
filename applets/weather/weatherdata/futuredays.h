@@ -29,6 +29,7 @@ public:
     std::optional<qreal> highTemp() const;
     std::optional<qreal> lowTemp() const;
     std::optional<qreal> generalTemp() const;
+    std::optional<qreal> precipitation() const;
     std::optional<qreal> conditionProbability() const;
 
     void setConditionIcon(const QString &conditionIcon);
@@ -36,6 +37,7 @@ public:
     void setHighTemp(qreal highTemp);
     void setLowTemp(qreal lowTemp);
     void setGeneralTemp(qreal generalTemp);
+    void setPrecipitation(qreal precipitation);
     void setConditionProbability(qreal conditionProbability);
 
 private:
@@ -44,6 +46,7 @@ private:
     std::optional<qreal> m_highTemp;
     std::optional<qreal> m_lowTemp;
     std::optional<qreal> m_generalTemp;
+    std::optional<qreal> m_precipitation;
     std::optional<qreal> m_conditionProbability;
 };
 
@@ -84,6 +87,7 @@ private:
  * highTemp: number of highest temperature (using general unit), optional
  * lowTemp: number of lowest temperature (using general unit), optional
  * generalTemp: number of general temperature (use if separate low and high temp is not present) (using general unit).
+ * precipitation: the amount of precipitation, optional
  * conditionProbability: chance of conditions to happen, optional
  */
 class PLASMAWEATHERDATA_EXPORT FutureDays : public QAbstractTableModel
@@ -94,6 +98,7 @@ class PLASMAWEATHERDATA_EXPORT FutureDays : public QAbstractTableModel
     Q_PROPERTY(QString firstDayIcon READ firstDayIcon CONSTANT)
     Q_PROPERTY(bool isNightPresent READ isNightPresent CONSTANT)
     Q_PROPERTY(bool hasProbability READ hasProbability CONSTANT)
+    Q_PROPERTY(bool hasPrecipitation READ hasPrecipitation CONSTANT)
     Q_PROPERTY(bool firstDayExist READ firstDayExist CONSTANT)
     Q_PROPERTY(int daysNumber READ daysNumber CONSTANT)
 
@@ -106,6 +111,7 @@ public:
         HighTemp,
         LowTemp,
         GeneralTemp,
+        Precipitation,
         ConditionProbability,
     };
 
@@ -133,6 +139,7 @@ public:
 
     bool isNightPresent() const;
     bool hasProbability() const;
+    bool hasPrecipitation() const;
     int daysNumber() const;
 
 private:
@@ -144,6 +151,7 @@ private:
 
     bool m_isNightPresent;
     bool m_hasProbability;
+    bool m_hasPrecipitation;
     bool m_firstDayExist;
     int m_daysNumber;
 
@@ -164,10 +172,13 @@ class PLASMAWEATHERDATA_EXPORT FutureDaysPoints : public QAbstractTableModel
 
     Q_PROPERTY(bool highLowTempPresent READ highLowTempPresent CONSTANT)
     Q_PROPERTY(bool hasProbability READ hasProbability CONSTANT)
+    Q_PROPERTY(bool hasPrecipitation READ hasPrecipitation CONSTANT)
     Q_PROPERTY(QDateTime minDate READ minDate CONSTANT)
     Q_PROPERTY(QDateTime maxDate READ maxDate CONSTANT)
     Q_PROPERTY(qreal minTemp READ minTemp CONSTANT)
     Q_PROPERTY(qreal maxTemp READ maxTemp CONSTANT)
+    Q_PROPERTY(qreal minPrecipitation READ minPrecipitation CONSTANT)
+    Q_PROPERTY(qreal maxPrecipitation READ maxPrecipitation CONSTANT)
     Q_PROPERTY(int daysNumber READ daysNumber CONSTANT)
 
 public:
@@ -176,6 +187,7 @@ public:
         GeneralTemp,
         HighTemp,
         LowTemp,
+        Precipitation,
         ConditionProbability,
         EndRow,
     };
@@ -192,16 +204,21 @@ public:
 
     Q_INVOKABLE QVariant displayTemperature(int dayIndex, RowsData row) const;
     Q_INVOKABLE QVariant displayConditionProbability(int dayIndex) const;
+    Q_INVOKABLE QVariant displayPrecipitation(int dayIndex) const;
 
 private:
     QVariant aggregatedValue(int dayIndex, RowsData row) const;
+    qreal normalize(qreal min, qreal max, qreal value) const;
 
+    bool hasPrecipitation() const;
     bool hasProbability() const;
     bool highLowTempPresent() const;
     QDateTime minDate() const;
     QDateTime maxDate() const;
     qreal minTemp() const;
     qreal maxTemp() const;
+    qreal minPrecipitation() const;
+    qreal maxPrecipitation() const;
     int daysNumber() const;
 
 private:
@@ -209,6 +226,9 @@ private:
 
     qreal m_minTemp;
     qreal m_maxTemp;
+
+    qreal m_minPrecipitation;
+    qreal m_maxPrecipitation;
 
     std::shared_ptr<FutureDays> m_futureDays;
 };

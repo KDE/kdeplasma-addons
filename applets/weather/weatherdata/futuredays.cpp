@@ -21,6 +21,8 @@ FutureDaysPoints::FutureDaysPoints(const std::shared_ptr<FutureDays> &futureDays
 
     qreal minTemp = std::numeric_limits<qreal>::max();
     qreal maxTemp = std::numeric_limits<qreal>::lowest();
+    qreal minPrecipitation = std::numeric_limits<qreal>::max();
+    qreal maxPrecipitation = std::numeric_limits<qreal>::lowest();
     for (int dayTimeIndex = 0; dayTimeIndex < m_futureDays->rowCount(); ++dayTimeIndex) {
         for (int dayIndex = 0; dayIndex < m_futureDays->columnCount(); ++dayIndex) {
             QVariant minTempVariant = m_futureDays->data(m_futureDays->index(dayTimeIndex, dayIndex), FutureDays::LowTemp);
@@ -44,11 +46,20 @@ FutureDaysPoints::FutureDaysPoints(const std::shared_ptr<FutureDays> &futureDays
                 minTemp = std::min(generalTempVariant.toReal(), minTemp);
                 maxTemp = std::max(generalTempVariant.toReal(), maxTemp);
             }
+
+            QVariant precipitationVariant = m_futureDays->data(m_futureDays->index(dayTimeIndex, dayIndex), FutureDays::Precipitation);
+
+            if (precipitationVariant.canConvert<qreal>()) {
+                minPrecipitation = std::min(precipitationVariant.toReal(), minPrecipitation);
+                maxPrecipitation = std::max(precipitationVariant.toReal(), maxPrecipitation);
+            }
         }
     }
 
     m_maxTemp = maxTemp;
     m_minTemp = minTemp;
+    m_maxPrecipitation = maxPrecipitation;
+    m_minPrecipitation = minPrecipitation;
 }
 
 FutureDaysPoints::~FutureDaysPoints()
@@ -93,13 +104,15 @@ QVariant FutureDaysPoints::data(const QModelIndex &index, int role) const
         return value;
     }
 
-    // If the minimum and maximum temperatures are the same, position the point
-    // at the center of the graph to avoid division by zero during normalization.
-    if (qFuzzyCompare(m_maxTemp, m_minTemp)) {
-        return 50.0;
+    if (index.row() == Precipitation) {
+        return normalize(m_minPrecipitation, m_maxPrecipitation, value.toReal());
     }
 
-    return (value.toReal() - m_minTemp) / (m_maxTemp - m_minTemp) * 100.0;
+    if (index.row() == GeneralTemp || index.row() == HighTemp || index.row() == LowTemp) {
+        return normalize(m_minTemp, m_maxTemp, value.toReal());
+    }
+
+    return {};
 }
 
 QVariant FutureDaysPoints::displayTemperature(int dayIndex, RowsData row) const
@@ -113,6 +126,11 @@ QVariant FutureDaysPoints::displayTemperature(int dayIndex, RowsData row) const
     default:
         return {};
     }
+}
+
+QVariant FutureDaysPoints::displayPrecipitation(int dayIndex) const
+{
+    return aggregatedValue(dayIndex, Precipitation);
 }
 
 QVariant FutureDaysPoints::displayConditionProbability(int dayIndex) const
@@ -174,9 +192,36 @@ QVariant FutureDaysPoints::aggregatedValue(int dayIndex, RowsData row) const
         return day.canConvert<qreal>() ? day : night;
     }
 
+    case Precipitation: {
+        QVariant day = m_futureDays->data(dayModelIndex, FutureDays::Precipitation);
+        QVariant night = m_futureDays->data(nightModelIndex, FutureDays::Precipitation);
+
+        if (day.canConvert<qreal>() && night.canConvert<qreal>()) {
+            return day.toReal() + night.toReal();
+        }
+
+        return day.canConvert<qreal>() ? day : night;
+    }
+
     default:
         return {};
     }
+}
+
+qreal FutureDaysPoints::normalize(qreal min, qreal max, qreal value) const
+{
+    // If the minimum and maximum values are the same, position the point
+    // at the center of the graph to avoid division by zero during normalization.
+    if (qFuzzyCompare(max, min)) {
+        return 50.0;
+    }
+
+    return (value - min) / (max - min) * 100.0;
+}
+
+bool FutureDaysPoints::hasPrecipitation() const
+{
+    return m_futureDays->hasPrecipitation();
 }
 
 bool FutureDaysPoints::hasProbability() const
@@ -197,6 +242,16 @@ qreal FutureDaysPoints::minTemp() const
 qreal FutureDaysPoints::maxTemp() const
 {
     return m_maxTemp;
+}
+
+qreal FutureDaysPoints::minPrecipitation() const
+{
+    return m_minPrecipitation;
+}
+
+qreal FutureDaysPoints::maxPrecipitation() const
+{
+    return m_maxPrecipitation;
 }
 
 QDateTime FutureDaysPoints::minDate() const
@@ -232,6 +287,7 @@ FutureDays::FutureDays(QObject *parent)
     : QAbstractTableModel(parent)
     , m_isNightPresent(false)
     , m_hasProbability(false)
+    , m_hasPrecipitation(false)
     , m_firstDayExist(false)
     , m_daysNumber(0)
     , m_totalRows(1) // only day forecasts without night forecasts
@@ -252,6 +308,7 @@ QHash<int, QByteArray> FutureDays::roleNames() const
     roles[HighTemp] = "highTemp";
     roles[LowTemp] = "lowTemp";
     roles[GeneralTemp] = "generalTemp";
+    roles[Precipitation] = "precipitation";
     roles[ConditionProbability] = "conditionProbability";
     return roles;
 }
@@ -335,6 +392,8 @@ QVariant FutureDays::data(const QModelIndex &index, int role) const
             return forecast->lowTemp().has_value() ? *forecast->lowTemp() : QVariant();
         case GeneralTemp:
             return forecast->generalTemp().has_value() ? *forecast->generalTemp() : QVariant();
+        case Precipitation:
+            return forecast->precipitation().has_value() ? *forecast->precipitation() : QVariant();
         case ConditionProbability:
             return forecast->conditionProbability().has_value() ? *forecast->conditionProbability() : QVariant();
         }
@@ -356,6 +415,8 @@ QVariant FutureDays::data(const QModelIndex &index, int role) const
             return forecast->lowTemp().has_value() ? *forecast->lowTemp() : QVariant();
         case GeneralTemp:
             return forecast->generalTemp().has_value() ? *forecast->generalTemp() : QVariant();
+        case Precipitation:
+            return forecast->precipitation().has_value() ? *forecast->precipitation() : QVariant();
         case ConditionProbability:
             return forecast->conditionProbability().has_value() ? *forecast->conditionProbability() : QVariant();
         }
@@ -380,6 +441,14 @@ void FutureDays::addDay(const FutureDayForecast &forecast)
     if ((forecast.daytime().has_value() && forecast.daytime()->conditionProbability() != 0.0)
         || (forecast.night().has_value() && forecast.night()->conditionProbability() != 0.0)) {
         m_hasProbability = true;
+    }
+
+    const auto hasValidPrecipitation = [](const auto &period) {
+        return period && period->precipitation() && !qIsNaN(*period->precipitation());
+    };
+
+    if (hasValidPrecipitation(forecast.daytime()) || hasValidPrecipitation(forecast.night())) {
+        m_hasPrecipitation = true;
     }
 
     beginInsertColumns(QModelIndex(), m_nextDays.size(), m_nextDays.size());
@@ -426,6 +495,11 @@ bool FutureDays::isNightPresent() const
 bool FutureDays::hasProbability() const
 {
     return m_hasProbability;
+}
+
+bool FutureDays::hasPrecipitation() const
+{
+    return m_hasPrecipitation;
 }
 
 bool FutureDays::firstDayExist() const
@@ -505,6 +579,11 @@ std::optional<qreal> FutureForecast::generalTemp() const
     return m_generalTemp;
 }
 
+std::optional<qreal> FutureForecast::precipitation() const
+{
+    return m_precipitation;
+}
+
 std::optional<qreal> FutureForecast::conditionProbability() const
 {
     return m_conditionProbability;
@@ -533,6 +612,11 @@ void FutureForecast::setLowTemp(qreal lowTemp)
 void FutureForecast::setGeneralTemp(qreal generalTemp)
 {
     m_generalTemp = generalTemp;
+}
+
+void FutureForecast::setPrecipitation(qreal precipitation)
+{
+    m_precipitation = precipitation;
 }
 
 void FutureForecast::setConditionProbability(qreal conditionProbability)
