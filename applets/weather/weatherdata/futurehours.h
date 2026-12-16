@@ -31,6 +31,7 @@ public:
     std::optional<qreal> highTemp() const;
     std::optional<qreal> lowTemp() const;
     std::optional<qreal> generalTemp() const;
+    std::optional<qreal> precipitation() const;
     std::optional<qreal> conditionProbability() const;
 
     void setConditionIcon(const QString &conditionIcon);
@@ -38,6 +39,7 @@ public:
     void setHighTemp(qreal highTemp);
     void setLowTemp(qreal lowTemp);
     void setGeneralTemp(qreal generalTemp);
+    void setPrecipitation(qreal precipitation);
     void setConditionProbability(qreal conditionProbability);
 
 private:
@@ -47,6 +49,7 @@ private:
     std::optional<qreal> m_highTemp;
     std::optional<qreal> m_lowTemp;
     std::optional<qreal> m_generalTemp;
+    std::optional<qreal> m_precipitation;
     std::optional<qreal> m_conditionProbability;
 };
 
@@ -61,6 +64,7 @@ private:
  * highTemp: number of highest temperature (using general unit), optional
  * lowTemp: number of lowest temperature (using general unit), optional
  * generalTemp: number of general temperature (use if separate low and high temp is not present) (using general unit).
+ * precipitation: the amount of precipitation, optional
  * conditionProbability: chance of conditions to happen, optional
  */
 class PLASMAWEATHERDATA_EXPORT FutureHours : public QAbstractListModel
@@ -69,6 +73,7 @@ class PLASMAWEATHERDATA_EXPORT FutureHours : public QAbstractListModel
     QML_ANONYMOUS
 
     Q_PROPERTY(bool hasProbability READ hasProbability CONSTANT)
+    Q_PROPERTY(bool hasPrecipitation READ hasPrecipitation CONSTANT)
     Q_PROPERTY(int hoursNumber READ hoursNumber CONSTANT)
 
 public:
@@ -79,6 +84,7 @@ public:
         HighTemp,
         LowTemp,
         GeneralTemp,
+        Precipitation,
         ConditionProbability,
     };
 
@@ -96,6 +102,7 @@ public:
     QVariant data(const QModelIndex &index, int role) const override;
     QHash<int, QByteArray> roleNames() const override;
 
+    bool hasPrecipitation() const;
     bool hasProbability() const;
 
 private:
@@ -107,6 +114,7 @@ private:
 private:
     QList<FutureHourForecast> m_allHours;
 
+    bool m_hasPrecipitation;
     bool m_hasProbability;
 };
 
@@ -124,6 +132,7 @@ class PLASMAWEATHERDATA_EXPORT FutureHoursPoints : public QAbstractTableModel
 
     Q_PROPERTY(bool highLowTempPresent READ highLowTempPresent CONSTANT)
     Q_PROPERTY(bool hasProbability READ hasProbability CONSTANT)
+    Q_PROPERTY(bool hasPrecipitation READ hasPrecipitation CONSTANT)
     Q_PROPERTY(int totalHours READ totalHours CONSTANT)
     Q_PROPERTY(int hoursPerDay READ hoursPerDay CONSTANT)
     Q_PROPERTY(int totalDays READ totalDays CONSTANT)
@@ -131,6 +140,8 @@ class PLASMAWEATHERDATA_EXPORT FutureHoursPoints : public QAbstractTableModel
     Q_PROPERTY(QDateTime maxDate READ maxDate CONSTANT)
     Q_PROPERTY(qreal minTemp READ minTemp CONSTANT)
     Q_PROPERTY(qreal maxTemp READ maxTemp CONSTANT)
+    Q_PROPERTY(qreal minPrecipitation READ minPrecipitation CONSTANT)
+    Q_PROPERTY(qreal maxPrecipitation READ maxPrecipitation CONSTANT)
 
 public:
     enum RowsData {
@@ -138,6 +149,7 @@ public:
         GeneralTemp,
         HighTemp,
         LowTemp,
+        Precipitation,
         ConditionProbability,
         EndRow,
     };
@@ -153,10 +165,12 @@ public:
     QVariant data(const QModelIndex &index, int role) const override;
 
     Q_INVOKABLE QVariant displayTemperature(int dayIndex, RowsData row) const;
+    Q_INVOKABLE QVariant displayPrecipitation(int dayIndex) const;
     Q_INVOKABLE QVariant displayConditionProbability(int dayIndex) const;
 
 private:
     bool highLowTempPresent() const;
+    bool hasPrecipitation() const;
     bool hasProbability() const;
     int totalHours() const;
     int hoursPerDay() const;
@@ -165,12 +179,17 @@ private:
     QDateTime maxDate() const;
     qreal minTemp() const;
     qreal maxTemp() const;
+    qreal minPrecipitation() const;
+    qreal maxPrecipitation() const;
 
 private:
     bool m_highLowTempPresent;
 
     qreal m_minTemp;
     qreal m_maxTemp;
+
+    qreal m_minPrecipitation;
+    qreal m_maxPrecipitation;
 
     std::shared_ptr<FutureHours> m_futureHours;
 };

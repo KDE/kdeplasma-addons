@@ -5,6 +5,7 @@
  */
 
 #include "futurehours.h"
+#include <qvariant.h>
 
 FutureHoursPoints::FutureHoursPoints(const std::shared_ptr<FutureHours> &futureHours, QObject *parent)
     : QAbstractTableModel(parent)
@@ -19,6 +20,8 @@ FutureHoursPoints::FutureHoursPoints(const std::shared_ptr<FutureHours> &futureH
 
     qreal minTemp = std::numeric_limits<qreal>::max();
     qreal maxTemp = std::numeric_limits<qreal>::min();
+    qreal minPrecipitation = std::numeric_limits<qreal>::max();
+    qreal maxPrecipitation = std::numeric_limits<qreal>::lowest();
     for (int hourIndex = 0; hourIndex < m_futureHours->rowCount(); ++hourIndex) {
         QVariant minTempVariant = m_futureHours->data(m_futureHours->index(hourIndex), FutureHours::LowTemp);
         QVariant maxTempVariant = m_futureHours->data(m_futureHours->index(hourIndex), FutureHours::HighTemp);
@@ -41,10 +44,19 @@ FutureHoursPoints::FutureHoursPoints(const std::shared_ptr<FutureHours> &futureH
             minTemp = std::min(generalTempVariant.toReal(), minTemp);
             maxTemp = std::max(generalTempVariant.toReal(), maxTemp);
         }
+
+        QVariant precipitationVariant = m_futureHours->data(m_futureHours->index(hourIndex), FutureHours::Precipitation);
+
+        if (precipitationVariant.canConvert<qreal>()) {
+            minPrecipitation = std::min(precipitationVariant.toReal(), minPrecipitation);
+            maxPrecipitation = std::max(precipitationVariant.toReal(), maxPrecipitation);
+        }
     }
 
     m_maxTemp = maxTemp;
     m_minTemp = minTemp;
+    m_maxPrecipitation = maxPrecipitation;
+    m_minPrecipitation = minPrecipitation;
 }
 
 FutureHoursPoints::~FutureHoursPoints()
@@ -98,6 +110,12 @@ QVariant FutureHoursPoints::data(const QModelIndex &index, int role) const
         if (generalTempVariant.canConvert<qreal>()) {
             return (generalTempVariant.toReal() - m_minTemp) / (m_maxTemp - m_minTemp) * 100;
         }
+    } else if (index.row() == Precipitation) {
+        auto precipitationVariant = m_futureHours->data(futureHoursIndex, FutureHours::Precipitation);
+        if (precipitationVariant.canConvert<qreal>()) {
+            return (precipitationVariant.toReal() - m_minPrecipitation) / (m_maxPrecipitation - m_minPrecipitation) * 100;
+        }
+
     } else if (index.row() == ConditionProbability) {
         return m_futureHours->data(futureHoursIndex, FutureHours::ConditionProbability);
     }
@@ -122,6 +140,12 @@ QVariant FutureHoursPoints::displayTemperature(int dayIndex, RowsData row) const
     }
 }
 
+QVariant FutureHoursPoints::displayPrecipitation(int dayIndex) const
+{
+    auto futureHoursIndex = m_futureHours->index(dayIndex);
+    return m_futureHours->data(futureHoursIndex, FutureHours::Precipitation);
+}
+
 QVariant FutureHoursPoints::displayConditionProbability(int dayIndex) const
 {
     auto futureHoursIndex = m_futureHours->index(dayIndex);
@@ -131,6 +155,11 @@ QVariant FutureHoursPoints::displayConditionProbability(int dayIndex) const
 bool FutureHoursPoints::highLowTempPresent() const
 {
     return m_highLowTempPresent;
+}
+
+bool FutureHoursPoints::hasPrecipitation() const
+{
+    return m_futureHours->hasPrecipitation();
 }
 
 bool FutureHoursPoints::hasProbability() const
@@ -226,8 +255,19 @@ qreal FutureHoursPoints::maxTemp() const
     return m_maxTemp;
 }
 
+qreal FutureHoursPoints::minPrecipitation() const
+{
+    return m_minPrecipitation;
+}
+
+qreal FutureHoursPoints::maxPrecipitation() const
+{
+    return m_maxPrecipitation;
+}
+
 FutureHours::FutureHours(QObject *parent)
     : QAbstractListModel(parent)
+    , m_hasPrecipitation(false)
     , m_hasProbability(false)
 {
 }
@@ -245,6 +285,7 @@ QHash<int, QByteArray> FutureHours::roleNames() const
     roles[HighTemp] = "highTemp";
     roles[LowTemp] = "lowTemp";
     roles[GeneralTemp] = "generalTemp";
+    roles[Precipitation] = "precipitation";
     roles[ConditionProbability] = "conditionProbability";
     return roles;
 }
@@ -301,6 +342,8 @@ QVariant FutureHours::data(const QModelIndex &index, int role) const
         return forecast->lowTemp().has_value() ? *forecast->lowTemp() : QVariant();
     case GeneralTemp:
         return forecast->generalTemp().has_value() ? *forecast->generalTemp() : QVariant();
+    case Precipitation:
+        return forecast->precipitation().has_value() ? *forecast->precipitation() : QVariant();
     case ConditionProbability:
         return forecast->conditionProbability().has_value() ? *forecast->conditionProbability() : QVariant();
     }
@@ -314,6 +357,10 @@ void FutureHours::addHour(const FutureHourForecast &forecast)
 
     if ((forecast.conditionProbability().has_value()) && (forecast.conditionProbability().value() != qQNaN())) {
         m_hasProbability = true;
+    }
+
+    if ((forecast.precipitation().has_value()) && !qIsNaN(forecast.precipitation().value())) {
+        m_hasPrecipitation = true;
     }
 
     m_allHours.append(forecast);
@@ -336,6 +383,11 @@ QString FutureHours::firstDayIcon() const
         return *conditionIcon;
     }
     return {};
+}
+
+bool FutureHours::hasPrecipitation() const
+{
+    return m_hasPrecipitation;
 }
 
 bool FutureHours::hasProbability() const
@@ -387,6 +439,11 @@ std::optional<qreal> FutureHourForecast::generalTemp() const
     return m_generalTemp;
 }
 
+std::optional<qreal> FutureHourForecast::precipitation() const
+{
+    return m_precipitation;
+}
+
 std::optional<qreal> FutureHourForecast::conditionProbability() const
 {
     return m_conditionProbability;
@@ -415,6 +472,11 @@ void FutureHourForecast::setLowTemp(qreal lowTemp)
 void FutureHourForecast::setGeneralTemp(qreal generalTemp)
 {
     m_generalTemp = generalTemp;
+}
+
+void FutureHourForecast::setPrecipitation(qreal precipitation)
+{
+    m_precipitation = precipitation;
 }
 
 void FutureHourForecast::setConditionProbability(qreal conditionProbability)
