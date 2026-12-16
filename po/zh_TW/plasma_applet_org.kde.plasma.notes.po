@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: plasma_applet_notes\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 13:53+0000\n"
-"PO-Revision-Date: 2026-12-02 17:33+0900\n"
+"PO-Revision-Date: 2026-12-15 21:12+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
 "Language: zh_TW\n"
@@ -85,20 +85,16 @@ msgid "A transparent sticky note"
 msgstr "透明便條"
 
 #: qml/configAppearance.qml:50
-#, fuzzy, kde-format
-#| msgctxt "@item text on sticky note color option"
-#| msgid "A transparent sticky note"
+#, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A translucent sticky note"
-msgstr "透明便條"
+msgstr "半透明便條"
 
 #: qml/configAppearance.qml:51
-#, fuzzy, kde-format
-#| msgctxt "@item text on sticky note color option"
-#| msgid "A transparent sticky note with light text"
+#, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A translucent sticky note with light text"
-msgstr "淺色文字的透明便條"
+msgstr "淺色文字的半透明便條"
 
 #: qml/configAppearance.qml:52
 #, kde-format
@@ -119,11 +115,7 @@ msgid "Note color:"
 msgstr "便條顏色："
 
 #: qml/configAppearance.qml:120
-#, fuzzy, kde-format
-#| msgctxt ""
-#| "@label one letter standing for text, shown on the button of the "
-#| "transparent sticky note with light text"
-#| msgid "A"
+#, kde-format
 msgctxt ""
 "@label one letter standing for text, shown on the button of the translucent "
 "sticky note with light text"
@@ -143,32 +135,28 @@ msgid "%1pt"
 msgstr "%1pt"
 
 #: qml/configAppearance.qml:172
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Note color:"
+#, kde-format
 msgctxt "@label:group radio button group"
 msgid "Text color:"
-msgstr "便條顏色："
+msgstr "文字顏色："
 
 #: qml/configAppearance.qml:177
 #, kde-format
 msgctxt "@option:radio"
 msgid "Automatically chosen"
-msgstr ""
+msgstr "自動選擇"
 
 #: qml/configAppearance.qml:190
 #, kde-format
 msgctxt "@option:radio opens the text color picker"
 msgid "Custom:"
-msgstr ""
+msgstr "自訂："
 
 #: qml/configAppearance.qml:198
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Choose Note Color"
+#, kde-format
 msgctxt "@title:window"
 msgid "Choose Text Color"
-msgstr "選擇便條顏色"
+msgstr "選擇文字顏色"
 
 #: qml/configAppearance.qml:207
 #, kde-format
@@ -333,20 +321,16 @@ msgid "Transparent"
 msgstr "透明"
 
 #: qml/main.qml:714
-#, fuzzy, kde-format
-#| msgctxt "@item:inmenu"
-#| msgid "Transparent"
+#, kde-format
 msgctxt "@item:inmenu"
 msgid "Translucent"
-msgstr "透明"
+msgstr "半透明"
 
 #: qml/main.qml:718
-#, fuzzy, kde-format
-#| msgctxt "@item:inmenu"
-#| msgid "Transparent Light"
+#, kde-format
 msgctxt "@item:inmenu"
 msgid "Translucent Light"
-msgstr "淺色透明"
+msgstr "淺色半透明"
 
 #~ msgid "Background color"
 #~ msgstr "背景顔色"
