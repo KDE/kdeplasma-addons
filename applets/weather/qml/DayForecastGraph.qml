@@ -19,6 +19,7 @@ ColumnLayout {
 
     property int invalidUnit: 0
     property int displayTemperatureUnit: 0
+    property int displayPrecipitationUnit: 0
 
     property int horizontalLabelsCount: 5
     property int verticalLabelsCount: 4
@@ -100,6 +101,23 @@ ColumnLayout {
                     return "";
                 }
                 return Util.percentToDisplayString(conditionProbability);
+            }
+        },
+        ForecastGraph.SeriesDefinition {
+            name: "precipitation"
+            visible: !(root.futureDaysPoints?.hasProbability ?? false) && (root.futureDaysPoints?.hasPrecipitation ?? false)
+            color: "deepskyblue"
+            ySection: WeatherData.FutureDaysPoints.Precipitation
+            legendText: i18nc("@label", "Precipitation")
+            labelTextFunc: function (pointIndex) {
+                if (!root.futureDaysPoints) {
+                    return "";
+                }
+                const precipitation = root.futureDaysPoints.displayPrecipitation(pointIndex);
+                if (isNaN(precipitation)) {
+                    return "";
+                }
+                return Util.valueToDisplayString(root.displayPrecipitationUnit, precipitation, root.metaData.precipUnit, 1);
             }
         }
     ]
@@ -238,16 +256,26 @@ ColumnLayout {
 
         ForecastGraphLabels {
             id: percentLabels
+
+            readonly property bool useProbability: root.futureDaysPoints?.hasProbability ?? false
+            readonly property bool usePrecipitation: !useProbability && (root.futureDaysPoints?.hasPrecipitation ?? false)
+
             Layout.fillHeight: true
             Layout.topMargin: forecastLine.timestampLabelHeight + forecastGraph.marginTop
             Layout.bottomMargin: forecastGraph.marginBottom
             leftAlign: true
-            max: 100
-            min: 0
+            max: useProbability ? 100 : (usePrecipitation ? (root.futureDaysPoints?.maxPrecipitation ?? 0) : 0)
+            min: useProbability ? 0 : (usePrecipitation ? (root.futureDaysPoints?.minPrecipitation ?? 0) : 0)
             labelsCount: root.verticalLabelsCount
-            visible: root.futureDaysPoints?.hasProbability ?? false
-            formatter: function (conditionProbability) {
-                return Util.percentToDisplayString(conditionProbability);
+            visible: useProbability || usePrecipitation
+            formatter: function (value) {
+                if (useProbability) {
+                    return Util.percentToDisplayString(value);
+                }
+                if (usePrecipitation && !!root.metaData?.precipUnit) {
+                    return Util.valueToDisplayString(root.displayPrecipitationUnit, value, root.metaData.precipUnit, 1);
+                }
+                return "";
             }
         }
     }

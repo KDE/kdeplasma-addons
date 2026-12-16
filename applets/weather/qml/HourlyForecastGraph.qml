@@ -19,6 +19,7 @@ ColumnLayout {
 
     property int invalidUnit: 0
     property int displayTemperatureUnit: 0
+    property int displayPrecipitationUnit: 0
 
     readonly property int minimalSpacing: Kirigami.Units.largeSpacing
 
@@ -103,6 +104,23 @@ ColumnLayout {
                 }
                 return Util.percentToDisplayString(conditionProbability);
             }
+        },
+        ForecastGraph.SeriesDefinition {
+            name: "precipitation"
+            visible: !(root.futureHoursPoints?.hasProbability ?? false) && (root.futureHoursPoints?.hasPrecipitation ?? false)
+            color: "deepskyblue"
+            ySection: WeatherData.FutureHoursPoints.Precipitation
+            legendText: i18nc("@label", "Precipitation")
+            labelTextFunc: function (pointIndex) {
+                if (!root.futureHoursPoints) {
+                    return "";
+                }
+                const precipitation = root.futureHoursPoints.displayPrecipitation(pointIndex);
+                if (isNaN(precipitation)) {
+                    return "";
+                }
+                return Util.valueToDisplayString(root.displayPrecipitationUnit, precipitation, root.metaData.precipUnit, 1);
+            }
         }
     ]
 
@@ -170,7 +188,7 @@ ColumnLayout {
 
             // If the percentage labels are hidden, reserve the same space on the right
             // as the temperature labels occupy on the left to keep the graph centered.
-            Layout.rightMargin: percentLabels.visible ? 0 : tempLabels.implicitWidth
+            Layout.rightMargin: precipitationLabels.visible ? 0 : tempLabels.implicitWidth
 
             implicitHeight: forecastGraph.implicitHeight + forecastLine.timestampLabelHeight
 
@@ -291,18 +309,28 @@ ColumnLayout {
         }
 
         ForecastGraphLabels {
-            id: percentLabels
+            id: precipitationLabels
+
+            readonly property bool useProbability: root.futureHoursPoints?.hasProbability ?? false
+            readonly property bool usePrecipitation: !useProbability && (root.futureHoursPoints?.hasPrecipitation ?? false)
+
             Layout.fillHeight: true
             Layout.topMargin: forecastLine.timestampLabelHeight + forecastGraph.marginTop
             Layout.bottomMargin: forecastGraph.marginBottom
             leftAlign: true
-            max: 100
-            min: 0
+            max: useProbability ? 100 : (usePrecipitation ? (root.futureHoursPoints?.maxPrecipitation ?? 0) : 0)
+            min: useProbability ? 0 : (usePrecipitation ? (root.futureHoursPoints?.minPrecipitation ?? 0) : 0)
             labelsCount: root.verticalLabelsCount
-            visible: root.futureHoursPoints?.hasProbability ?? false
+            visible: useProbability || usePrecipitation
             spacing: root.minimalSpacing
-            formatter: function (conditionProbability) {
-                return Util.percentToDisplayString(conditionProbability);
+            formatter: function (value) {
+                if (useProbability) {
+                    return Util.percentToDisplayString(value);
+                }
+                if (usePrecipitation && !!root.metaData?.precipUnit) {
+                    return Util.valueToDisplayString(root.displayPrecipitationUnit, value, root.metaData.precipUnit, 1);
+                }
+                return "";
             }
         }
     }

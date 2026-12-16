@@ -212,6 +212,7 @@ Kirigami.ScrollablePage {
 
             invalidUnit: root.invalidUnit
             displayTemperatureUnit: root.displayTemperatureUnit
+            displayPrecipitationUnit: root.displayPrecipitationUnit
         }
     }
 
@@ -239,6 +240,7 @@ Kirigami.ScrollablePage {
 
             invalidUnit: root.invalidUnit
             displayTemperatureUnit: root.displayTemperatureUnit
+            displayPrecipitationUnit: root.displayPrecipitationUnit
         }
     }
 
