@@ -355,7 +355,7 @@ void FutureHours::addHour(const FutureHourForecast &forecast)
 {
     beginInsertRows(QModelIndex(), m_allHours.size(), m_allHours.size());
 
-    if ((forecast.conditionProbability().has_value()) && (forecast.conditionProbability().value() != qQNaN())) {
+    if ((forecast.conditionProbability().has_value()) && !qIsNaN(forecast.conditionProbability().value())) {
         m_hasProbability = true;
     }
 
