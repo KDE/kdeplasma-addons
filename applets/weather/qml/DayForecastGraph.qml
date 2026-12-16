@@ -132,11 +132,20 @@ ColumnLayout {
         // or displaying labels on both sides of the graph.
         ForecastGraphLabels {
             id: tempLabels
+
+            readonly property real minTemp: root.futureDaysPoints?.minTemp ?? 0
+            readonly property real rawMaxTemp: root.futureDaysPoints?.maxTemp ?? 0
+            // ForecastGraphLabels divides by (max - min) to position labels, so equal min/max
+            // values would produce NaN and collapse all labels to the same number.
+            // Unlike precipitation, temperatures can be negative, so add a positive step
+            // (at least 1 degree per label interval) rather than multiplying minTemp.
+            readonly property real maxTemp: rawMaxTemp > minTemp ? rawMaxTemp : minTemp + Math.max(1, root.verticalLabelsCount - 1)
+
             Layout.fillHeight: true
             Layout.topMargin: forecastLine.timestampLabelHeight + forecastGraph.marginTop
             Layout.bottomMargin: forecastGraph.marginBottom
-            max: root.futureDaysPoints?.maxTemp ?? 0
-            min: root.futureDaysPoints?.minTemp ?? 0
+            max: maxTemp
+            min: minTemp
             labelsCount: root.verticalLabelsCount
             formatter: function (temp) {
                 return !!root.metaData ? Util.temperatureToDisplayString(root.displayTemperatureUnit, temp, root.metaData.temperatureUnit) : "";
@@ -260,12 +269,21 @@ ColumnLayout {
             readonly property bool useProbability: root.futureDaysPoints?.hasProbability ?? false
             readonly property bool usePrecipitation: !useProbability && (root.futureDaysPoints?.hasPrecipitation ?? false)
 
+            readonly property real minPrecip: root.futureDaysPoints?.minPrecipitation ?? 0
+            readonly property real rawMaxPrecip: root.futureDaysPoints?.maxPrecipitation ?? 0
+            // ForecastGraphLabels divides by (max - min) to position labels, so equal min/max
+            // values would produce NaN and collapse all labels to the same number.
+            // Fallback when rawMaxPrecip <= minPrecip:
+            // - If minPrecip > 0, double it (minPrecip * 2) to give a proportional upper bound.
+            // - If both are 0 (no precipitation), default to 1 so labels still have a valid 0..1 range.
+            readonly property real maxPrecip: rawMaxPrecip > minPrecip ? rawMaxPrecip : (minPrecip > 0 ? minPrecip * 2 : 1)
+
             Layout.fillHeight: true
             Layout.topMargin: forecastLine.timestampLabelHeight + forecastGraph.marginTop
             Layout.bottomMargin: forecastGraph.marginBottom
             leftAlign: true
-            max: useProbability ? 100 : (usePrecipitation ? (root.futureDaysPoints?.maxPrecipitation ?? 0) : 0)
-            min: useProbability ? 0 : (usePrecipitation ? (root.futureDaysPoints?.minPrecipitation ?? 0) : 0)
+            max: useProbability ? 100 : (usePrecipitation ? maxPrecip : 0)
+            min: useProbability ? 0 : (usePrecipitation ? minPrecip : 0)
             labelsCount: root.verticalLabelsCount
             visible: useProbability || usePrecipitation
             formatter: function (value) {
