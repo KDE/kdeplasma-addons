@@ -65,6 +65,8 @@ SPDX-License-Identifier: GPL-2.0-or-later
     </entry>
     <entry name="visibilityUnit" type="int">
     </entry>
+    <entry name="precipitationUnit" type="int">
+    </entry>
   </group>
 
 </kcfg>

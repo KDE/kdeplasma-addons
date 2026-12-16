@@ -6,6 +6,7 @@
 #include <QLocale>
 #include <QObject>
 #include <QQmlEngine>
+#include <kunitconversion/unit.h>
 
 #include "abstractunitlistmodel.h"
 #include "warnings.h"
@@ -95,3 +96,20 @@ public:
     }
 };
 
+struct PrecipitationUnitListModel {
+    Q_GADGET
+    QML_FOREIGN(AbstractUnitListModel)
+    QML_ELEMENT
+    QML_SINGLETON
+public:
+    static AbstractUnitListModel *create(QQmlEngine *engine, QJSEngine *)
+    {
+        QList<UnitItem> items{
+            UnitItem(KUnitConversion::Millimeter),
+            UnitItem(KUnitConversion::Inch),
+        };
+
+        const int defaultUnitId = isMetric() ? KUnitConversion::Millimeter : KUnitConversion::Inch;
+        return new AbstractUnitListModel(items, defaultUnitId, engine);
+    }
+};
