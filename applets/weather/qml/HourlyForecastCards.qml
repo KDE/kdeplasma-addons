@@ -20,6 +20,7 @@ ColumnLayout {
 
     property int invalidUnit: 0
     property int displayTemperatureUnit: 0
+    property int displayPrecipitationUnit: 0
 
     readonly property int minimalSpacing: Kirigami.Units.smallSpacing * 2
 
@@ -50,6 +51,7 @@ ColumnLayout {
 
         invalidUnit: root.invalidUnit
         displayTemperatureUnit: root.displayTemperatureUnit
+        displayPrecipitationUnit: root.displayPrecipitationUnit
 
         onWidthChanged: Qt.callLater(updatePageSize)
         Component.onCompleted: Qt.callLater(updatePageSize)

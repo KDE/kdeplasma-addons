@@ -19,6 +19,7 @@ Item {
 
     property int invalidUnit: 0
     property int displayTemperatureUnit: 0
+    property int displayPrecipitationUnit: 0
 
     readonly property alias rowHeight: forecast.rowHeight
     readonly property alias columnWidth: forecast.columnWidth
@@ -125,8 +126,10 @@ Item {
         delegate: ForecastDelegate {
             metaData: root.metaData
             showTimeHeader: !root.futureDays?.isNightPresent
+            hasPrecipitation: !!root.futureDays?.hasPrecipitation
             hasProbability: !!root.futureDays?.hasProbability
             displayTemperatureUnit: root.displayTemperatureUnit
+            displayPrecipitationUnit: root.displayPrecipitationUnit
             timeFormat: "ddd"
         }
     }

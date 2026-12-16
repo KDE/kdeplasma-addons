@@ -61,6 +61,7 @@ PlasmoidItem {
     readonly property int displaySpeedUnit: Plasmoid.configuration.speedUnit || WindSpeedUnitListModel.defaultUnit
     readonly property int displayPressureUnit: Plasmoid.configuration.pressureUnit || PressureUnitListModel.defaultUnit
     readonly property int displayVisibilityUnit: Plasmoid.configuration.visibilityUnit || VisibilityUnitListModel.defaultUnit
+    readonly property int displayPrecipitationUnit: Plasmoid.configuration.precipitationUnit || PrecipitationUnitListModel.defaultUnit
 
     property alias status: forecastControl.status
 
@@ -115,7 +116,7 @@ PlasmoidItem {
         }
 
         if (Plasmoid.icon === symbolicizeIconName(Util.unknownWeatherIcon)) {
-            return i18nc("@info:placeholder", "Unable to load weather forecast")
+            return i18nc("@info:placeholder", "Unable to load weather forecast");
         }
 
         if (!forecastControl.forecast?.station?.place) {
@@ -177,7 +178,7 @@ PlasmoidItem {
         metaData: forecastControl.forecast?.metaData
         lastObservation: forecastControl.forecast?.lastObservation
         displayTemperatureUnit: root.displayTemperatureUnit
-        onToggleExpandedRequested: root.expanded = !root.expanded;
+        onToggleExpandedRequested: root.expanded = !root.expanded
     }
 
     fullRepresentation: FullRepresentation {
@@ -191,6 +192,7 @@ PlasmoidItem {
         displayPressureUnit: root.displayPressureUnit
         displayTemperatureUnit: root.displayTemperatureUnit
         displayVisibilityUnit: root.displayVisibilityUnit
+        displayPrecipitationUnit: root.displayPrecipitationUnit
 
         station: forecastControl.forecast?.station
         futureHours: forecastControl.forecast?.futureHours

@@ -28,6 +28,7 @@ PlasmaExtras.Representation {
     property int displayPressureUnit: 0
     property int displayTemperatureUnit: 0
     property int displayVisibilityUnit: 0
+    property int displayPrecipitationUnit: 0
 
     property var station: null
     property var futureHours: null
@@ -141,6 +142,7 @@ PlasmaExtras.Representation {
             displayPressureUnit: root.displayPressureUnit
             displayTemperatureUnit: root.displayTemperatureUnit
             displayVisibilityUnit: root.displayVisibilityUnit
+            displayPrecipitationUnit: root.displayPrecipitationUnit
 
             station: root.station
             futureHours: root.futureHours

@@ -13,6 +13,7 @@ ListView {
 
     required property int invalidUnit
     required property int displayTemperatureUnit
+    required property int displayPrecipitationUnit
 
     property var metaData: null
     property var forecastModel: null
@@ -30,8 +31,10 @@ ListView {
 
     delegate: ForecastDelegate {
         metaData: root.metaData
+        hasPrecipitation: root.forecastModel?.hasPrecipitation
         hasProbability: root.forecastModel?.hasProbability
         displayTemperatureUnit: root.displayTemperatureUnit
+        displayPrecipitationUnit: root.displayPrecipitationUnit
         timeFormat: {
             const format = Qt.locale().timeFormat(Locale.ShortFormat);
             const usesAmPm = format.includes("Ap");

@@ -19,8 +19,11 @@ Rectangle {
     property var metaData: null
 
     required property bool hasProbability
+    required property bool hasPrecipitation
     required property string timeFormat
+
     required property int displayTemperatureUnit
+    required property int displayPrecipitationUnit
 
     required property date timestamp
     required property var conditionIcon
@@ -28,6 +31,7 @@ Rectangle {
     required property var highTemp
     required property var lowTemp
     required property var generalTemp
+    required property var precipitation
     required property var conditionProbability
 
     // Use the minimum possible spacing to prevent the applet from having a slider.
@@ -40,16 +44,17 @@ Rectangle {
         const hasCondition = !!condition && condition !== "";
         const hasHighTemp = !isNaN(highTemp);
         const hasLowTemp = !isNaN(lowTemp);
+        const hasPrecipitation = !isNaN(precipitation);
         const hasConditionProbability = !isNaN(conditionProbability);
 
-        return hasConditionIcon || hasCondition || hasHighTemp || hasLowTemp || hasConditionProbability;
+        return hasConditionIcon || hasCondition || hasHighTemp || hasLowTemp || hasPrecipitation || hasConditionProbability;
     }
 
     color: Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.05)
     radius: Kirigami.Units.cornerRadius
 
     // calculate manually instead of dayDelegate.imlicitHeight so all delegates have the same height regardless of the available data
-    implicitHeight: Kirigami.Units.iconSizes.medium + labelFontMetrics.height * (showTimeHeader ? 2 : 1) + labelFontMetrics.height * (hasProbability ? 1 : 0) + minimalSpacing * (showTimeHeader ? 3 : 2) + verticalPadding
+    implicitHeight: Kirigami.Units.iconSizes.medium + labelFontMetrics.height * (showTimeHeader ? 2 : 1) + labelFontMetrics.height * (hasProbability || hasPrecipitation ? 1 : 0) + minimalSpacing * (showTimeHeader ? 3 : 2) + verticalPadding
 
     // equalize the vertical spacing and the horizontal spacing for the default System Tray popup size with slider
     implicitWidth: Kirigami.Units.iconSizes.large + 3
@@ -57,7 +62,7 @@ Rectangle {
     TextMetrics {
         id: labelFontMetrics
         text: "99%" // We want the sizing for the regular font, not emoji
-        font: Kirigami.Theme.defaultFont // Explicitly use the actual Label's font even if it's the default one
+        font: Kirigami.Theme.smallFont // Explicitly use the actual Label's font even if it's the default one
     }
 
     ColumnLayout {
@@ -133,9 +138,18 @@ Rectangle {
             // Fixed value, to prevent the emoji font from setting a larger height
             Layout.preferredHeight: labelFontMetrics.height
 
-            text: !!root.conditionProbability ? i18nc("Probability of precipitation in percentage", "☂%1%", root.conditionProbability) : "·"
+            text: {
+                if (root.hasProbability) {
+                    return !!root.conditionProbability ? i18nc("Probability of precipitation in percentage", "☂%1%", root.conditionProbability) : "·";
+                }
+                if (root.hasPrecipitation && !!root.metaData?.precipUnit) {
+                    return !isNaN(root.precipitation) ? Util.valueToDisplayString(root.displayPrecipitationUnit, root.precipitation, root.metaData.precipUnit, 1) : "·";
+                }
+                return "";
+            }
+            font: Kirigami.Theme.smallFont
             textFormat: Text.PlainText
-            visible: root.hasProbability
+            visible: root.hasPrecipitation || root.hasProbability
             opacity: 0.75
         }
     }

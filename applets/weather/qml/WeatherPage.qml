@@ -26,6 +26,7 @@ Kirigami.ScrollablePage {
     property int displayPressureUnit: 0
     property int displayTemperatureUnit: 0
     property int displayVisibilityUnit: 0
+    property int displayPrecipitationUnit: 0
 
     property var station: null
     property var futureHours: null
@@ -197,6 +198,7 @@ Kirigami.ScrollablePage {
 
             invalidUnit: root.invalidUnit
             displayTemperatureUnit: root.displayTemperatureUnit
+            displayPrecipitationUnit: root.displayPrecipitationUnit
         }
     }
 
@@ -223,6 +225,7 @@ Kirigami.ScrollablePage {
 
             invalidUnit: root.invalidUnit
             displayTemperatureUnit: root.displayTemperatureUnit
+            displayPrecipitationUnit: root.displayPrecipitationUnit
         }
     }
 
