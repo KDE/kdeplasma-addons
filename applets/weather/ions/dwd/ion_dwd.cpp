@@ -410,7 +410,7 @@ bool DWDIon::parseForecastData(const QByteArray &data)
         if (hourNumber < precipList.size()) {
             const auto precipitation = parseNumber(precipList[hourNumber]);
             if (precipitation.has_value()) {
-                futureForecast.setConditionProbability(precipitation.value());
+                futureForecast.setPrecipitation(precipitation.value());
             }
         }
 
@@ -460,10 +460,9 @@ bool DWDIon::parseForecastData(const QByteArray &data)
             futureForecast.setLowTemp(tempLow.value());
         }
 
-        bool precipitationValid = false;
-        const int precipitation = dayMap[u"precipitation"_s].toInt(&precipitationValid);
-        if (precipitationValid) {
-            futureForecast.setConditionProbability(precipitation);
+        const auto precipitation = parseNumber(dayMap[u"precipitation"_s]);
+        if (precipitation.has_value()) {
+            futureForecast.setPrecipitation(precipitation.value());
         }
 
         bool iconNameValid = false;
@@ -655,6 +654,7 @@ void DWDIon::updateWeather()
     metaData.setWindSpeedUnit(KUnitConversion::KilometerPerHour);
     metaData.setHumidityUnit(KUnitConversion::Percent);
     metaData.setPressureUnit(KUnitConversion::Hectopascal);
+    metaData.setPrecipUnit(KUnitConversion::Millimeter);
 
     m_forecast->setMetadata(metaData);
 
