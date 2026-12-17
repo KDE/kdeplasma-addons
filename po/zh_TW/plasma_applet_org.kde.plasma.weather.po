@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_weather\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-16 01:05+0000\n"
+"POT-Creation-Date: 2026-12-17 01:02+0000\n"
 "PO-Revision-Date: 2026-12-15 21:12+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
@@ -128,26 +128,26 @@ msgctxt "wind speed"
 msgid "Calm"
 msgstr "涼"
 
-#: ions/bbcukmet/ion_bbcukmet.cpp:680
-#, kde-format
-msgctxt "credit line, keep string short"
-msgid "Data from BBC Weather"
-msgstr "資料來自 BBC Weather"
-
-#: ions/bbcukmet/ion_bbcukmet.cpp:719 ions/envcan/ion_envcan.cpp:1610
+#: ions/bbcukmet/ion_bbcukmet.cpp:597 ions/envcan/ion_envcan.cpp:1610
 #, kde-format
 msgid "Rising"
 msgstr "上升"
 
-#: ions/bbcukmet/ion_bbcukmet.cpp:721 ions/envcan/ion_envcan.cpp:1612
+#: ions/bbcukmet/ion_bbcukmet.cpp:599 ions/envcan/ion_envcan.cpp:1612
 #, kde-format
 msgid "Falling"
 msgstr "下降"
 
-#: ions/bbcukmet/ion_bbcukmet.cpp:723 ions/envcan/ion_envcan.cpp:1614
+#: ions/bbcukmet/ion_bbcukmet.cpp:601 ions/envcan/ion_envcan.cpp:1614
 #, kde-format
 msgid "Steady"
 msgstr "穩定"
+
+#: ions/bbcukmet/ion_bbcukmet.cpp:719
+#, kde-format
+msgctxt "credit line, keep string short"
+msgid "Data from BBC Weather"
+msgstr "資料來自 BBC Weather"
 
 #: ions/dwd/ion_dwd.cpp:652
 #, kde-format

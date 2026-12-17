@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_org.kde.plasma.weather\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-16 01:05+0000\n"
+"POT-Creation-Date: 2026-12-17 01:02+0000\n"
 "PO-Revision-Date: 2026-12-11 13:42+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <kde-i18n-uk@kde.org>\n"
@@ -128,26 +128,26 @@ msgctxt "wind speed"
 msgid "Calm"
 msgstr "Вітру немає"
 
-#: ions/bbcukmet/ion_bbcukmet.cpp:680
-#, kde-format
-msgctxt "credit line, keep string short"
-msgid "Data from BBC Weather"
-msgstr "Дані від BBC Weather"
-
-#: ions/bbcukmet/ion_bbcukmet.cpp:719 ions/envcan/ion_envcan.cpp:1610
+#: ions/bbcukmet/ion_bbcukmet.cpp:597 ions/envcan/ion_envcan.cpp:1610
 #, kde-format
 msgid "Rising"
 msgstr "Піднімається"
 
-#: ions/bbcukmet/ion_bbcukmet.cpp:721 ions/envcan/ion_envcan.cpp:1612
+#: ions/bbcukmet/ion_bbcukmet.cpp:599 ions/envcan/ion_envcan.cpp:1612
 #, kde-format
 msgid "Falling"
 msgstr "Падає"
 
-#: ions/bbcukmet/ion_bbcukmet.cpp:723 ions/envcan/ion_envcan.cpp:1614
+#: ions/bbcukmet/ion_bbcukmet.cpp:601 ions/envcan/ion_envcan.cpp:1614
 #, kde-format
 msgid "Steady"
 msgstr "Незмінний"
+
+#: ions/bbcukmet/ion_bbcukmet.cpp:719
+#, kde-format
+msgctxt "credit line, keep string short"
+msgid "Data from BBC Weather"
+msgstr "Дані від BBC Weather"
 
 #: ions/dwd/ion_dwd.cpp:652
 #, kde-format

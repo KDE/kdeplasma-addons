@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeplasma-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-16 01:05+0000\n"
+"POT-Creation-Date: 2026-12-17 01:02+0000\n"
 "PO-Revision-Date: 2024-12-20 22:01+0530\n"
 "Last-Translator: kali <skkalwar999@gmail.com>\n"
 "Language-Team: Sanskrit <kde-i18n-doc@kde.org>\n"
@@ -127,32 +127,32 @@ msgctxt "wind speed"
 msgid "Calm"
 msgstr "शान्तः"
 
-#: ions/bbcukmet/ion_bbcukmet.cpp:680
-#, kde-format
-msgctxt "credit line, keep string short"
-msgid "Data from BBC Weather"
-msgstr ""
-
-#: ions/bbcukmet/ion_bbcukmet.cpp:719 ions/envcan/ion_envcan.cpp:1610
+#: ions/bbcukmet/ion_bbcukmet.cpp:597 ions/envcan/ion_envcan.cpp:1610
 #, fuzzy, kde-format
 #| msgctxt "pressure tendency"
 #| msgid "Rising"
 msgid "Rising"
 msgstr "उदयमानः"
 
-#: ions/bbcukmet/ion_bbcukmet.cpp:721 ions/envcan/ion_envcan.cpp:1612
+#: ions/bbcukmet/ion_bbcukmet.cpp:599 ions/envcan/ion_envcan.cpp:1612
 #, fuzzy, kde-format
 #| msgctxt "pressure tendency"
 #| msgid "Falling"
 msgid "Falling"
 msgstr "पतन्"
 
-#: ions/bbcukmet/ion_bbcukmet.cpp:723 ions/envcan/ion_envcan.cpp:1614
+#: ions/bbcukmet/ion_bbcukmet.cpp:601 ions/envcan/ion_envcan.cpp:1614
 #, fuzzy, kde-format
 #| msgctxt "pressure tendency"
 #| msgid "Steady"
 msgid "Steady"
 msgstr "अचल"
+
+#: ions/bbcukmet/ion_bbcukmet.cpp:719
+#, kde-format
+msgctxt "credit line, keep string short"
+msgid "Data from BBC Weather"
+msgstr ""
 
 #: ions/dwd/ion_dwd.cpp:652
 #, kde-format

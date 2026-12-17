@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-16 01:05+0000\n"
+"POT-Creation-Date: 2026-12-17 01:02+0000\n"
 "PO-Revision-Date: 2026-11-11 12:33+0100\n"
 "Last-Translator: giovanni <g.sora@tiscali.it>\n"
 "Language-Team: Interlingua <kde-i18n-doc@kde.org>\n"
@@ -125,26 +125,26 @@ msgctxt "wind speed"
 msgid "Calm"
 msgstr "Calme"
 
-#: ions/bbcukmet/ion_bbcukmet.cpp:680
-#, kde-format
-msgctxt "credit line, keep string short"
-msgid "Data from BBC Weather"
-msgstr "Datos ex BBC Weather"
-
-#: ions/bbcukmet/ion_bbcukmet.cpp:719 ions/envcan/ion_envcan.cpp:1610
+#: ions/bbcukmet/ion_bbcukmet.cpp:597 ions/envcan/ion_envcan.cpp:1610
 #, kde-format
 msgid "Rising"
 msgstr "Crescente"
 
-#: ions/bbcukmet/ion_bbcukmet.cpp:721 ions/envcan/ion_envcan.cpp:1612
+#: ions/bbcukmet/ion_bbcukmet.cpp:599 ions/envcan/ion_envcan.cpp:1612
 #, kde-format
 msgid "Falling"
 msgstr "Cadente"
 
-#: ions/bbcukmet/ion_bbcukmet.cpp:723 ions/envcan/ion_envcan.cpp:1614
+#: ions/bbcukmet/ion_bbcukmet.cpp:601 ions/envcan/ion_envcan.cpp:1614
 #, kde-format
 msgid "Steady"
 msgstr "Stabile"
+
+#: ions/bbcukmet/ion_bbcukmet.cpp:719
+#, kde-format
+msgctxt "credit line, keep string short"
+msgid "Data from BBC Weather"
+msgstr "Datos ex BBC Weather"
 
 #: ions/dwd/ion_dwd.cpp:652
 #, kde-format
