@@ -187,8 +187,8 @@ PlasmoidItem {
     fullRepresentation: DropArea {
         id: fullRepresentation
 
-        property Image frontImage: image1
-        property Image bufferImage: image2
+        property AnimatedImage frontImage: image1
+        property AnimatedImage bufferImage: image2
 
         onDropped: event => {
             if (event.hasUrls) {
@@ -215,7 +215,7 @@ PlasmoidItem {
             }
         }
 
-        Image {
+        AnimatedImage {
             id: image2
 
             anchors.fill: parent
@@ -233,11 +233,19 @@ PlasmoidItem {
             onWidthChanged: imageReloadTimer.restart()
             onHeightChanged: imageReloadTimer.restart()
 
+            // Loading a still image can stop playback, so make sure animated
+            // images start playing when they are loaded.
+            onStatusChanged: {
+                if (status === AnimatedImage.Ready) {
+                    playing = frameCount > 1
+                }
+            }
+
             sourceSize.width: width
             sourceSize.height: height
         }
 
-        Image {
+        AnimatedImage {
             id: image1
 
             anchors.fill: parent
@@ -253,6 +261,14 @@ PlasmoidItem {
 
             onWidthChanged: imageReloadTimer.restart()
             onHeightChanged: imageReloadTimer.restart()
+
+            // Loading a still image can stop playback, so make sure animated
+            // images start playing when they are loaded.
+            onStatusChanged: {
+                if (status === AnimatedImage.Ready) {
+                    playing = frameCount > 1
+                }
+            }
 
             sourceSize.width: width
             sourceSize.height: height

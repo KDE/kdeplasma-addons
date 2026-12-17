@@ -16,6 +16,7 @@
 #include <QMimeDatabase>
 #include <QRandomGenerator>
 #include <QRegularExpression>
+#include <QSaveFile>
 #include <QTime>
 #include <QUrl>
 
@@ -359,14 +360,24 @@ void MediaFrame::slotFinished(KJob *job)
             m_errorCallback.call(args);
         }
     } else if (KIO::StoredTransferJob *transferJob = qobject_cast<KIO::StoredTransferJob *>(job)) {
-        QImage image;
-
         // TODO make proper caching calls
-        QString path = m_filename;
+        const QString path = m_filename;
         qCDebug(PLASMA_MEDIAFRAME) << "Saving download to" << path;
 
-        image.loadFromData(transferJob->data());
-        image.save(path);
+        // Store the data as-is instead of re-encoding it, so that animated
+        // formats such as GIF and WebP keep all of their frames.
+        QSaveFile file(path);
+        const QByteArray data = transferJob->data();
+        if (!file.open(QIODevice::WriteOnly) || file.write(data) != data.size() || !file.commit()) {
+            errorMessage = QLatin1String("Error saving image: ") + file.errorString();
+            qCCritical(PLASMA_MEDIAFRAME) << errorMessage;
+
+            if (m_errorCallback.isCallable()) {
+                args << QJSValue(errorMessage);
+                m_errorCallback.call(args);
+            }
+            return;
+        }
 
         qCDebug(PLASMA_MEDIAFRAME) << "Saved to" << path;
 

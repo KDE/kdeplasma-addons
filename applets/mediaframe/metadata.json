@@ -161,6 +161,9 @@
         "image/png",
         "image/svg+xml",
         "image/svg+xml-compressed",
-        "image/bmp"
+        "image/bmp",
+        "image/gif",
+        "image/webp",
+        "image/avif"
     ]
 }
