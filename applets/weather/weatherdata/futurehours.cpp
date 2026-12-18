@@ -19,7 +19,7 @@ FutureHoursPoints::FutureHoursPoints(const std::shared_ptr<FutureHours> &futureH
     }
 
     qreal minTemp = std::numeric_limits<qreal>::max();
-    qreal maxTemp = std::numeric_limits<qreal>::min();
+    qreal maxTemp = std::numeric_limits<qreal>::lowest();
     qreal minPrecipitation = std::numeric_limits<qreal>::max();
     qreal maxPrecipitation = std::numeric_limits<qreal>::lowest();
     for (int hourIndex = 0; hourIndex < m_futureHours->rowCount(); ++hourIndex) {
