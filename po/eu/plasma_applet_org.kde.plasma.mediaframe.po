@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeplasma-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-18 01:12+0000\n"
+"POT-Creation-Date: 2026-12-18 01:06+0000\n"
 "PO-Revision-Date: 2025-08-14 10:09+0200\n"
 "Last-Translator: Iñigo Salvador Azurmendi <xalba@ni.eus>\n"
 "Language-Team: Basque <kde-i18n-eu@kde.org>\n"
@@ -239,13 +239,13 @@ msgctxt "@action:button icon-only"
 msgid "Open in default image viewer"
 msgstr ""
 
-#: qml/main.qml:355
+#: qml/main.qml:371
 #, kde-format
 msgctxt "@info placeholdermessage if no media loaded"
 msgid "No media selected"
 msgstr "Ez da hedabiderik hautatu"
 
-#: qml/main.qml:359 qml/main.qml:369
+#: qml/main.qml:375 qml/main.qml:385
 #, kde-format
 msgctxt "@action:button opens settings dialog"
 msgid "Choose media…"

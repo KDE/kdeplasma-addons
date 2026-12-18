@@ -10,16 +10,16 @@ msgstr ""
 "Project-Id-Version: plasma_applet_org.kde.plasma.notes\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-16 22:45+0000\n"
-"PO-Revision-Date: 2026-11-05 13:20+0200\n"
+"PO-Revision-Date: 2026-12-17 09:13+0200\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
-"Language-Team: צוות התרגום של KDE ישראל\n"
+"Language-Team: Hebrew <kde-l10n-he@kde.org>\n"
 "Language: he\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n == 1) ? 0 : ((n == 2) ? 1 : ((n > 10 && "
 "n % 10 == 0) ? 2 : 3));\n"
-"X-Generator: Lokalize 26.08.1\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: qml/config.qml:13
 #, kde-format
@@ -82,38 +82,34 @@ msgid "A transparent sticky note"
 msgstr "פתק נצמד שקוף"
 
 #: qml/configAppearance.qml:50
-#, fuzzy, kde-format
-#| msgctxt "@item text on sticky note color option"
-#| msgid "A transparent sticky note"
+#, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A translucent sticky note"
-msgstr "פתק נצמד שקוף"
+msgstr "פתק נצמד שקוף למחצה"
 
 #: qml/configAppearance.qml:51
-#, fuzzy, kde-format
-#| msgctxt "@item text on sticky note color option"
-#| msgid "A transparent sticky note with light text"
+#, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A translucent sticky note with light text"
-msgstr "פתק נצמד שקוף עם כיתוב בהיר"
+msgstr "פתק נצמד שקוף למחצה עם כיתוב בהיר"
 
 #: qml/configAppearance.qml:52
 #, kde-format
 msgctxt "@item text on sticky note color option"
 msgid "A sticky note with a custom color"
-msgstr ""
+msgstr "פתקית נצמדת עם צבע מותאם אישית"
 
 #: qml/configAppearance.qml:79
 #, kde-format
 msgctxt "@title:window"
 msgid "Choose Note Color"
-msgstr ""
+msgstr "בחירת צבע פתקית"
 
 #: qml/configAppearance.qml:86
 #, kde-format
 msgctxt "@label"
 msgid "Note color:"
-msgstr ""
+msgstr "צבע פתקית:"
 
 #: qml/configAppearance.qml:120
 #, kde-format
@@ -121,7 +117,7 @@ msgctxt ""
 "@label one letter standing for text, shown on the button of the translucent "
 "sticky note with light text"
 msgid "A"
-msgstr ""
+msgstr "א"
 
 #: qml/configAppearance.qml:156
 #, kde-format
@@ -139,31 +135,31 @@ msgstr "%1 נק׳"
 #, kde-format
 msgctxt "@label:group radio button group"
 msgid "Text color:"
-msgstr ""
+msgstr "צבע כתב:"
 
 #: qml/configAppearance.qml:177
 #, kde-format
 msgctxt "@option:radio"
 msgid "Automatically chosen"
-msgstr ""
+msgstr "נבחר אוטומטית"
 
 #: qml/configAppearance.qml:190
 #, kde-format
 msgctxt "@option:radio opens the text color picker"
 msgid "Custom:"
-msgstr ""
+msgstr "התאמה אישית:"
 
 #: qml/configAppearance.qml:198
 #, kde-format
 msgctxt "@title:window"
 msgid "Choose Text Color"
-msgstr ""
+msgstr "בחירת צבע כתב"
 
 #: qml/configAppearance.qml:207
 #, kde-format
 msgctxt "@label"
 msgid "Preview:"
-msgstr ""
+msgstr "תצוגה מקדימה:"
 
 #: qml/main.qml:326
 #, kde-format
@@ -322,20 +318,16 @@ msgid "Transparent"
 msgstr "שקוף"
 
 #: qml/main.qml:718
-#, fuzzy, kde-format
-#| msgctxt "@item:inmenu"
-#| msgid "Transparent"
+#, kde-format
 msgctxt "@item:inmenu"
 msgid "Translucent"
-msgstr "שקוף"
+msgstr "שקוף למחצה"
 
 #: qml/main.qml:722
-#, fuzzy, kde-format
-#| msgctxt "@item:inmenu"
-#| msgid "Transparent Light"
+#, kde-format
 msgctxt "@item:inmenu"
 msgid "Translucent Light"
-msgstr "שקוף בהיר"
+msgstr "שקוף בהיר למחצה"
 
 #~ msgid "Background color"
 #~ msgstr "צבע רקע"
