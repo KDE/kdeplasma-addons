@@ -13,19 +13,21 @@
 #include <QQueue>
 #include <QThread>
 
-#include "forecastdata.h"
 #include "locationsdata.h"
+#include "weatherdata.h"
 
 #include "ion.h"
 
 /*!
  * \class IonControl
  *
- * \brief The IonControl class updates forecasts and locations
+ * \brief Coordinates weather data updates for a provider
  *
- *  Manages weather-related data updates (\c LocationsData and \c ForecastData) and handles
- *  asynchronous requests to fetch this data, coordinating with a provider's object.
- *  This class is created one per provider by \c WeatherDataMonitor .
+ * Manages updates to weather-related data (\c LocationsData and
+ * \c WeatherData) and handles asynchronous requests to retrieve this data
+ * through the provider's object.
+ *
+ * One instance is created per provider by \c WeatherDataMonitor.
  */
 class IonControl : public QObject
 {
@@ -39,9 +41,9 @@ public:
      */
     void updateLocations(const std::shared_ptr<LocationsData> &locationData);
     /*!
-     * Used to request a forecast update
+     * Used to request a weather update
      */
-    void updateForecast(const std::shared_ptr<ForecastData> &forecastData);
+    void updateWeather(const std::shared_ptr<WeatherData> &weatherData);
 
     ~IonControl() override;
 
@@ -49,8 +51,8 @@ private:
     explicit IonControl(const QString &name, const std::shared_ptr<Ion> &ion, const std::shared_ptr<QThread> &ionThread, QObject *parent = nullptr);
 
     /*!
-     * Check queues if there are any other requests to update locations or forecasts. If so
-     * calls \c updateForecast or \c updateLocations respectively.
+     * Checks whether there are any pending location or weather update requests.
+     * If so, calls \c updateLocations or \c updateWeather, respectively.
      */
     void checkQueues();
 
@@ -60,9 +62,9 @@ Q_SIGNALS:
      */
     void fetchLocationsRequest(std::shared_ptr<QPromise<std::shared_ptr<Locations>>> promise, const QString &searchString);
     /*!
-     * Used to request a forecast update from a provider(ion).
+     * Used to request a weather update from a provider(ion).
      */
-    void fetchForecastRequest(std::shared_ptr<QPromise<std::shared_ptr<Forecast>>> promise, const QString &place);
+    void fetchWeatherRequest(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QString &place);
 
 private Q_SLOTS:
     /*!
@@ -80,23 +82,23 @@ private Q_SLOTS:
     void onFetchLocationsCancelled();
 
     /*!
-     * Called when provider(ion) ended forecast update
+     * Called when provider(ion) ended weather update
      */
-    void onFetchForecastEnded();
+    void onFetchWeatherEnded();
     /*!
-     * Called, if for some reason, forecast update was cancelled
+     * Called, if for some reason, weather update was cancelled
      */
-    void onFetchForecastCancelled();
+    void onFetchWeatherCancelled();
 
 private:
     QQueue<std::shared_ptr<LocationsData>> m_locationQueue;
-    QQueue<std::shared_ptr<ForecastData>> m_forecastQueue;
+    QQueue<std::shared_ptr<WeatherData>> m_weatherQueue;
 
     std::shared_ptr<LocationsData> m_currentLocationUpdate;
-    std::shared_ptr<ForecastData> m_currentForecastUpdate;
+    std::shared_ptr<WeatherData> m_currentWeatherUpdate;
 
     std::shared_ptr<QFutureWatcher<std::shared_ptr<Locations>>> m_locationsFutureWatcher;
-    std::shared_ptr<QFutureWatcher<std::shared_ptr<Forecast>>> m_forecastFutureWatcher;
+    std::shared_ptr<QFutureWatcher<std::shared_ptr<Weather>>> m_weatherFutureWatcher;
 
     std::shared_ptr<Ion> m_ion;
     std::shared_ptr<QThread> m_fetchThread;

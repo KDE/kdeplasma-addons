@@ -15,7 +15,7 @@ ColumnLayout {
     id: root
 
     property var metaData: null
-    property var futureHours: null
+    property var hourlyForecasts: null
 
     property int invalidUnit: 0
     property int displayTemperatureUnit: 0
@@ -23,7 +23,7 @@ ColumnLayout {
 
     readonly property int minimalSpacing: Kirigami.Units.largeSpacing
 
-    readonly property int dateTimeSection: WeatherData.FutureHours.Timestamp
+    readonly property int dateTimeSection: WeatherData.HourlyForecasts.Timestamp
 
     readonly property int horizontalLabelsCount: 5
     readonly property int verticalLabelsCount: 4
@@ -35,13 +35,13 @@ ColumnLayout {
             name: "temperature"
             visible: true
             color: "red"
-            ySection: WeatherData.FutureHours.Temperature
+            ySection: WeatherData.HourlyForecasts.Temperature
             legendText: i18nc("@label", "Temperature")
             labelTextFunc: function (pointIndex) {
-                if (!root.futureHours || !root.metaData) {
+                if (!root.hourlyForecasts || !root.metaData) {
                     return "";
                 }
-                const temperature = root.futureHours.displayTemperature(pointIndex);
+                const temperature = root.hourlyForecasts.displayTemperature(pointIndex);
                 if (isNaN(temperature)) {
                     return "";
                 }
@@ -50,15 +50,15 @@ ColumnLayout {
         },
         ForecastGraph.SeriesDefinition {
             name: "probability"
-            visible: root.futureHours?.hasProbability ?? false
+            visible: root.hourlyForecasts?.hasProbability ?? false
             color: "deepskyblue"
-            ySection: WeatherData.FutureHours.ConditionProbability
+            ySection: WeatherData.HourlyForecasts.ConditionProbability
             legendText: i18nc("@label", "Chance of precipitation")
             labelTextFunc: function (pointIndex) {
-                if (!root.futureHours) {
+                if (!root.hourlyForecasts) {
                     return "";
                 }
-                const conditionProbability = root.futureHours.displayConditionProbability(pointIndex);
+                const conditionProbability = root.hourlyForecasts.displayConditionProbability(pointIndex);
                 if (isNaN(conditionProbability)) {
                     return "";
                 }
@@ -67,15 +67,15 @@ ColumnLayout {
         },
         ForecastGraph.SeriesDefinition {
             name: "precipitation"
-            visible: !(root.futureHours?.hasProbability ?? false) && (root.futureHours?.hasPrecipitation ?? false)
+            visible: !(root.hourlyForecasts?.hasProbability ?? false) && (root.hourlyForecasts?.hasPrecipitation ?? false)
             color: "deepskyblue"
-            ySection: WeatherData.FutureHours.Precipitation
+            ySection: WeatherData.HourlyForecasts.Precipitation
             legendText: i18nc("@label", "Precipitation")
             labelTextFunc: function (pointIndex) {
-                if (!root.futureHours || !root.metaData) {
+                if (!root.hourlyForecasts || !root.metaData) {
                     return "";
                 }
-                const precipitation = root.futureHours.displayPrecipitation(pointIndex);
+                const precipitation = root.hourlyForecasts.displayPrecipitation(pointIndex);
                 if (isNaN(precipitation)) {
                     return "";
                 }
@@ -100,8 +100,8 @@ ColumnLayout {
     }
 
     // Initialize the position when the data model maps its min and max bounds
-    onFutureHoursChanged: {
-        if (!root.futureHours) {
+    onHourlyForecastsChanged: {
+        if (!root.hourlyForecasts) {
             return;
         }
         // Wait for properties to bind, then align to the first index (0)
@@ -124,8 +124,8 @@ ColumnLayout {
         ForecastGraphLabels {
             id: tempLabels
 
-            readonly property real minTemp: root.futureHours?.minTemp ?? 0
-            readonly property real rawMaxTemp: root.futureHours?.maxTemp ?? 0
+            readonly property real minTemp: root.hourlyForecasts?.minTemp ?? 0
+            readonly property real rawMaxTemp: root.hourlyForecasts?.maxTemp ?? 0
             // ForecastGraphLabels divides by (max - min) to position labels, so equal min/max
             // values would produce NaN and collapse all labels to the same number.
             // Unlike precipitation, temperatures can be negative, so add a positive step
@@ -155,7 +155,7 @@ ColumnLayout {
 
             implicitHeight: forecastGraph.implicitHeight + forecastLine.timestampLabelHeight
 
-            visible: !!root.futureHours
+            visible: !!root.hourlyForecasts
 
             ForecastGraphLabels {
                 id: dateLabels
@@ -202,16 +202,16 @@ ColumnLayout {
 
                 metaData: root.metaData
 
-                minDate: root.futureHours?.firstDayDate ?? new Date()
+                minDate: root.hourlyForecasts?.firstDayDate ?? new Date()
 
-                // Use the end of the last day rather than futureHours.maxDate so each page displays a full day.
+                // Use the end of the last day rather than hourlyForecasts.maxDate so each page displays a full day.
                 // This also preserves the layout of the graph.
                 maxDate: {
-                    if (!root.futureHours?.lastDayDate) {
+                    if (!root.hourlyForecasts?.lastDayDate) {
                         return new Date();
                     }
 
-                    const maxDate = root.futureHours.lastDayDate;
+                    const maxDate = root.hourlyForecasts.lastDayDate;
                     maxDate.setHours(maxDate.getHours() + 24);
 
                     // The UTC offset can change between minDate and maxDate due to daylight
@@ -227,12 +227,12 @@ ColumnLayout {
                     return maxDate;
                 }
 
-                zoom: root.futureHours?.totalDays ?? 0
+                zoom: root.hourlyForecasts?.totalDays ?? 0
 
                 invalidUnit: root.invalidUnit
                 displayTemperatureUnit: root.displayTemperatureUnit
 
-                pointsModel: root.futureHours
+                pointsModel: root.hourlyForecasts
             }
 
             ForecastEmptyPlaceholder {
@@ -240,10 +240,10 @@ ColumnLayout {
                 anchors.centerIn: forecastGraph
                 anchors.verticalCenterOffset: forecastLine.timestampLabelHeight
                 visible: {
-                    if (!root.futureHours) {
+                    if (!root.hourlyForecasts) {
                         return false;
                     }
-                    return forecastGraph.axisX.visualMin > root.futureHours.maxDate || forecastGraph.axisX.visualMax < root.futureHours.minDate;
+                    return forecastGraph.axisX.visualMin > root.hourlyForecasts.maxDate || forecastGraph.axisX.visualMax < root.hourlyForecasts.minDate;
                 }
             }
 
@@ -277,22 +277,22 @@ ColumnLayout {
                     return Qt.formatDateTime(date, format);
                 }
 
-                hasProbability: root.futureHours?.hasProbability ?? false
-                highLowTempPresent: root.futureHours?.highLowTempPresent ?? false
+                hasProbability: root.hourlyForecasts?.hasProbability ?? false
+                highLowTempPresent: root.hourlyForecasts?.highLowTempPresent ?? false
 
-                maxTemp: root.futureHours?.maxTemp ?? 0
-                minTemp: root.futureHours?.minTemp ?? 0
+                maxTemp: root.hourlyForecasts?.maxTemp ?? 0
+                minTemp: root.hourlyForecasts?.minTemp ?? 0
             }
         }
 
         ForecastGraphLabels {
             id: precipitationLabels
 
-            readonly property bool useProbability: root.futureHours?.hasProbability ?? false
-            readonly property bool usePrecipitation: !useProbability && (root.futureHours?.hasPrecipitation ?? false)
+            readonly property bool useProbability: root.hourlyForecasts?.hasProbability ?? false
+            readonly property bool usePrecipitation: !useProbability && (root.hourlyForecasts?.hasPrecipitation ?? false)
 
-            readonly property real minPrecip: root.futureHours?.minPrecipitation ?? 0
-            readonly property real rawMaxPrecip: root.futureHours?.maxPrecipitation ?? 0
+            readonly property real minPrecip: root.hourlyForecasts?.minPrecipitation ?? 0
+            readonly property real rawMaxPrecip: root.hourlyForecasts?.maxPrecipitation ?? 0
             // ForecastGraphLabels divides by (max - min) to position labels, so equal min/max
             // values would produce NaN and collapse all labels to the same number.
             // Fallback when rawMaxPrecip <= minPrecip:

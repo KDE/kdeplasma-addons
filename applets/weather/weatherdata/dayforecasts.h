@@ -14,15 +14,15 @@
 #include <qqmlintegration.h>
 
 /*!
- * \class FutureForecast
+ * \class DayForecast
  *
  * \brief Data about part of the day
  */
-class PLASMAWEATHERDATA_EXPORT FutureForecast
+class PLASMAWEATHERDATA_EXPORT DayForecast
 {
 public:
-    explicit FutureForecast(const QDateTime &timestamp);
-    ~FutureForecast();
+    explicit DayForecast(const QDateTime &timestamp);
+    ~DayForecast();
 
     QDateTime timestamp() const;
     std::optional<QString> conditionIcon() const;
@@ -53,9 +53,9 @@ private:
 };
 
 /*!
- * \class FutureDays
+ * \class DayForecasts
  *
- * \brief Data about next days
+ * \brief Forecast data for upcoming days
  *
  * Timestamp: date of the forecast, optional,
  * period: time of day, required,
@@ -67,7 +67,7 @@ private:
  * precipitation: the amount of precipitation, optional
  * conditionProbability: chance of conditions to happen, optional
  */
-class PLASMAWEATHERDATA_EXPORT FutureDays : public QAbstractListModel
+class PLASMAWEATHERDATA_EXPORT DayForecasts : public QAbstractListModel
 {
     Q_OBJECT
     QML_ANONYMOUS
@@ -78,7 +78,7 @@ class PLASMAWEATHERDATA_EXPORT FutureDays : public QAbstractListModel
     Q_PROPERTY(int daysNumber READ daysNumber CONSTANT)
 
 public:
-    enum NextDaysModels {
+    enum DayForecastRoles {
         Timestamp = Qt::UserRole + 1,
         Period,
         ConditionIcon,
@@ -90,14 +90,14 @@ public:
         ConditionProbability,
     };
 
-    Q_ENUM(NextDaysModels)
+    Q_ENUM(DayForecastRoles)
 
-    explicit FutureDays(QObject *parent = nullptr);
-    ~FutureDays() override;
+    explicit DayForecasts(QObject *parent = nullptr);
+    ~DayForecasts() override;
 
-    void addDay(const FutureForecast &forecast);
+    void addDay(const DayForecast &forecast);
 
-    void addDays(const QList<FutureForecast> &forecasts);
+    void addDays(const QList<DayForecast> &forecasts);
 
     int rowCount(const QModelIndex &parent = QModelIndex()) const override;
     QVariant data(const QModelIndex &index, int role) const override;
@@ -111,15 +111,15 @@ private:
     QString firstDayIcon() const;
 
 private:
-    QList<FutureForecast> m_nextDays;
+    QList<DayForecast> m_dayForecasts;
 
     bool m_hasProbability;
     bool m_hasPrecipitation;
 };
 
-struct FutureDaysForeign {
+struct DayForecastsForeign {
     Q_GADGET
-    QML_FOREIGN(FutureDays)
-    QML_NAMED_ELEMENT(FutureDays)
+    QML_FOREIGN(DayForecasts)
+    QML_NAMED_ELEMENT(DayForecasts)
     QML_UNCREATABLE("Enums only")
 };

@@ -14,8 +14,8 @@
 #include <QThread>
 #include <QtPlugin>
 
-#include "forecast.h"
 #include "locations.h"
+#include "weather.h"
 
 /*!
  * \class Ion
@@ -23,8 +23,8 @@
  * \brief Interface to implement weather provider
  *
  * The main class to create a weather ion. The ion is a class that is used to request
- * locations and forecast on the locations. When inherit the main methods must be implemented:
- * \c findPlaces and \c fetchForecast to receive locations and forecasts respectively. The created
+ * locations and weather on the locations. When inherit the main methods must be implemented:
+ * \c findLocations and \c fetchWeather to receive locations and weather respectively. The created
  * class must be installed as KPlugin to be properly loaded and used. Also, the plugin must have
  * metadata added through \c K_PLUGIN_CLASS_WITH_JSON with next additional values:
  * * Quality: the quality of the class, int.
@@ -110,15 +110,15 @@ public Q_SLOTS:
      * \a promise the promise which is used to return the locations
      * \a searchString search string to search for location
      */
-    virtual void findPlaces(std::shared_ptr<QPromise<std::shared_ptr<Locations>>> promise, const QString &searchString) = 0;
+    virtual void findLocations(std::shared_ptr<QPromise<std::shared_ptr<Locations>>> promise, const QString &searchString) = 0;
 
     /*!
-     * Slot which is used to request forecast
+     * Slot which is used to request weather
      *
-     * \a promise the promise which is used to return the forecast
-     * \a placeInfo a specific string which is used to request a forecast
+     * \a promise the promise which is used to return the weather
+     * \a placeInfo a specific string which is used to request a weather
      */
-    virtual void fetchForecast(std::shared_ptr<QPromise<std::shared_ptr<Forecast>>> promise, const QString &placeInfo) = 0;
+    virtual void fetchWeather(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QString &placeInfo) = 0;
 
 protected:
     /*!

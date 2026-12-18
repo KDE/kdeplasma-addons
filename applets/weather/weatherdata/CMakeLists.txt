@@ -18,16 +18,16 @@ target_sources(plasmaweatherdata PRIVATE
     lastobservation.cpp
     metadata.h
     metadata.cpp
-    futurehours.h
-    futurehours.cpp
-    futuredays.h
-    futuredays.cpp
+    hourlyforecasts.h
+    hourlyforecasts.cpp
+    dayforecasts.h
+    dayforecasts.cpp
     station.h
     station.cpp
     warnings.h
     warnings.cpp
-    forecast.h
-    forecast.cpp
+    weather.h
+    weather.cpp
     locations.h
     locations.cpp
 )
@@ -56,11 +56,11 @@ install(FILES
         lastday.h
         lastobservation.h
         metadata.h
-        futuredays.h
-        futurehours.h
+        dayforecasts.h
+        hourlyforecasts.h
         station.h
         warnings.h
-        forecast.h
+        weather.h
         locations.h
         ${CMAKE_CURRENT_BINARY_DIR}/plasmaweatherdata_export.h
     DESTINATION ${KDE_INSTALL_INCLUDEDIR}/plasma/weather

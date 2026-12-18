@@ -16,7 +16,7 @@ RowLayout {
     property var metaData: null
     property var lastObservation: null
     property var station: null
-    property var futureDays: null
+    property var dayForecasts: null
 
     property int invalidUnit: 0
     property int displaySpeedUnit: 0
@@ -51,7 +51,7 @@ RowLayout {
         Kirigami.Icon {
             id: conditionIcon
 
-            visible: !!root.lastObservation?.conditionIcon || !!root.futureDays?.firstDayIcon
+            visible: !!root.lastObservation?.conditionIcon || !!root.dayForecasts?.firstDayIcon
 
             Layout.alignment: Qt.AlignVCenter
             Layout.preferredWidth: Kirigami.Units.iconSizes.huge
@@ -62,8 +62,8 @@ RowLayout {
                 if (!!root.lastObservation?.conditionIcon && root.lastObservation.conditionIcon !== Util.unknownWeatherIcon) {
                     return root.lastObservation.conditionIcon;
                 }
-                if (!!root.futureDays?.firstDayIcon) {
-                    return root.futureDays.firstDayIcon;
+                if (!!root.dayForecasts?.firstDayIcon) {
+                    return root.dayForecasts.firstDayIcon;
                 }
                 return Util.unknownWeatherIcon;
             }

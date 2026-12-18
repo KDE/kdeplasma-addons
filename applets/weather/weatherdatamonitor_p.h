@@ -6,8 +6,8 @@
 
 #pragma once
 
-#include "forecastdata.h"
 #include "locationsdata.h"
+#include "weatherdata.h"
 
 #include <KPluginMetaData>
 
@@ -16,11 +16,11 @@ class IonControl;
 /*!
  * \class WeatherDataMonitor
  *
- * \brief The WeatherDataMonitor class provides a way for receiving and updating forecast data.
+ * \brief Provides access to weather data and manages weather data providers
  *
- * The WeatherDataMonitor class is a singleton that manages weather data providers. It loads providers
- * as a Qt plugins, use them to retrieve locations and forecasts (based on the place info of the locations),
- * and monitors the lifecycle of the providers.
+ * A singleton that manages weather data providers. It loads providers as
+ * Qt plugins, uses them to retrieve available locations and weather data
+ * for selected locations, and monitors their lifecycle.
  */
 class WeatherDataMonitor : public QObject
 {
@@ -68,20 +68,20 @@ public:
     void updateLocationData(const std::shared_ptr<LocationsData> &locationData, const QString &searchString);
 
     /*!
-     * Return the \c std::shared_ptr to \c ForecastData associated with given provider and place info.
+     * Return the \c std::shared_ptr to \c WeatherData associated with given provider and place info.
      * If provider with such name does not exist return shared pointer with \c nullptr.
      *
      * \a providerName The name of a provider.
-     * \a placeInfo A Specific \c QString which is used by provider to retrieve forecast. Сan be obtained from LocationsData.
+     * \a placeInfo A Specific \c QString which is used by provider to retrieve weather. Сan be obtained from LocationsData.
      */
-    std::shared_ptr<ForecastData> getForecastData(const QString &providerName, const QString &placeInfo);
+    std::shared_ptr<WeatherData> getWeatherData(const QString &providerName, const QString &placeInfo);
 
     /*!
-     * updates the \c ForecastData with a new forecast
+     * updates the \c WeatherData with a new weather
      *
-     * \a forecastData The \c std::shared_ptr which points to \c ForecastData which needs to be updated.
+     * \a weatherData The \c std::shared_ptr which points to \c weatherData which needs to be updated.
      */
-    void updateForecastData(const std::shared_ptr<ForecastData> &forecastData);
+    void updateWeatherData(const std::shared_ptr<WeatherData> &weatherData);
 
     ~WeatherDataMonitor() override;
 
@@ -89,18 +89,18 @@ private:
     explicit WeatherDataMonitor(QObject *parent = nullptr);
 
     /*!
-     * Used whenever \c LocationsData or \c ForecastData is removed to clear unneeded data and unload plugin
+     * Used whenever \c LocationsData or \c WeatherData is removed to clear unneeded data and unload plugin
      */
     void finishRemoving(const QString &providerName);
 
     /*!
-     * Used by \c getLocationData or \c getForecastData, if needed, to create IonInfo and load plugin
+     * Used by \c getLocationData or \c getWeatherData, if needed, to create IonInfo and load plugin
      */
     bool createIonControl(const QString &providerName);
 
 public Q_SLOTS:
     /*!
-     * Called whenever \c getForecastData is destroyed to manage the usages of the plugin
+     * Called whenever \c getWeatherData is destroyed to manage the usages of the plugin
      */
     void onWeatherDataRemoved(const QString &providerName, const QString &place);
 
@@ -119,7 +119,7 @@ private:
     struct IonInfo {
         std::shared_ptr<IonControl> ionControl;
         int locationCount = 0;
-        QList<std::pair<QString, std::weak_ptr<ForecastData>>> forecastDataList;
+        QList<std::pair<QString, std::weak_ptr<WeatherData>>> weatherDataList;
     };
 
     QHash<QString, IonInfo> m_ionControls;

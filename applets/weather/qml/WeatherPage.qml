@@ -26,8 +26,8 @@ Kirigami.ScrollablePage {
     property int displayPrecipitationUnit: 0
 
     property var station: null
-    property var futureHours: null
-    property var futureDays: null
+    property var hourlyForecasts: null
+    property var dayForecasts: null
     property var warnings: null
     property var lastObservation: null
     property var metaData: null
@@ -45,9 +45,9 @@ Kirigami.ScrollablePage {
     rightPadding: Kirigami.Units.smallSpacing
     leftPadding: Kirigami.Units.smallSpacing
 
-    readonly property bool hasHourlyForecast: !!futureHours && futureHours.totalHours > 0
+    readonly property bool hasHourlyForecast: !!hourlyForecasts && hourlyForecasts.totalHours > 0
 
-    readonly property bool hasDayForecast: !!futureDays && futureDays.daysNumber > 0
+    readonly property bool hasDayForecast: !!dayForecasts && dayForecasts.daysNumber > 0
 
     ColumnLayout {
         id: hourlyLayout
@@ -79,7 +79,7 @@ Kirigami.ScrollablePage {
                     station: root.station
                     lastObservation: root.lastObservation
                     metaData: root.metaData
-                    futureDays: root.futureDays
+                    dayForecasts: root.dayForecasts
 
                     invalidUnit: root.invalidUnit
                     displayPressureUnit: root.displayPressureUnit
@@ -102,7 +102,7 @@ Kirigami.ScrollablePage {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
 
-                    futureHours: root.futureHours
+                    hourlyForecasts: root.hourlyForecasts
                     metaData: root.metaData
 
                     invalidUnit: root.invalidUnit
@@ -122,7 +122,7 @@ Kirigami.ScrollablePage {
 
                 hasHourlyData: root.hasHourlyForecast
 
-                futureDays: root.futureDays
+                dayForecasts: root.dayForecasts
                 metaData: root.metaData
 
                 invalidUnit: root.invalidUnit

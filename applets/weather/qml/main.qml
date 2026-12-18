@@ -20,13 +20,13 @@ PlasmoidItem {
         enabled: (root.fullRepresentationItem as FullRepresentation)?.stackDepth > 1
     }
 
-    ForecastControl {
-        id: forecastControl
+    WeatherControl {
+        id: weatherControl
         Component.onCompleted: weatherPlaceInfoChanged()
 
-        //If forecast contains new placeInfo then save it
-        onForecastChanged: {
-            const station = forecastControl.forecast?.station;
+        //If weather contains new placeInfo then save it
+        onWeatherChanged: {
+            const station = weatherControl.weather?.station;
             if (!station?.newPlaceInfo) {
                 return;
             }
@@ -39,14 +39,14 @@ PlasmoidItem {
 
     onWeatherPlaceInfoChanged: {
         if (weatherPlaceInfo.length > 0) {
-            forecastControl.setUpdateInterval(root.updateInterval);
-            forecastControl.setForecastLocation(root.weatherProvider, root.weatherPlaceInfo);
-            //If the old source property present try to fetch forecast for it
+            weatherControl.setUpdateInterval(root.updateInterval);
+            weatherControl.setWeatherLocation(root.weatherProvider, root.weatherPlaceInfo);
+            //If the old source property present try to fetch weather for it
         } else if (Plasmoid.configuration.source.length > 0) {
             const sourceDetails = Plasmoid.configuration.source.split('|');
-            forecastControl.setUpdateInterval(root.updateInterval);
+            weatherControl.setUpdateInterval(root.updateInterval);
             Plasmoid.configuration.provider = sourceDetails[0];
-            forecastControl.setForecastLocation(sourceDetails[0], Plasmoid.configuration.source);
+            weatherControl.setWeatherLocation(sourceDetails[0], Plasmoid.configuration.source);
         }
     }
 
@@ -63,7 +63,7 @@ PlasmoidItem {
     readonly property int displayVisibilityUnit: Plasmoid.configuration.visibilityUnit || VisibilityUnitListModel.defaultUnit
     readonly property int displayPrecipitationUnit: Plasmoid.configuration.precipitationUnit || PrecipitationUnitListModel.defaultUnit
 
-    property alias status: forecastControl.status
+    property alias status: weatherControl.status
 
     readonly property int invalidUnit: -1 //TODO: make KUnitConversion::InvalidUnit usable here
 
@@ -89,12 +89,12 @@ PlasmoidItem {
 
     Plasmoid.icon: {
         let iconName = Util.unknownWeatherIcon;
-        if (status === ForecastControl.NeedsConfiguration) {
+        if (status === WeatherControl.NeedsConfiguration) {
             iconName = "weather-clouds-symbolic";
-        } else if (!!forecastControl.forecast?.lastObservation?.conditionIcon && forecastControl.forecast?.lastObservation?.conditionIcon !== Util.unknownWeatherIcon) {
-            iconName = forecastControl.forecast.lastObservation.conditionIcon || "";
-        } else if (!!forecastControl.forecast?.futureDays && forecastControl.forecast.futureDays.daysNumber > 0) {
-            iconName = forecastControl.forecast?.futureDays.firstDayIcon || "";
+        } else if (!!weatherControl.weather?.lastObservation?.conditionIcon && weatherControl.weather?.lastObservation?.conditionIcon !== Util.unknownWeatherIcon) {
+            iconName = weatherControl.weather.lastObservation.conditionIcon || "";
+        } else if (!!weatherControl.weather?.dayForecasts && weatherControl.weather.dayForecasts.daysNumber > 0) {
+            iconName = weatherControl.weather?.dayForecasts.firstDayIcon || "";
         }
 
         if (inPanel) {
@@ -103,15 +103,15 @@ PlasmoidItem {
 
         return iconName;
     }
-    Plasmoid.title: status === ForecastControl.NeedsConfiguration ? i18nc("@info:usagetip Minimize the length of this string so it is as short as possible! Omitting or changing words is fine as long as the original meaning is retained.", "Set up Weather Report…") : null
-    Plasmoid.busy: status === ForecastControl.Connecting
-    Plasmoid.configurationRequired: status === ForecastControl.NeedsConfiguration
-    Plasmoid.status: status === ForecastControl.NeedsConfiguration ? PlasmaCore.Types.PassiveStatus : PlasmaCore.Types.ActiveStatus
+    Plasmoid.title: status === WeatherControl.NeedsConfiguration ? i18nc("@info:usagetip Minimize the length of this string so it is as short as possible! Omitting or changing words is fine as long as the original meaning is retained.", "Set up Weather Report…") : null
+    Plasmoid.busy: status === WeatherControl.Connecting
+    Plasmoid.configurationRequired: status === WeatherControl.NeedsConfiguration
+    Plasmoid.status: status === WeatherControl.NeedsConfiguration ? PlasmaCore.Types.PassiveStatus : PlasmaCore.Types.ActiveStatus
 
-    toolTipMainText: !!forecastControl.forecast?.station?.place || status === !ForecastControl.NeedsConfiguration ? forecastControl.forecast.station.place : ""
+    toolTipMainText: !!weatherControl.weather?.station?.place || status === !WeatherControl.NeedsConfiguration ? weatherControl.weather.station.place : ""
 
     toolTipSubText: {
-        if (status === ForecastControl.NeedsConfiguration) {
+        if (status === WeatherControl.NeedsConfiguration) {
             return i18nc("@info:tooltip", "Click to choose a location and monitor the weather there");
         }
 
@@ -119,29 +119,29 @@ PlasmoidItem {
             return i18nc("@info:placeholder", "Unable to load weather forecast");
         }
 
-        if (!forecastControl.forecast?.station?.place) {
+        if (!weatherControl.weather?.station?.place) {
             return "";
         }
 
         const tooltips = [];
 
-        let isTemperaturePresent = !isNaN(forecastControl.forecast.lastObservation?.temperature) && !!forecastControl.forecast.metaData?.temperatureUnit;
+        let isTemperaturePresent = !isNaN(weatherControl.weather.lastObservation?.temperature) && !!weatherControl.weather.metaData?.temperatureUnit;
         if (Plasmoid.configuration.showTemperatureInTooltip && isTemperaturePresent) {
-            let temperature = Util.temperatureToDisplayString(root.displayTemperatureUnit, forecastControl.forecast.lastObservation.temperature, forecastControl.forecast.metaData.temperatureUnit, true, false);
-            if (!!forecastControl.forecast.lastObservation?.currentConditions && temperature) {
-                tooltips.push(i18nc("weather condition + temperature", "%1 %2", forecastControl.forecast.lastObservation.currentConditions, temperature));
-            } else if (!!forecastControl.forecast.lastObservation?.currentConditions || temperature) {
-                tooltips.push(forecastControl.forecast.lastObservation.currentConditions || temperature);
+            let temperature = Util.temperatureToDisplayString(root.displayTemperatureUnit, weatherControl.weather.lastObservation.temperature, weatherControl.weather.metaData.temperatureUnit, true, false);
+            if (!!weatherControl.weather.lastObservation?.currentConditions && temperature) {
+                tooltips.push(i18nc("weather condition + temperature", "%1 %2", weatherControl.weather.lastObservation.currentConditions, temperature));
+            } else if (!!weatherControl.weather.lastObservation?.currentConditions || temperature) {
+                tooltips.push(weatherControl.weather.lastObservation.currentConditions || temperature);
             }
         }
 
-        let isWindSpeedPresent = !!forecastControl.forecast.lastObservation?.windSpeed && !!forecastControl.forecast.metaData?.windSpeedUnit;
+        let isWindSpeedPresent = !!weatherControl.weather.lastObservation?.windSpeed && !!weatherControl.weather.metaData?.windSpeedUnit;
         if (Plasmoid.configuration.showWindInTooltip && isWindSpeedPresent) {
-            let windSpeed = windSpeedToString(forecastControl.forecast.lastObservation.windSpeed, forecastControl.forecast.metaData.windSpeedUnit);
-            if (!!forecastControl.forecast.lastObservation?.windDirection && forecastControl.forecast.lastObservation.windDirection !== "") {
-                let windDirection = i18nc("wind direction", forecastControl.forecast.lastObservation.windDirection);
-                if (!!forecastControl.forecast.lastObservation.windGust && forecastControl.forecast.lastObservation.windGust !== 0.0) {
-                    let windGust = Util.valueToDisplayString(root.displaySpeedUnit, forecastControl.forecast.lastObservation.windGust, forecastControl.forecast.metaData.windSpeedUnit, 1);
+            let windSpeed = windSpeedToString(weatherControl.weather.lastObservation.windSpeed, weatherControl.weather.metaData.windSpeedUnit);
+            if (!!weatherControl.weather.lastObservation?.windDirection && weatherControl.weather.lastObservation.windDirection !== "") {
+                let windDirection = i18nc("wind direction", weatherControl.weather.lastObservation.windDirection);
+                if (!!weatherControl.weather.lastObservation.windGust && weatherControl.weather.lastObservation.windGust !== 0.0) {
+                    let windGust = Util.valueToDisplayString(root.displaySpeedUnit, weatherControl.weather.lastObservation.windGust, weatherControl.weather.metaData.windSpeedUnit, 1);
                     tooltips.push(i18nc("winddirection windspeed (windgust)", "%1 %2 (%3)", windDirection, windSpeed, windGust));
                 } else {
                     tooltips.push(i18nc("winddirection windspeed", "%1 %2", windDirection, windSpeed));
@@ -151,19 +151,19 @@ PlasmoidItem {
             }
         }
 
-        let isPressurePresent = !!forecastControl.forecast.lastObservation?.pressure && !!forecastControl.forecast.metaData?.pressureUnit;
+        let isPressurePresent = !!weatherControl.weather.lastObservation?.pressure && !!weatherControl.weather.metaData?.pressureUnit;
         if (Plasmoid.configuration.showPressureInTooltip && isPressurePresent) {
-            const pressure = Util.valueToDisplayString(root.displayPressureUnit, forecastControl.forecast.lastObservation.pressure, forecastControl.forecast.metaData.pressureUnit, 2);
-            if (!!forecastControl.forecast.lastObservation?.pressureTendency) {
-                tooltips.push(i18nc("pressure (tendency)", "%1 (%2)", pressure, forecastControl.forecast.lastObservation.pressureTendency));
+            const pressure = Util.valueToDisplayString(root.displayPressureUnit, weatherControl.weather.lastObservation.pressure, weatherControl.weather.metaData.pressureUnit, 2);
+            if (!!weatherControl.weather.lastObservation?.pressureTendency) {
+                tooltips.push(i18nc("pressure (tendency)", "%1 (%2)", pressure, weatherControl.weather.lastObservation.pressureTendency));
             } else {
                 tooltips.push(pressure);
             }
         }
 
-        let isHumidityPresent = !!forecastControl.forecast.lastObservation?.humidity && !!forecastControl.forecast.lastObservation?.humidityUnit;
+        let isHumidityPresent = !!weatherControl.weather.lastObservation?.humidity && !!weatherControl.weather.lastObservation?.humidityUnit;
         if (Plasmoid.configuration.showHumidityInTooltip && isHumidityPresent) {
-            let humidity = Util.percentToDisplayString(forecastControl.forecast.lastObservation.humidity);
+            let humidity = Util.percentToDisplayString(weatherControl.weather.lastObservation.humidity);
             tooltips.push(i18nc("@info:tooltip fragment, %1 is humidity in configured unit", "Humidity: %1", humidity));
         }
 
@@ -175,8 +175,8 @@ PlasmoidItem {
     // - The ability to show text below or beside the icon
     // TODO remove once it gains those features.
     compactRepresentation: CompactRepresentation {
-        metaData: forecastControl.forecast?.metaData
-        lastObservation: forecastControl.forecast?.lastObservation
+        metaData: weatherControl.weather?.metaData
+        lastObservation: weatherControl.weather?.lastObservation
         displayTemperatureUnit: root.displayTemperatureUnit
         onToggleExpandedRequested: root.expanded = !root.expanded
     }
@@ -191,11 +191,11 @@ PlasmoidItem {
         displayVisibilityUnit: root.displayVisibilityUnit
         displayPrecipitationUnit: root.displayPrecipitationUnit
 
-        station: forecastControl.forecast?.station
-        futureHours: forecastControl.forecast?.futureHours
-        futureDays: forecastControl.forecast?.futureDays
-        warnings: forecastControl.forecast?.warnings
-        lastObservation: forecastControl.forecast?.lastObservation
-        metaData: forecastControl.forecast?.metaData
+        station: weatherControl.weather?.station
+        hourlyForecasts: weatherControl.weather?.hourlyForecasts
+        dayForecasts: weatherControl.weather?.dayForecasts
+        warnings: weatherControl.weather?.warnings
+        lastObservation: weatherControl.weather?.lastObservation
+        metaData: weatherControl.weather?.metaData
     }
 }

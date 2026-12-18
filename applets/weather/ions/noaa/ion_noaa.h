@@ -15,8 +15,8 @@
 #include <QDateTime>
 #include <QXmlStreamReader>
 
-#include <forecast.h>
 #include <locations.h>
+#include <weather.h>
 
 class KJob;
 namespace KIO
@@ -95,9 +95,9 @@ public:
     NOAAIon(QObject *parent, const QVariantList &args);
     ~NOAAIon() override;
 
-    void findPlaces(std::shared_ptr<QPromise<std::shared_ptr<Locations>>> promise, const QString &searchString) override;
+    void findLocations(std::shared_ptr<QPromise<std::shared_ptr<Locations>>> promise, const QString &searchString) override;
 
-    void fetchForecast(std::shared_ptr<QPromise<std::shared_ptr<Forecast>>> promise, const QString &placeInfo) override;
+    void fetchWeather(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QString &placeInfo) override;
 
 private:
     void updateWeather();
@@ -173,5 +173,5 @@ private:
     QString m_newPlaceInfo;
 
     std::shared_ptr<QPromise<std::shared_ptr<Locations>>> m_locationPromise;
-    std::shared_ptr<QPromise<std::shared_ptr<Forecast>>> m_forecastPromise;
+    std::shared_ptr<QPromise<std::shared_ptr<Weather>>> m_weatherPromise;
 };

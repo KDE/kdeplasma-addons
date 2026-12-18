@@ -4,9 +4,9 @@
 */
 
 #pragma once
-#include "forecast.h"
 #include "ion.h"
 #include "locations.h"
+#include "weather.h"
 
 #include <memory>
 
@@ -21,9 +21,9 @@ public:
     explicit OpenMeteoIon(QObject *parent = nullptr);
     ~OpenMeteoIon() override;
 
-    void findPlaces(std::shared_ptr<QPromise<std::shared_ptr<Locations>>> promise, const QString &searchString) override;
+    void findLocations(std::shared_ptr<QPromise<std::shared_ptr<Locations>>> promise, const QString &searchString) override;
 
-    void fetchForecast(std::shared_ptr<QPromise<std::shared_ptr<Forecast>>> promise, const QString &placeInfo) override;
+    void fetchWeather(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QString &placeInfo) override;
 
 private:
     struct Private;

@@ -30,7 +30,7 @@
  * "Snowfall Unit": int, kunitconversion enum number for the unit with Record Snowfall, required if snowfall is given
  * "Precip Unit": int, kunitconversion enum number for the unit with recip, required if precipitation is given
  * "Credit": string, credit line for the data, required
- * "Credit Url": string, url related to the credit for the data (can be also webpage with more forecast), optional
+ * "Credit Url": string, url related to the credit for the data (can be also webpage with more weather), optional
  */
 class PLASMAWEATHERDATA_EXPORT MetaData
 {

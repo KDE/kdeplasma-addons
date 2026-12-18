@@ -9,8 +9,8 @@
 #include <plasmaweatherdata_export.h>
 
 #include "currentday.h"
-#include "futuredays.h"
-#include "futurehours.h"
+#include "dayforecasts.h"
+#include "hourlyforecasts.h"
 #include "lastday.h"
 #include "lastobservation.h"
 #include "metadata.h"
@@ -18,19 +18,20 @@
 #include "warnings.h"
 
 /*!
- * \class Forecast
+ * \class Weather
  *
- * \brief Weather forecast
+ * \brief Weather information for a location
  *
- * station: forecast station, required,
- * metaData: metadata with additional info, required,
- * lastObservation: last received observation, optional,
- * lastDay: data about last day, optional,
- * currentDay: data about current day, optional
- * warnings: data obout warnings, optional
- * futureDays: data obout future days, optional
+ * station: weather station, required,
+ * metaData: metadata with additional information, required,
+ * lastObservation: latest weather observation, optional,
+ * lastDay: data about the previous day, optional,
+ * currentDay: data about the current day, optional,
+ * warnings: weather warnings, optional,
+ * dayForecasts: forecast data for upcoming days, optional,
+ * hourlyForecasts: hourly forecast data, optional.
  */
-class PLASMAWEATHERDATA_EXPORT Forecast
+class PLASMAWEATHERDATA_EXPORT Weather
 {
     Q_GADGET
 
@@ -41,12 +42,12 @@ class PLASMAWEATHERDATA_EXPORT Forecast
     Q_PROPERTY(QVariant currentDay READ currentDay CONSTANT)
 
     Q_PROPERTY(Warnings *warnings READ warnings CONSTANT)
-    Q_PROPERTY(FutureDays *futureDays READ futureDays CONSTANT)
-    Q_PROPERTY(FutureHours *futureHours READ futureHours CONSTANT)
+    Q_PROPERTY(DayForecasts *dayForecasts READ dayForecasts CONSTANT)
+    Q_PROPERTY(HourlyForecasts *hourlyForecasts READ hourlyForecasts CONSTANT)
 
 public:
-    Forecast();
-    ~Forecast();
+    Weather();
+    ~Weather();
 
     bool isError() const;
     QVariant station() const;
@@ -54,8 +55,8 @@ public:
     QVariant currentDay() const;
     QVariant lastDay() const;
     QVariant lastObservation() const;
-    FutureDays *futureDays() const;
-    FutureHours *futureHours() const;
+    DayForecasts *dayForecasts() const;
+    HourlyForecasts *hourlyForecasts() const;
     Warnings *warnings() const;
 
     void setError();
@@ -64,8 +65,8 @@ public:
     void setCurrentDay(const CurrentDay &currentDay);
     void setLastDay(const LastDay &lastDay);
     void setLastObservation(const LastObservation &lastObservation);
-    void setFutureDays(std::shared_ptr<FutureDays> nextDays);
-    void setFutureHours(std::shared_ptr<FutureHours> futureHours);
+    void setDayForecasts(std::shared_ptr<DayForecasts> dayForecasts);
+    void setHourlyForecasts(std::shared_ptr<HourlyForecasts> hourlyForecasts);
     void setWarnings(std::shared_ptr<Warnings> warnings);
 
 private:
@@ -76,9 +77,9 @@ private:
     std::optional<CurrentDay> m_currentDay;
     std::optional<LastDay> m_lastDay;
     std::optional<LastObservation> m_lastObservation;
-    std::shared_ptr<FutureDays> m_futureDays;
-    std::shared_ptr<FutureHours> m_futureHours;
+    std::shared_ptr<DayForecasts> m_dayForecasts;
+    std::shared_ptr<HourlyForecasts> m_hourlyForecasts;
     std::shared_ptr<Warnings> m_warnings;
 };
 
-Q_DECLARE_METATYPE(Forecast)
+Q_DECLARE_METATYPE(Weather)

@@ -130,7 +130,7 @@ void DWDIon::clearForecastData()
     m_sunriseTime = {};
     m_sunsetTime = {};
     m_forecast.reset();
-    m_forecastPromise.reset();
+    m_weatherPromise.reset();
 }
 
 void DWDIon::clearLocationData()
@@ -139,7 +139,7 @@ void DWDIon::clearLocationData()
     m_locationsData.clear();
 }
 
-void DWDIon::findPlaces(std::shared_ptr<QPromise<std::shared_ptr<Locations>>> promise, const QString &searchString)
+void DWDIon::findLocations(std::shared_ptr<QPromise<std::shared_ptr<Locations>>> promise, const QString &searchString)
 {
     m_locationPromise = promise;
 
@@ -185,15 +185,15 @@ void DWDIon::places_slotJobFinished(KJob *job)
     clearLocationData();
 }
 
-void DWDIon::fetchForecast(std::shared_ptr<QPromise<std::shared_ptr<Forecast>>> promise, const QString &placeInfo)
+void DWDIon::fetchWeather(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QString &placeInfo)
 {
-    m_forecastPromise = promise;
+    m_weatherPromise = promise;
 
-    m_forecastPromise->start();
+    m_weatherPromise->start();
 
-    if (m_forecastPromise->isCanceled()) {
-        m_forecastPromise->finish();
-        m_forecastPromise.reset();
+    if (m_weatherPromise->isCanceled()) {
+        m_weatherPromise->finish();
+        m_weatherPromise.reset();
         return;
     }
 
@@ -202,20 +202,20 @@ void DWDIon::fetchForecast(std::shared_ptr<QPromise<std::shared_ptr<Forecast>>> 
 
     if (info.size() == 4 && info[1] == "weather"_L1 && !m_isLegacy) {
         m_isLegacy = true;
-        fetchForecast(m_forecastPromise, info[2] + '|'_L1 + info[3]);
+        fetchWeather(m_weatherPromise, info[2] + '|'_L1 + info[3]);
         return;
     }
 
     if (info.count() != 2) {
-        m_forecastPromise->finish();
-        m_forecastPromise.reset();
+        m_weatherPromise->finish();
+        m_weatherPromise.reset();
         return;
     }
 
     m_weatherName = info.first();
     m_weatherID = info.last();
 
-    m_forecast = std::make_shared<Forecast>();
+    m_forecast = std::make_shared<Weather>();
 
     // Fetch forecast data
     const auto getJob = requestAPIJob(QUrl(FORECAST_URL.arg(m_weatherID)), m_forecastData);
@@ -236,9 +236,9 @@ void DWDIon::measure_slotJobFinished(KJob *job)
         qCWarning(WEATHER::ION::DWD) << "no measurements received" << job->errorText();
     }
 
-    if (m_forecastPromise->isCanceled() || m_forecastInvalid) {
+    if (m_weatherPromise->isCanceled() || m_forecastInvalid) {
         if (!m_isForecastsDataPending) {
-            m_forecastPromise->finish();
+            m_weatherPromise->finish();
             clearForecastData();
         }
         return;
@@ -258,9 +258,9 @@ void DWDIon::forecast_slotJobFinished(KJob *job)
         m_forecastInvalid = true;
     }
 
-    if (m_forecastPromise->isCanceled() || m_forecastInvalid) {
+    if (m_weatherPromise->isCanceled() || m_forecastInvalid) {
         if (!m_isMeasureDataPending) {
-            m_forecastPromise->finish();
+            m_weatherPromise->finish();
             clearForecastData();
         }
         return;
@@ -384,7 +384,7 @@ bool DWDIon::parseForecastData(const QByteArray &data)
 
     const qsizetype count = std::min(tempList.size(), iconList.size());
 
-    const auto futureHours = std::make_shared<FutureHours>();
+    const auto hourlyForecasts = std::make_shared<HourlyForecasts>();
 
     for (qsizetype hourNumber = 0; hourNumber < count; ++hourNumber) {
         const qlonglong timestamp = start + (static_cast<qlonglong>(hourNumber) * timeStep);
@@ -398,19 +398,19 @@ bool DWDIon::parseForecastData(const QByteArray &data)
             continue;
         }
 
-        FutureHourForecast futureForecast(QDateTime::fromMSecsSinceEpoch(timestamp));
+        HourlyForecast hourlyForecast(QDateTime::fromMSecsSinceEpoch(timestamp));
 
         if (hourNumber < tempList.size()) {
             const auto temp = parseNumber(tempList[hourNumber]);
             if (temp.has_value()) {
-                futureForecast.setTemperature(temp.value());
+                hourlyForecast.setTemperature(temp.value());
             }
         }
 
         if (hourNumber < precipList.size()) {
             const auto precipitation = parseNumber(precipList[hourNumber]);
             if (precipitation.has_value()) {
-                futureForecast.setPrecipitation(precipitation.value());
+                hourlyForecast.setPrecipitation(precipitation.value());
             }
         }
 
@@ -423,22 +423,22 @@ bool DWDIon::parseForecastData(const QByteArray &data)
             int iconCode = iconList.value(hourNumber).toInt(&iconCodeValid);
             if (iconCodeValid) {
                 if (isDay) {
-                    futureForecast.setConditionIcon(getWeatherIcon(dayIcons().value(iconCode)));
+                    hourlyForecast.setConditionIcon(getWeatherIcon(dayIcons().value(iconCode)));
                 } else {
-                    futureForecast.setConditionIcon(getWeatherIcon(nightIcons().value(iconCode)));
+                    hourlyForecast.setConditionIcon(getWeatherIcon(nightIcons().value(iconCode)));
                 }
             }
         }
 
-        futureHours->addHour(futureForecast);
+        hourlyForecasts->addHour(hourlyForecast);
     }
 
-    m_forecast->setFutureHours(futureHours);
+    m_forecast->setHourlyForecasts(hourlyForecasts);
 
     // Day Forecast data
     QVariantList daysList = weatherMap[u"days"_s].toList();
 
-    auto futureDays = std::make_shared<FutureDays>();
+    auto dayForecasts = std::make_shared<DayForecasts>();
 
     int dayNumber = 0;
 
@@ -446,27 +446,27 @@ bool DWDIon::parseForecastData(const QByteArray &data)
         QMap dayMap = day.toMap();
         QString period = dayMap[u"dayDate"_s].toString();
 
-        FutureForecast futureForecast(QDateTime::fromString(period, u"yyyy-MM-dd"_s));
+        DayForecast dayForecast(QDateTime::fromString(period, u"yyyy-MM-dd"_s));
 
         const auto tempHigh = parseNumber(dayMap[u"temperatureMax"_s]);
         if (tempHigh.has_value()) {
-            futureForecast.setHighTemp(tempHigh.value());
+            dayForecast.setHighTemp(tempHigh.value());
         }
 
         const auto tempLow = parseNumber(dayMap[u"temperatureMin"_s]);
         if (tempLow.has_value()) {
-            futureForecast.setLowTemp(tempLow.value());
+            dayForecast.setLowTemp(tempLow.value());
         }
 
         const auto precipitation = parseNumber(dayMap[u"precipitation"_s]);
         if (precipitation.has_value()) {
-            futureForecast.setPrecipitation(precipitation.value());
+            dayForecast.setPrecipitation(precipitation.value());
         }
 
         bool iconNameValid = false;
         const auto iconName = (dayMap[u"icon"_s].toInt(&iconNameValid));
         if (iconNameValid) {
-            futureForecast.setConditionIcon(getWeatherIcon(dayIcons().value(iconName)));
+            dayForecast.setConditionIcon(getWeatherIcon(dayIcons().value(iconName)));
         }
 
         if (dayNumber == 0) {
@@ -481,7 +481,7 @@ bool DWDIon::parseForecastData(const QByteArray &data)
             }
         }
 
-        futureDays->addDay(futureForecast);
+        dayForecasts->addDay(dayForecast);
 
         dayNumber++;
         // Only get the next 7 days (including today)
@@ -490,7 +490,7 @@ bool DWDIon::parseForecastData(const QByteArray &data)
         }
     }
 
-    m_forecast->setFutureDays(futureDays);
+    m_forecast->setDayForecasts(dayForecasts);
 
     // Warnings data
     QVariantList warningData = weatherMap[u"warnings"_s].toList();
@@ -625,7 +625,7 @@ void DWDIon::updateWeather()
     qCDebug(WEATHER::ION::DWD) << "Updating weather";
 
     if (!parseForecastData(m_forecastData)) {
-        m_forecastPromise->finish();
+        m_weatherPromise->finish();
         clearForecastData();
         return;
     }
@@ -657,8 +657,8 @@ void DWDIon::updateWeather()
 
     qCDebug(WEATHER::ION::DWD) << "Forecast received. Return";
 
-    m_forecastPromise->addResult(m_forecast);
-    m_forecastPromise->finish();
+    m_weatherPromise->addResult(m_forecast);
+    m_weatherPromise->finish();
     clearForecastData();
 }
 
