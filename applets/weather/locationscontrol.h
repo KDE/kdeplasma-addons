@@ -60,7 +60,7 @@ public:
     Q_INVOKABLE QVariant getProviderByIndex(int position);
     /*!
      * return placeInfo related to location at \c position. It then can
-     * be used to retrieve forecast by this info.
+     * be used to retrieve weather by this info.
      */
     Q_INVOKABLE QVariant getPlaceInfoByIndex(int position);
 

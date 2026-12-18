@@ -13,8 +13,8 @@
 #include <QDateTime>
 #include <QXmlStreamReader>
 
-#include <forecast.h>
 #include <locations.h>
+#include <weather.h>
 
 class KJob;
 namespace KIO
@@ -165,20 +165,20 @@ public:
     explicit EnvCanadaIon(QObject *parent, const QVariantList &args);
     ~EnvCanadaIon() override;
 
-    void findPlaces(std::shared_ptr<QPromise<std::shared_ptr<Locations>>> promise, const QString &searchString) override;
+    void findLocations(std::shared_ptr<QPromise<std::shared_ptr<Locations>>> promise, const QString &searchString) override;
 
-    void fetchForecast(std::shared_ptr<QPromise<std::shared_ptr<Forecast>>> promise, const QString &placeInfo) override;
+    void fetchWeather(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QString &placeInfo) override;
 
 private:
     void updateWeather();
 
     // helper functions used to update forecast days in updateWeather
-    FutureForecast forecastInfoToFutureForecast(const std::shared_ptr<WeatherData::DayForecastInfo> &info);
+    DayForecast forecastInfoToDayForecast(const std::shared_ptr<WeatherData::DayForecastInfo> &info);
     QDateTime dateTimeForForecastPeriod(const QString &periodName, const QDate &issueDate) const;
     std::optional<qreal> meanValue(const std::optional<qreal> &dayValue, const std::optional<qreal> &nightValue);
     std::optional<qreal> minValue(const std::optional<qreal> &dayValue, const std::optional<qreal> &nightValue);
     std::optional<qreal> maxValue(const std::optional<qreal> &dayValue, const std::optional<qreal> &nightValue);
-    FutureForecast combineForecasts(const FutureForecast &dayForecast, const std::optional<FutureForecast> &nightForecast);
+    DayForecast combineForecasts(const DayForecast &dayForecast, const std::optional<DayForecast> &nightForecast);
 
     ConditionIcons conditionIconFromCode(int code) const;
     ConditionIcons forecastIconFromCode(int code) const;
@@ -269,7 +269,7 @@ private:
     QString m_legacyPlaceInfo;
 
     std::shared_ptr<QPromise<std::shared_ptr<Locations>>> m_locationPromise;
-    std::shared_ptr<QPromise<std::shared_ptr<Forecast>>> m_forecastPromise;
+    std::shared_ptr<QPromise<std::shared_ptr<Weather>>> m_weatherPromise;
 };
 
 Q_DECLARE_TYPEINFO(WeatherData::DayForecastInfo, Q_RELOCATABLE_TYPE);

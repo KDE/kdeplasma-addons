@@ -18,11 +18,11 @@
  *
  * \brief Data about hour of the day
  */
-class PLASMAWEATHERDATA_EXPORT FutureHourForecast
+class PLASMAWEATHERDATA_EXPORT HourlyForecast
 {
 public:
-    explicit FutureHourForecast(const QDateTime &timestamp);
-    ~FutureHourForecast();
+    explicit HourlyForecast(const QDateTime &timestamp);
+    ~HourlyForecast();
 
     QDateTime timestamp() const;
 
@@ -47,7 +47,7 @@ private:
     std::optional<qreal> m_conditionProbability;
 };
 
-class PLASMAWEATHERDATA_EXPORT FutureHours : public QAbstractTableModel
+class PLASMAWEATHERDATA_EXPORT HourlyForecasts : public QAbstractTableModel
 {
     Q_OBJECT
     QML_ANONYMOUS
@@ -76,11 +76,11 @@ public:
 
     Q_ENUM(RowsData)
 
-    explicit FutureHours(QObject *parent = nullptr);
-    ~FutureHours() override;
+    explicit HourlyForecasts(QObject *parent = nullptr);
+    ~HourlyForecasts() override;
 
-    void addHour(const FutureHourForecast &forecast);
-    void addHours(const QList<FutureHourForecast> &forecasts);
+    void addHour(const HourlyForecast &forecast);
+    void addHours(const QList<HourlyForecast> &forecasts);
 
     int rowCount(const QModelIndex &parent = QModelIndex()) const override;
     int columnCount(const QModelIndex &parent = QModelIndex()) const override;
@@ -117,12 +117,12 @@ private:
     qreal m_minPrecipitation;
     qreal m_maxPrecipitation;
 
-    QList<FutureHourForecast> m_allHours;
+    QList<HourlyForecast> m_allHours;
 };
 
-struct FutureHoursForeign {
+struct HourlyForecastsForeign {
     Q_GADGET
-    QML_FOREIGN(FutureHours)
-    QML_NAMED_ELEMENT(FutureHours)
+    QML_FOREIGN(HourlyForecasts)
+    QML_NAMED_ELEMENT(HourlyForecasts)
     QML_UNCREATABLE("Enums only")
 };

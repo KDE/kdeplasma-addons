@@ -28,8 +28,8 @@ PlasmaExtras.Representation {
     property int displayPrecipitationUnit: 0
 
     property var station: null
-    property var futureHours: null
-    property var futureDays: null
+    property var hourlyForecasts: null
+    property var dayForecasts: null
     property var warnings: null
     property var lastObservation: null
     property var metaData: null
@@ -69,7 +69,7 @@ PlasmaExtras.Representation {
         anchors.centerIn: parent
         anchors.margins: Kirigami.Units.gridUnit
         // when not in panel, a configure button is already shown for needsConfiguration
-        visible: (root.status === ForecastControl.NeedsConfiguration) && (Plasmoid.formFactor === PlasmaCore.Types.Vertical || Plasmoid.formFactor === PlasmaCore.Types.Horizontal)
+        visible: (root.status === WeatherControl.NeedsConfiguration) && (Plasmoid.formFactor === PlasmaCore.Types.Vertical || Plasmoid.formFactor === PlasmaCore.Types.Horizontal)
         iconName: "mark-location"
         text: i18nc("@info PlaceholderMessage text", "Please set your location")
         helpfulAction: QQC2.Action {
@@ -86,14 +86,14 @@ PlasmaExtras.Representation {
         anchors.centerIn: parent
         anchors.margins: Kirigami.Units.largeSpacing * 4
         width: Math.min(parent.width, Kirigami.Units.gridUnit * 20)
-        visible: root.status === ForecastControl.Timeout
+        visible: root.status === WeatherControl.Timeout
         iconName: "network-disconnect"
         text: !!root.station?.place ? i18nc("@info:status PlaceholderMessage text", "Unable to retrieve weather information for %1", root.station.place) : i18nc("@info:status PlaceholderMessage text", "Unable to retrieve weather information")
         explanation: i18nc("@info:usagetip", "The network request timed out, possibly due to a server outage at the weather station provider. Check again later.")
     }
 
     PlasmaExtras.PlaceholderMessage {
-        visible: !stack.visible && root.status === ForecastControl.Normal
+        visible: !stack.visible && root.status === WeatherControl.Normal
         anchors.centerIn: parent
         anchors.margins: Kirigami.Units.largeSpacing * 4
         width: Math.min(parent.width, Kirigami.Units.gridUnit * 20)
@@ -107,7 +107,7 @@ PlasmaExtras.Representation {
     QQC2.BusyIndicator {
         id: busy
         anchors.centerIn: parent
-        visible: root.status === ForecastControl.Connecting
+        visible: root.status === WeatherControl.Connecting
     }
 
     Kirigami.PageRow {
@@ -115,7 +115,7 @@ PlasmaExtras.Representation {
 
         anchors.fill: parent
 
-        visible: root.status === ForecastControl.Normal && ((!!root.futureDays && root.futureDays.daysNumber > 0) || (!!root.futureHours && root.futureHours.totalHours > 0))
+        visible: root.status === WeatherControl.Normal && ((!!root.dayForecasts && root.dayForecasts.daysNumber > 0) || (!!root.hourlyForecasts && root.hourlyForecasts.totalHours > 0))
 
         initialPage: weatherPage
 
@@ -137,8 +137,8 @@ PlasmaExtras.Representation {
             displayPrecipitationUnit: root.displayPrecipitationUnit
 
             station: root.station
-            futureHours: root.futureHours
-            futureDays: root.futureDays
+            hourlyForecasts: root.hourlyForecasts
+            dayForecasts: root.dayForecasts
             warnings: root.warnings
             lastObservation: root.lastObservation
             metaData: root.metaData

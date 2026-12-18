@@ -312,7 +312,7 @@ OpenMeteoIon::OpenMeteoIon(QObject *parent)
 
 OpenMeteoIon::~OpenMeteoIon() = default;
 
-void OpenMeteoIon::findPlaces(std::shared_ptr<QPromise<std::shared_ptr<Locations>>> promise, const QString &query)
+void OpenMeteoIon::findLocations(std::shared_ptr<QPromise<std::shared_ptr<Locations>>> promise, const QString &query)
 {
     promise->start();
     auto job = KIO::storedGet(searchPlacesUrl(query), KIO::Reload, KIO::HideProgressInfo);
@@ -347,7 +347,7 @@ void OpenMeteoIon::findPlaces(std::shared_ptr<QPromise<std::shared_ptr<Locations
         Qt::SingleShotConnection);
 }
 
-void OpenMeteoIon::fetchForecast(std::shared_ptr<QPromise<std::shared_ptr<Forecast>>> promise, const QString &placeInfo)
+void OpenMeteoIon::fetchWeather(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QString &placeInfo)
 {
     promise->start();
     const auto coords = placeInfo.split(u"||"_s);
@@ -374,7 +374,7 @@ void OpenMeteoIon::fetchForecast(std::shared_ptr<QPromise<std::shared_ptr<Foreca
                 return;
             }
 
-            const auto data = std::make_shared<Forecast>();
+            const auto data = std::make_shared<Weather>();
             qCDebug(IONENGINE_OPEN_METEO) << "validated" << res.value();
             const QJsonObject j = std::move(res).value();
             const QJsonObject current = j[u"current"_s].toObject();
@@ -407,40 +407,40 @@ void OpenMeteoIon::fetchForecast(std::shared_ptr<QPromise<std::shared_ptr<Foreca
             lastObservation.setHumidity(current[u"relative_humidity_2m"_s].toDouble());
             data->setLastObservation(lastObservation);
 
-            const auto futureHours = std::make_shared<FutureHours>();
+            const auto hourlyForecasts = std::make_shared<HourlyForecasts>();
 
-            const QJsonObject hourlyForecast = j[u"hourly"_s].toObject();
-            const qsizetype numHours = hourlyForecast[u"time"_s].toArray().size();
+            const QJsonObject hourlyObject = j[u"hourly"_s].toObject();
+            const qsizetype numHours = hourlyObject[u"time"_s].toArray().size();
             for (qsizetype hour = 0; hour < numHours; ++hour) {
-                auto forecastDate = parseTimestamp(hourlyForecast[u"time"_s].toArray()[hour].toInteger(), timezone);
-                FutureHourForecast futureHourForecast(forecastDate);
+                auto forecastDate = parseTimestamp(hourlyObject[u"time"_s].toArray()[hour].toInteger(), timezone);
+                HourlyForecast hourlyForecast(forecastDate);
                 const bool isDay = true;
-                const int weatherCode = hourlyForecast[u"weather_code"_s].toArray()[hour].toInt();
-                futureHourForecast.setConditionIcon(getWeatherIcon(d->weatherCodeToIconCode(weatherCode, isDay)));
-                futureHourForecast.setCondition(d->weatherCodeToStr(weatherCode, isDay));
-                futureHourForecast.setTemperature(hourlyForecast[u"temperature_2m"_s].toArray()[hour].toDouble());
-                futureHourForecast.setConditionProbability(hourlyForecast[u"precipitation_probability"_s].toArray()[hour].toDouble());
-                futureHours->addHour(futureHourForecast);
+                const int weatherCode = hourlyObject[u"weather_code"_s].toArray()[hour].toInt();
+                hourlyForecast.setConditionIcon(getWeatherIcon(d->weatherCodeToIconCode(weatherCode, isDay)));
+                hourlyForecast.setCondition(d->weatherCodeToStr(weatherCode, isDay));
+                hourlyForecast.setTemperature(hourlyObject[u"temperature_2m"_s].toArray()[hour].toDouble());
+                hourlyForecast.setConditionProbability(hourlyObject[u"precipitation_probability"_s].toArray()[hour].toDouble());
+                hourlyForecasts->addHour(hourlyForecast);
             }
-            data->setFutureHours(futureHours);
+            data->setHourlyForecasts(hourlyForecasts);
 
-            const auto futureDays = std::make_shared<FutureDays>();
+            const auto dayForecasts = std::make_shared<DayForecasts>();
 
             const QJsonObject dailyForecast = j[u"daily"_s].toObject();
             const qsizetype numDays = dailyForecast[u"time"_s].toArray().size();
             for (qsizetype day = 0; day < numDays; ++day) {
                 auto forecastDate = parseTimestamp(dailyForecast[u"time"_s].toArray()[day].toInteger(), timezone);
-                FutureForecast futureForecast(forecastDate);
+                DayForecast dayForecast(forecastDate);
                 const bool isDay = true;
                 const int weatherCode = dailyForecast[u"weather_code"_s].toArray()[day].toInt();
-                futureForecast.setConditionIcon(getWeatherIcon(d->weatherCodeToIconCode(weatherCode, isDay)));
-                futureForecast.setCondition(d->weatherCodeToStr(weatherCode, isDay));
-                futureForecast.setHighTemp(dailyForecast[u"temperature_2m_max"_s].toArray()[day].toDouble());
-                futureForecast.setLowTemp(dailyForecast[u"temperature_2m_min"_s].toArray()[day].toDouble());
-                futureForecast.setConditionProbability(dailyForecast[u"precipitation_probability_mean"_s].toArray()[day].toDouble());
-                futureDays->addDay(futureForecast);
+                dayForecast.setConditionIcon(getWeatherIcon(d->weatherCodeToIconCode(weatherCode, isDay)));
+                dayForecast.setCondition(d->weatherCodeToStr(weatherCode, isDay));
+                dayForecast.setHighTemp(dailyForecast[u"temperature_2m_max"_s].toArray()[day].toDouble());
+                dayForecast.setLowTemp(dailyForecast[u"temperature_2m_min"_s].toArray()[day].toDouble());
+                dayForecast.setConditionProbability(dailyForecast[u"precipitation_probability_mean"_s].toArray()[day].toDouble());
+                dayForecasts->addDay(dayForecast);
             }
-            data->setFutureDays(futureDays);
+            data->setDayForecasts(dayForecasts);
 
             resolvePromise(*promise, data);
         },

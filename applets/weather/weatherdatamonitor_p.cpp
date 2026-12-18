@@ -103,16 +103,16 @@ std::shared_ptr<LocationsData> WeatherDataMonitor::getLocationData(const QString
     return locationData;
 }
 
-std::shared_ptr<ForecastData> WeatherDataMonitor::getForecastData(const QString &providerName, const QString &placeInfo)
+std::shared_ptr<WeatherData> WeatherDataMonitor::getWeatherData(const QString &providerName, const QString &placeInfo)
 {
-    qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: get forecast request for provider: " << providerName;
+    qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: get weather request for provider: " << providerName;
 
     if (auto it = m_ionControls.find(providerName); it != m_ionControls.end()) {
-        // If such IonInfo exists then check it ForecastDataList for ForecastData with similar placeInfo.
-        for (auto listIt = it.value().forecastDataList.begin(); listIt != it.value().forecastDataList.end(); ++listIt) {
+        // If such IonInfo exists then check it WeatherDataList for WeatherData with similar placeInfo.
+        for (auto listIt = it.value().weatherDataList.begin(); listIt != it.value().weatherDataList.end(); ++listIt) {
             if (listIt->first == placeInfo) {
-                // If ForecastData with such placeInfo exists then return pointer to it.
-                qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: forecast with provider: " << providerName << " and place: " << placeInfo
+                // If WeatherData with such placeInfo exists then return pointer to it.
+                qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: weather with provider: " << providerName << " and place: " << placeInfo
                                              << " already exists. Return it";
                 return listIt->second.lock();
             }
@@ -125,26 +125,26 @@ std::shared_ptr<ForecastData> WeatherDataMonitor::getForecastData(const QString 
         }
     }
 
-    // Create new ForecastData and add it to ForecastDataList
-    std::shared_ptr<ForecastData> forecastData{new ForecastData(providerName, placeInfo)};
-    connect(forecastData.get(), &ForecastData::forecastDataRemoved, this, &WeatherDataMonitor::onWeatherDataRemoved);
+    // Create new WeatherData and add it to WeatherDataList
+    std::shared_ptr<WeatherData> weatherData{new WeatherData(providerName, placeInfo)};
+    connect(weatherData.get(), &WeatherData::weatherDataRemoved, this, &WeatherDataMonitor::onWeatherDataRemoved);
 
-    qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: add new forecast to forecast list";
-    m_ionControls[providerName].forecastDataList.append({placeInfo, forecastData});
+    qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: add new weather to weather list";
+    m_ionControls[providerName].weatherDataList.append({placeInfo, weatherData});
 
-    qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: ForecastData successfully created. Return";
-    return forecastData;
+    qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: WeatherData successfully created. Return";
+    return weatherData;
 }
 
-void WeatherDataMonitor::updateForecastData(const std::shared_ptr<ForecastData> &forecastData)
+void WeatherDataMonitor::updateWeatherData(const std::shared_ptr<WeatherData> &weatherData)
 {
-    qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: update forecastData request";
-    if (auto it = m_ionControls.find(forecastData->provider()); it != m_ionControls.end()) {
-        it->ionControl->updateForecast(forecastData);
-        qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: update forecastData successful";
+    qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: update weatherData request";
+    if (auto it = m_ionControls.find(weatherData->provider()); it != m_ionControls.end()) {
+        it->ionControl->updateWeather(weatherData);
+        qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: update weatherData successful";
         return;
     }
-    qCWarning(WEATHER::CONTROLLER) << "WeatherDataMonitor: forecastData don't exist";
+    qCWarning(WEATHER::CONTROLLER) << "WeatherDataMonitor: weatherData don't exist";
 }
 
 void WeatherDataMonitor::updateLocationData(const std::shared_ptr<LocationsData> &locationData, const QString &searchString)
@@ -163,18 +163,18 @@ void WeatherDataMonitor::updateLocationData(const std::shared_ptr<LocationsData>
 
 void WeatherDataMonitor::onWeatherDataRemoved(const QString &provider, const QString &place)
 {
-    qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: forecastData remove signal arrived for provider: " << provider << " place: " << place;
+    qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: weatherData remove signal arrived for provider: " << provider << " place: " << place;
 
     if (m_isShuttingDown) {
-        qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: ignoring forecastData remove signal during shutdown";
+        qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: ignoring weatherData remove signal during shutdown";
         return;
     }
 
     if (auto it = m_ionControls.find(provider); it != m_ionControls.end()) {
-        for (auto listIt = it->forecastDataList.begin(); listIt != it->forecastDataList.end(); ++listIt) {
+        for (auto listIt = it->weatherDataList.begin(); listIt != it->weatherDataList.end(); ++listIt) {
             if (listIt->second.expired() && listIt->first == place) {
-                qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: remove forecast data from forecast data list. List size: " << it->forecastDataList.size();
-                it->forecastDataList.erase(listIt);
+                qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: remove weather data from weather data list. List size: " << it->weatherDataList.size();
+                it->weatherDataList.erase(listIt);
                 break;
             }
         }
@@ -203,14 +203,14 @@ void WeatherDataMonitor::finishRemoving(const QString &providerName)
     if (auto it = m_ionControls.find(providerName); it != m_ionControls.end()) {
         qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: update check plugin for provider: " << providerName;
 
-        if (it->locationCount != 0 || !it->forecastDataList.isEmpty()) {
+        if (it->locationCount != 0 || !it->weatherDataList.isEmpty()) {
             qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: ion is in use. Skip removing";
             return;
         }
 
         qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: ion controller is not needed any more. Remove it";
 
-        // If ionInfo isn't used by LocationData and ForecastData then remove it
+        // If ionInfo isn't used by LocationData and WeatherData then remove it
         m_ionControls.erase(it);
     }
 }

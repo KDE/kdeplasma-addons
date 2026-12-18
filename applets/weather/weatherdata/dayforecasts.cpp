@@ -4,22 +4,22 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
-#include "futuredays.h"
+#include "dayforecasts.h"
 
 #include <KLocalizedString>
 
-FutureDays::FutureDays(QObject *parent)
+DayForecasts::DayForecasts(QObject *parent)
     : QAbstractListModel(parent)
     , m_hasProbability(false)
     , m_hasPrecipitation(false)
 {
 }
 
-FutureDays::~FutureDays()
+DayForecasts::~DayForecasts()
 {
 }
 
-QHash<int, QByteArray> FutureDays::roleNames() const
+QHash<int, QByteArray> DayForecasts::roleNames() const
 {
     QHash<int, QByteArray> roles;
     roles[Timestamp] = "timestamp";
@@ -34,26 +34,26 @@ QHash<int, QByteArray> FutureDays::roleNames() const
     return roles;
 }
 
-int FutureDays::rowCount(const QModelIndex &parent) const
+int DayForecasts::rowCount(const QModelIndex &parent) const
 {
     if (parent.isValid()) {
         return 0;
     }
 
-    return m_nextDays.count();
+    return m_dayForecasts.count();
 }
 
-QVariant FutureDays::data(const QModelIndex &index, int role) const
+QVariant DayForecasts::data(const QModelIndex &index, int role) const
 {
     if (!index.isValid()) {
         return {};
     }
 
-    if (index.row() >= m_nextDays.count()) {
+    if (index.row() >= m_dayForecasts.count()) {
         return {};
     }
 
-    const auto &forecast = m_nextDays.at(index.row());
+    const auto &forecast = m_dayForecasts.at(index.row());
 
     switch (role) {
     case Timestamp:
@@ -77,7 +77,7 @@ QVariant FutureDays::data(const QModelIndex &index, int role) const
     return {};
 }
 
-void FutureDays::addDay(const FutureForecast &forecast)
+void DayForecasts::addDay(const DayForecast &forecast)
 {
     if (forecast.conditionProbability() && !qIsNaN(*forecast.conditionProbability())) {
         m_hasProbability = true;
@@ -87,21 +87,21 @@ void FutureDays::addDay(const FutureForecast &forecast)
         m_hasPrecipitation = true;
     }
 
-    beginInsertRows(QModelIndex(), m_nextDays.size(), m_nextDays.size());
-    m_nextDays.append(forecast);
+    beginInsertRows(QModelIndex(), m_dayForecasts.size(), m_dayForecasts.size());
+    m_dayForecasts.append(forecast);
     endInsertRows();
 }
 
-void FutureDays::addDays(const QList<FutureForecast> &forecasts)
+void DayForecasts::addDays(const QList<DayForecast> &forecasts)
 {
     for (const auto &forecast : forecasts) {
         addDay(forecast);
     }
 }
 
-QString FutureDays::firstDayIcon() const
+QString DayForecasts::firstDayIcon() const
 {
-    const auto &forecast = m_nextDays.at(0);
+    const auto &forecast = m_dayForecasts.at(0);
 
     if (auto conditionIcon = forecast.conditionIcon(); conditionIcon.has_value()) {
         return *conditionIcon;
@@ -110,103 +110,103 @@ QString FutureDays::firstDayIcon() const
     return {};
 }
 
-bool FutureDays::hasProbability() const
+bool DayForecasts::hasProbability() const
 {
     return m_hasProbability;
 }
 
-bool FutureDays::hasPrecipitation() const
+bool DayForecasts::hasPrecipitation() const
 {
     return m_hasPrecipitation;
 }
 
-int FutureDays::daysNumber() const
+int DayForecasts::daysNumber() const
 {
-    return m_nextDays.count();
+    return m_dayForecasts.count();
 }
 
-FutureForecast::FutureForecast(const QDateTime &timestamp)
+DayForecast::DayForecast(const QDateTime &timestamp)
     : m_timestamp(timestamp)
 {
 }
 
-FutureForecast::~FutureForecast()
+DayForecast::~DayForecast()
 {
 }
 
-QDateTime FutureForecast::timestamp() const
+QDateTime DayForecast::timestamp() const
 {
     return m_timestamp;
 }
 
-std::optional<QString> FutureForecast::conditionIcon() const
+std::optional<QString> DayForecast::conditionIcon() const
 {
     return m_conditionIcon;
 }
 
-std::optional<QString> FutureForecast::condition() const
+std::optional<QString> DayForecast::condition() const
 {
     return m_condition;
 }
 
-std::optional<qreal> FutureForecast::highTemp() const
+std::optional<qreal> DayForecast::highTemp() const
 {
     return m_highTemp;
 }
 
-std::optional<qreal> FutureForecast::lowTemp() const
+std::optional<qreal> DayForecast::lowTemp() const
 {
     return m_lowTemp;
 }
 
-std::optional<qreal> FutureForecast::generalTemp() const
+std::optional<qreal> DayForecast::generalTemp() const
 {
     return m_generalTemp;
 }
 
-std::optional<qreal> FutureForecast::precipitation() const
+std::optional<qreal> DayForecast::precipitation() const
 {
     return m_precipitation;
 }
 
-std::optional<qreal> FutureForecast::conditionProbability() const
+std::optional<qreal> DayForecast::conditionProbability() const
 {
     return m_conditionProbability;
 }
 
-void FutureForecast::setConditionIcon(const QString &conditionIcon)
+void DayForecast::setConditionIcon(const QString &conditionIcon)
 {
     m_conditionIcon = conditionIcon;
 }
 
-void FutureForecast::setCondition(const QString &condition)
+void DayForecast::setCondition(const QString &condition)
 {
     m_condition = condition;
 }
 
-void FutureForecast::setHighTemp(qreal highTemp)
+void DayForecast::setHighTemp(qreal highTemp)
 {
     m_highTemp = highTemp;
 }
 
-void FutureForecast::setLowTemp(qreal lowTemp)
+void DayForecast::setLowTemp(qreal lowTemp)
 {
     m_lowTemp = lowTemp;
 }
 
-void FutureForecast::setGeneralTemp(qreal generalTemp)
+void DayForecast::setGeneralTemp(qreal generalTemp)
 {
     m_generalTemp = generalTemp;
 }
 
-void FutureForecast::setPrecipitation(qreal precipitation)
+void DayForecast::setPrecipitation(qreal precipitation)
 {
     m_precipitation = precipitation;
 }
 
-void FutureForecast::setConditionProbability(qreal conditionProbability)
+void DayForecast::setConditionProbability(qreal conditionProbability)
 {
     m_conditionProbability = conditionProbability;
 }
 
-#include "moc_futuredays.cpp"
+#include "moc_dayforecasts.cpp"

@@ -292,7 +292,7 @@ void EnvCanadaIon::clearForecastData()
     qCDebug(WEATHER::ION::ENVCAN) << " clear forecast data";
     m_territoryName.clear();
     m_cityCode.clear();
-    m_forecastPromise.reset();
+    m_weatherPromise.reset();
     m_xmlForecast.reset();
     m_weatherData.reset();
 }
@@ -332,12 +332,12 @@ void EnvCanadaIon::validate(const QString &source)
     m_locationPromise->addResult(locations);
 }
 
-void EnvCanadaIon::findPlaces(std::shared_ptr<QPromise<std::shared_ptr<Locations>>> promise, const QString &searchString)
+void EnvCanadaIon::findLocations(std::shared_ptr<QPromise<std::shared_ptr<Locations>>> promise, const QString &searchString)
 {
     m_locationPromise = promise;
 
     if (m_locationPromise->isCanceled()) {
-        m_forecastPromise->finish();
+        m_weatherPromise->finish();
         clearLocationData();
         return;
     }
@@ -360,13 +360,13 @@ void EnvCanadaIon::findPlaces(std::shared_ptr<QPromise<std::shared_ptr<Locations
     }
 }
 
-void EnvCanadaIon::fetchForecast(std::shared_ptr<QPromise<std::shared_ptr<Forecast>>> promise, const QString &placeInfo)
+void EnvCanadaIon::fetchWeather(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QString &placeInfo)
 {
-    m_forecastPromise = promise;
+    m_weatherPromise = promise;
 
-    if (m_forecastPromise->isCanceled()) {
-        m_forecastPromise->finish();
-        m_forecastPromise.reset();
+    if (m_weatherPromise->isCanceled()) {
+        m_weatherPromise->finish();
+        m_weatherPromise.reset();
         return;
     }
 
@@ -392,18 +392,18 @@ void EnvCanadaIon::fetchForecast(std::shared_ptr<QPromise<std::shared_ptr<Foreca
             return;
         }
         if (auto it = m_places.constFind(placeInfo); it != m_places.constEnd()) {
-            fetchForecast(m_forecastPromise, it->territoryName + u"|"_s + it->cityCode);
+            fetchWeather(m_weatherPromise, it->territoryName + u"|"_s + it->cityCode);
             return;
         }
         m_isLegacy = false;
-        m_forecastPromise->finish();
-        m_forecastPromise.reset();
+        m_weatherPromise->finish();
+        m_weatherPromise.reset();
         return;
     }
 
     if (info.count() > 2) {
-        m_forecastPromise->finish();
-        m_forecastPromise.reset();
+        m_weatherPromise->finish();
+        m_weatherPromise.reset();
         return;
     }
 
@@ -411,7 +411,7 @@ void EnvCanadaIon::fetchForecast(std::shared_ptr<QPromise<std::shared_ptr<Foreca
     m_cityCode = info.last();
 
     if (m_territoryName.isEmpty() && m_cityCode.isEmpty()) {
-        m_forecastPromise->finish();
+        m_weatherPromise->finish();
         clearForecastData();
         return;
     }
@@ -454,11 +454,11 @@ void EnvCanadaIon::places_slotJobFinished(KJob *job)
         readXMLSetup();
         if (auto it = m_places.constFind(m_legacyPlaceInfo); it != m_places.constEnd()) {
             qCDebug(WEATHER::ION::ENVCAN) << "Start fetching default forecast";
-            fetchForecast(m_forecastPromise, it->territoryName + u"|"_s + it->cityCode);
+            fetchWeather(m_weatherPromise, it->territoryName + u"|"_s + it->cityCode);
             return;
         }
         m_isLegacy = false;
-        m_forecastPromise->finish();
+        m_weatherPromise->finish();
         clearForecastData();
         return;
     }
@@ -487,7 +487,7 @@ void EnvCanadaIon::getWeatherData()
     info.requests++;
     if (info.requests > 3) {
         qCWarning(WEATHER::ION::ENVCAN) << "Too many requests to find the weather URL";
-        m_forecastPromise->finish();
+        m_weatherPromise->finish();
         clearForecastData();
         return;
     }
@@ -504,7 +504,7 @@ void EnvCanadaIon::getWeatherData()
     if (!info.hours.isEmpty()) {
         if (info.hourIndex == info.hours.count()) {
             qCWarning(WEATHER::ION::ENVCAN) << "No forecast file found for city code " << info.cityCode << " in available hour directories";
-            m_forecastPromise->finish();
+            m_weatherPromise->finish();
             clearForecastData();
             return;
         }
@@ -529,7 +529,7 @@ void EnvCanadaIon::forecast_slotDataArrived(KIO::Job *job, const QByteArray &dat
 {
     Q_UNUSED(job);
 
-    if (m_forecastPromise->isCanceled()) {
+    if (m_weatherPromise->isCanceled()) {
         return;
     }
 
@@ -549,14 +549,14 @@ void EnvCanadaIon::forecast_slotDataArrived(KIO::Job *job, const QByteArray &dat
 
 void EnvCanadaIon::forecast_slotJobFinished(KJob *job)
 {
-    if (m_forecastPromise->isCanceled()) {
-        m_forecastPromise->finish();
+    if (m_weatherPromise->isCanceled()) {
+        m_weatherPromise->finish();
         clearForecastData();
         return;
     }
 
     if (job->error()) {
-        m_forecastPromise->finish();
+        m_weatherPromise->finish();
         clearForecastData();
         return;
     }
@@ -669,7 +669,7 @@ void EnvCanadaIon::readXMLData(QXmlStreamReader &xml)
         updateWeather();
     }
 
-    m_forecastPromise->finish();
+    m_weatherPromise->finish();
     clearForecastData();
 }
 
@@ -1511,25 +1511,25 @@ QDateTime EnvCanadaIon::dateTimeForForecastPeriod(const QString &periodName, con
     return QDateTime(targetDate, isNight ? nighttime : daytime);
 }
 
-FutureForecast EnvCanadaIon::forecastInfoToFutureForecast(const std::shared_ptr<WeatherData::DayForecastInfo> &info)
+DayForecast EnvCanadaIon::forecastInfoToDayForecast(const std::shared_ptr<WeatherData::DayForecastInfo> &info)
 {
-    FutureForecast futureForecast(info->forecastTimestamp);
+    DayForecast dayForecast(info->forecastTimestamp);
 
-    futureForecast.setConditionIcon(info->iconName);
+    dayForecast.setConditionIcon(info->iconName);
     if (info->shortForecast.isEmpty()) {
-        futureForecast.setCondition(i18nc("weather forecast", info->shortForecast.toUtf8().data()));
+        dayForecast.setCondition(i18nc("weather forecast", info->shortForecast.toUtf8().data()));
     }
     if (!qIsNaN(info->tempHigh)) {
-        futureForecast.setHighTemp(info->tempHigh);
+        dayForecast.setHighTemp(info->tempHigh);
     }
     if (!qIsNaN(info->tempLow)) {
-        futureForecast.setLowTemp(info->tempLow);
+        dayForecast.setLowTemp(info->tempLow);
     }
     if (!qIsNaN(info->popPrecent)) {
-        futureForecast.setConditionProbability(info->popPrecent);
+        dayForecast.setConditionProbability(info->popPrecent);
     }
 
-    return futureForecast;
+    return dayForecast;
 }
 
 std::optional<qreal> EnvCanadaIon::meanValue(const std::optional<qreal> &dayValue, const std::optional<qreal> &nightValue)
@@ -1559,9 +1559,9 @@ std::optional<qreal> EnvCanadaIon::maxValue(const std::optional<qreal> &dayValue
     return dayValue ? dayValue : nightValue;
 }
 
-FutureForecast EnvCanadaIon::combineForecasts(const FutureForecast &dayForecast, const std::optional<FutureForecast> &nightForecast)
+DayForecast EnvCanadaIon::combineForecasts(const DayForecast &dayForecast, const std::optional<DayForecast> &nightForecast)
 {
-    FutureForecast forecast(dayForecast.timestamp());
+    DayForecast forecast(dayForecast.timestamp());
 
     // Use the daytime condition and icon.
     if (dayForecast.condition()) {
@@ -1602,7 +1602,7 @@ void EnvCanadaIon::updateWeather()
 {
     m_weatherData->isNight = isNightTime(m_weatherData->observationDateTime, m_weatherData->stationLatitude, m_weatherData->stationLongitude);
 
-    auto forecast = std::make_shared<Forecast>();
+    auto forecast = std::make_shared<Weather>();
 
     MetaData metaData;
 
@@ -1753,28 +1753,29 @@ void EnvCanadaIon::updateWeather()
 
     forecast->setWarnings(returnWarnings);
 
-    auto futureHours = std::make_shared<FutureHours>();
+    auto hourlyForecasts = std::make_shared<HourlyForecasts>();
 
-    for (auto hourlyForecast : m_weatherData->hourlyForecasts) {
-        FutureHourForecast futureHour(hourlyForecast->forecastTimestamp);
+    for (auto hourlyForecastRaw : m_weatherData->hourlyForecasts) {
+        HourlyForecast hourlyForecast(hourlyForecastRaw->forecastTimestamp);
 
-        futureHour.setConditionIcon(hourlyForecast->iconName);
-        futureHour.setCondition(hourlyForecast->forecastSummary);
-        futureHour.setTemperature(hourlyForecast->temp);
+        hourlyForecast.setConditionIcon(hourlyForecastRaw->iconName);
+        hourlyForecast.setCondition(hourlyForecastRaw->forecastSummary);
+        hourlyForecast.setTemperature(hourlyForecastRaw->temp);
 
-        futureHours->addHour(futureHour);
+        hourlyForecasts->addHour(hourlyForecast);
     }
 
-    forecast->setFutureHours(futureHours);
+    forecast->setHourlyForecasts(hourlyForecasts);
 
     const auto &forecasts = m_weatherData->dayForecasts;
 
-    auto futureDays = std::make_shared<FutureDays>();
+    auto dayForecasts = std::make_shared<DayForecasts>();
 
-    qCDebug(WEATHER::ION::ENVCAN) << "Hourly forecasts added. Total: " << futureHours->rowCount();
+    qCDebug(WEATHER::ION::ENVCAN) << "Hourly forecasts added. Total: " << hourlyForecasts->rowCount();
 
-    // m_weatherData->forecasts is a list with mixed day and night forecasts. Convert them to
-    // FutureDays which have day and night spit. Also update and properly show forecast period.
+    // Convert m_weatherData->forecasts, which contains both day and night forecasts,
+    // into DayForecasts containing only daytime forecasts. Also update the forecast
+    // period accordingly.
     for (int i = 0; i < forecasts.size(); ++i) {
         const auto &current = forecasts[i];
 
@@ -1784,14 +1785,14 @@ void EnvCanadaIon::updateWeather()
             next = forecasts[i + 1];
         }
 
-        std::optional<FutureForecast> nightForecast;
+        std::optional<DayForecast> nightForecast;
 
         // The first two forecasts are named "Today" and "Tonight".
         // It's possible that "Today" is omitted.
         if (current->forecastPeriod == QStringLiteral("Today")) {
             // If the second forecast is "Tonight", combine them.
             if (next && next->forecastPeriod == QStringLiteral("Tonight")) {
-                nightForecast = forecastInfoToFutureForecast(next);
+                nightForecast = forecastInfoToDayForecast(next);
                 ++i;
             }
         } else if (current->forecastPeriod != QStringLiteral("Tonight")) {
@@ -1800,20 +1801,20 @@ void EnvCanadaIon::updateWeather()
             if (!current->forecastPeriod.contains(QStringLiteral("night"))) {
                 // Check whether the next forecast is the matching nighttime forecast.
                 if (next && next->forecastPeriod.contains(QStringLiteral("night")) && next->forecastPeriod.contains(current->forecastPeriod)) {
-                    nightForecast = forecastInfoToFutureForecast(next);
+                    nightForecast = forecastInfoToDayForecast(next);
                     ++i;
                 }
             }
         }
 
-        const FutureForecast dayForecast = forecastInfoToFutureForecast(current);
+        const DayForecast dayForecast = forecastInfoToDayForecast(current);
 
-        futureDays->addDay(combineForecasts(dayForecast, nightForecast));
+        dayForecasts->addDay(combineForecasts(dayForecast, nightForecast));
     }
 
-    qCDebug(WEATHER::ION::ENVCAN) << "Day forecasts added. Total: " << futureDays->rowCount();
+    qCDebug(WEATHER::ION::ENVCAN) << "Day forecasts added. Total: " << dayForecasts->rowCount();
 
-    forecast->setFutureDays(futureDays);
+    forecast->setDayForecasts(dayForecasts);
 
     LastDay lastDay;
 
@@ -1830,7 +1831,7 @@ void EnvCanadaIon::updateWeather()
 
     forecast->setLastDay(lastDay);
 
-    m_forecastPromise->addResult(forecast);
+    m_weatherPromise->addResult(forecast);
 
     qCDebug(WEATHER::ION::ENVCAN) << "Updated weather for: " << m_territoryName << ", " << m_cityCode;
 }

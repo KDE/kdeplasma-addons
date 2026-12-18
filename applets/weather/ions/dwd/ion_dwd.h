@@ -21,8 +21,8 @@
 
 #include <QList>
 
-#include <forecast.h>
 #include <locations.h>
+#include <weather.h>
 
 class KJob;
 namespace KIO
@@ -38,9 +38,9 @@ public:
     explicit DWDIon(QObject *parent, const QVariantList &args);
     ~DWDIon() override;
 
-    void findPlaces(std::shared_ptr<QPromise<std::shared_ptr<Locations>>> promise, const QString &searchString) override;
+    void findLocations(std::shared_ptr<QPromise<std::shared_ptr<Locations>>> promise, const QString &searchString) override;
 
-    void fetchForecast(std::shared_ptr<QPromise<std::shared_ptr<Forecast>>> promise, const QString &placeInfo) override;
+    void fetchWeather(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QString &placeInfo) override;
 
 private:
     QMap<uint, ConditionIcons> getUniversalIcons() const;
@@ -96,7 +96,7 @@ private:
     QByteArray m_measurementData;
     QDateTime m_sunriseTime;
     QDateTime m_sunsetTime;
-    std::shared_ptr<Forecast> m_forecast;
+    std::shared_ptr<Weather> m_forecast;
 
     // used to handle the old format of a forecast request string
     bool m_isLegacy = false;
@@ -106,5 +106,5 @@ private:
     bool m_forecastInvalid = false;
 
     std::shared_ptr<QPromise<std::shared_ptr<Locations>>> m_locationPromise;
-    std::shared_ptr<QPromise<std::shared_ptr<Forecast>>> m_forecastPromise;
+    std::shared_ptr<QPromise<std::shared_ptr<Weather>>> m_weatherPromise;
 };

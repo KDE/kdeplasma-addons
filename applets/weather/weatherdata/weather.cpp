@@ -4,23 +4,23 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
-#include "forecast.h"
+#include "weather.h"
 
-Forecast::Forecast()
+Weather::Weather()
     : m_error(false)
 {
 }
 
-Forecast::~Forecast()
+Weather::~Weather()
 {
 }
 
-bool Forecast::isError() const
+bool Weather::isError() const
 {
     return m_error;
 }
 
-QVariant Forecast::station() const
+QVariant Weather::station() const
 {
     if (m_station.has_value()) {
         return QVariant::fromValue(*m_station);
@@ -28,7 +28,7 @@ QVariant Forecast::station() const
     return {};
 }
 
-QVariant Forecast::metaData() const
+QVariant Weather::metaData() const
 {
     if (m_metaData.has_value()) {
         return QVariant::fromValue(*m_metaData);
@@ -36,7 +36,7 @@ QVariant Forecast::metaData() const
     return {};
 }
 
-QVariant Forecast::currentDay() const
+QVariant Weather::currentDay() const
 {
     if (m_currentDay.has_value()) {
         return QVariant::fromValue(*m_currentDay);
@@ -44,7 +44,7 @@ QVariant Forecast::currentDay() const
     return {};
 }
 
-QVariant Forecast::lastDay() const
+QVariant Weather::lastDay() const
 {
     if (m_lastDay.has_value()) {
         return QVariant::fromValue(*m_lastDay);
@@ -52,7 +52,7 @@ QVariant Forecast::lastDay() const
     return {};
 }
 
-QVariant Forecast::lastObservation() const
+QVariant Weather::lastObservation() const
 {
     if (m_lastObservation.has_value()) {
         return QVariant::fromValue(*m_lastObservation);
@@ -60,80 +60,80 @@ QVariant Forecast::lastObservation() const
     return {};
 }
 
-FutureDays *Forecast::futureDays() const
+DayForecasts *Weather::dayForecasts() const
 {
-    return m_futureDays.get();
+    return m_dayForecasts.get();
 }
 
-FutureHours *Forecast::futureHours() const
+HourlyForecasts *Weather::hourlyForecasts() const
 {
-    return m_futureHours.get();
+    return m_hourlyForecasts.get();
 }
 
-Warnings *Forecast::warnings() const
+Warnings *Weather::warnings() const
 {
     return m_warnings.get();
 }
 
-void Forecast::setError()
+void Weather::setError()
 {
     m_error = true;
 }
 
-void Forecast::setStation(const Station &station)
+void Weather::setStation(const Station &station)
 {
     if (station.isDataPresent()) {
         m_station = station;
     }
 }
 
-void Forecast::setMetadata(const MetaData &metaData)
+void Weather::setMetadata(const MetaData &metaData)
 {
     if (metaData.isDataPresent()) {
         m_metaData = metaData;
     }
 }
 
-void Forecast::setCurrentDay(const CurrentDay &currentDay)
+void Weather::setCurrentDay(const CurrentDay &currentDay)
 {
     if (currentDay.isDataPresent()) {
         m_currentDay = currentDay;
     }
 }
 
-void Forecast::setLastDay(const LastDay &lastDay)
+void Weather::setLastDay(const LastDay &lastDay)
 {
     if (lastDay.isDataPresent()) {
         m_lastDay = lastDay;
     }
 }
 
-void Forecast::setLastObservation(const LastObservation &lastObservation)
+void Weather::setLastObservation(const LastObservation &lastObservation)
 {
     if (lastObservation.isDataPresent()) {
         m_lastObservation = lastObservation;
     }
 }
 
-void Forecast::setFutureDays(std::shared_ptr<FutureDays> futureDays)
+void Weather::setDayForecasts(std::shared_ptr<DayForecasts> dayForecasts)
 {
-    if (futureDays->rowCount()) {
-        m_futureDays = futureDays;
+    if (dayForecasts->rowCount()) {
+        m_dayForecasts = dayForecasts;
     }
 }
 
-void Forecast::setFutureHours(std::shared_ptr<FutureHours> futureHours)
+void Weather::setHourlyForecasts(std::shared_ptr<HourlyForecasts> hourlyForecasts)
 {
-    if (futureHours->columnCount()) {
-        m_futureHours = futureHours;
+    if (hourlyForecasts->columnCount()) {
+        m_hourlyForecasts = hourlyForecasts;
     }
 }
 
-void Forecast::setWarnings(std::shared_ptr<Warnings> warnings)
+void Weather::setWarnings(std::shared_ptr<Warnings> warnings)
 {
     if (warnings->rowCount()) {
         m_warnings = warnings;
     }
 }
 
-#include "moc_forecast.cpp"
+#include "moc_weather.cpp"

@@ -26,7 +26,7 @@
  * Coordinates: coordinates weather station, optional
  *  "latitude": float, latitude of the weather station in decimal degrees
  *  "longitude": float, longitude of the weather station in decimal degrees
- *  "newPlaceInfo": QString, new placeInfo which is used to receive a forecast, optional
+ *  "newPlaceInfo": QString, new placeInfo which is used to receive a weather, optional
  */
 class PLASMAWEATHERDATA_EXPORT Station
 {

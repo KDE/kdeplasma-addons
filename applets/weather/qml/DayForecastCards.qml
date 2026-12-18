@@ -20,7 +20,7 @@ ListView {
     required property bool hasHourlyData
 
     property var metaData: null
-    property var futureDays: null
+    property var dayForecasts: null
 
     readonly property real minimalSpacing: Kirigami.Units.smallSpacing
 
@@ -37,7 +37,7 @@ ListView {
     // Limit the forecast to 7 days: forecasts beyond 7 days have lower accuracy,
     // don't have hourly data and 7 items fit cleanly within the applet layout.
     model: KItemModels.KSortFilterProxyModel {
-        sourceModel: root.futureDays
+        sourceModel: root.dayForecasts
         filterRowCallback: function (sourceRow, sourceParent) {
             return sourceRow < 7;
         }
@@ -63,8 +63,8 @@ ListView {
         isCompact: root.isCompact
         isInteractive: root.hasHourlyData
         metaData: root.metaData
-        hasProbability: root.futureDays?.hasProbability ?? false
-        hasPrecipitation: root.futureDays?.hasPrecipitation ?? false
+        hasProbability: root.dayForecasts?.hasProbability ?? false
+        hasPrecipitation: root.dayForecasts?.hasPrecipitation ?? false
         displayTemperatureUnit: root.displayTemperatureUnit
         displayPrecipitationUnit: root.displayPrecipitationUnit
         timeFormat: "ddd"

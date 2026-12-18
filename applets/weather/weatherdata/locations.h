@@ -22,7 +22,7 @@ class Location;
  * \brief Data about the weather station
  *
  * Data about the weather station:
- * "placeInfo": string, specific string used by provider to receive the forecast, required
+ * "placeInfo": string, specific string used by provider to receive the weather, required
  * "displayName": string, display name of the weather station, optional
  * "Code": string, code of the weather station, optional
  * "station": string, id of the location of the weather station with the service, required,

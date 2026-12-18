@@ -195,7 +195,7 @@ QMap<QString, Ion::WindDirections> const &UKMETIon::windIcons() const
     return wval;
 }
 
-void UKMETIon::findPlaces(std::shared_ptr<QPromise<std::shared_ptr<Locations>>> promise, const QString &searchString)
+void UKMETIon::findLocations(std::shared_ptr<QPromise<std::shared_ptr<Locations>>> promise, const QString &searchString)
 {
     m_locationPromise = promise;
 
@@ -228,14 +228,14 @@ void UKMETIon::findPlaces(std::shared_ptr<QPromise<std::shared_ptr<Locations>>> 
     connect(getAutoJob, &KJob::result, this, &UKMETIon::places_slotJobAutoFinished);
 }
 
-void UKMETIon::fetchForecast(std::shared_ptr<QPromise<std::shared_ptr<Forecast>>> promise, const QString &placeInfo)
+void UKMETIon::fetchWeather(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QString &placeInfo)
 {
-    m_forecastPromise = promise;
+    m_weatherPromise = promise;
 
-    m_forecastPromise->start();
+    m_weatherPromise->start();
 
-    if (m_forecastPromise->isCanceled()) {
-        m_forecastPromise->finish();
+    if (m_weatherPromise->isCanceled()) {
+        m_weatherPromise->finish();
         return;
     }
 
@@ -246,17 +246,17 @@ void UKMETIon::fetchForecast(std::shared_ptr<QPromise<std::shared_ptr<Forecast>>
 
     if (info.size() == 4 && info[1] == "weather"_L1 && !m_isLegacy) {
         m_isLegacy = true;
-        fetchForecast(m_forecastPromise, info[2] + '|'_L1 + info[3]);
+        fetchWeather(m_weatherPromise, info[2] + '|'_L1 + info[3]);
         return;
     }
 
     if (info.count() != 2) {
-        m_forecastPromise->finish();
-        m_forecastPromise.reset();
+        m_weatherPromise->finish();
+        m_weatherPromise.reset();
         return;
     }
 
-    m_forecast = std::make_shared<Forecast>();
+    m_weather = std::make_shared<Weather>();
 
     m_placeName = info.first();
     m_placeId = info.last();
@@ -277,8 +277,8 @@ void UKMETIon::clearLocationData()
 void UKMETIon::clearForecastData()
 {
     m_isLegacy = false;
-    m_forecastPromise.reset();
-    m_forecast.reset();
+    m_weatherPromise.reset();
+    m_weather.reset();
     m_forecastData.clear();
 }
 
@@ -319,8 +319,8 @@ int UKMETIon::secondsToRetry()
 
 void UKMETIon::getObservation()
 {
-    if (m_forecastPromise->isCanceled()) {
-        m_forecastPromise->finish();
+    if (m_weatherPromise->isCanceled()) {
+        m_weatherPromise->finish();
         clearForecastData();
         return;
     }
@@ -332,8 +332,8 @@ void UKMETIon::getObservation()
 
 void UKMETIon::getForecast()
 {
-    if (m_forecastPromise->isCanceled()) {
-        m_forecastPromise->finish();
+    if (m_weatherPromise->isCanceled()) {
+        m_weatherPromise->finish();
         clearForecastData();
         return;
     }
@@ -454,8 +454,8 @@ void UKMETIon::observation_slotJobFinished(KJob *job)
 {
     Q_UNUSED(job);
 
-    if (m_forecastPromise->isCanceled()) {
-        m_forecastPromise->finish();
+    if (m_weatherPromise->isCanceled()) {
+        m_weatherPromise->finish();
         clearForecastData();
         return;
     }
@@ -491,8 +491,8 @@ void UKMETIon::forecast_slotJobFinished(KJob *job)
 {
     Q_UNUSED(job);
 
-    if (m_forecastPromise->isCanceled()) {
-        m_forecastPromise->finish();
+    if (m_weatherPromise->isCanceled()) {
+        m_weatherPromise->finish();
         clearForecastData();
         return;
     }
@@ -502,7 +502,7 @@ void UKMETIon::forecast_slotJobFinished(KJob *job)
 
     if (doc.isNull()) {
         qCWarning(WEATHER::ION::BBCUKMET) << "Received invalid data:" << jsonError.errorString();
-        m_forecast->setError();
+        m_weather->setError();
     } else if (const auto response = doc[u"response"_s].toObject(); !response.isEmpty()) {
         // Server returns some HTTP states as JSON data.
         const int errorCode = response[u"code"_s].toInt();
@@ -520,14 +520,14 @@ void UKMETIon::forecast_slotJobFinished(KJob *job)
         if (readForecast(doc)) {
             updateMetadata();
         } else {
-            m_forecast->setError();
+            m_weather->setError();
         }
     }
 
     m_retryAttempts = 0;
 
-    m_forecastPromise->addResult(m_forecast);
-    m_forecastPromise->finish();
+    m_weatherPromise->addResult(m_weather);
+    m_weatherPromise->finish();
     clearForecastData();
 }
 
@@ -549,7 +549,7 @@ bool UKMETIon::readObservationData(const QJsonDocument &doc)
         station.setNewPlaceInfo(m_placeName + u"|"_s + m_placeId);
     }
 
-    m_forecast->setStation(station);
+    m_weather->setStation(station);
 
     // Observation data
     const QJsonArray observations = doc[u"observations"_s].toArray();
@@ -614,7 +614,7 @@ bool UKMETIon::readObservationData(const QJsonDocument &doc)
         }
     }
 
-    m_forecast->setLastObservation(lastObservation);
+    m_weather->setLastObservation(lastObservation);
 
     qCDebug(WEATHER::ION::BBCUKMET) << "Read observation data:" << observationTimestamp << condition;
 
@@ -629,7 +629,7 @@ bool UKMETIon::readForecast(const QJsonDocument &doc)
         return false;
     }
 
-    auto futureDays = std::make_shared<FutureDays>();
+    auto dayForecasts = std::make_shared<DayForecasts>();
 
     // Indicates if the forecast includes a first report for tonight
     bool isNight = doc[u"isNight"_s].toBool(false);
@@ -646,25 +646,25 @@ bool UKMETIon::readForecast(const QJsonDocument &doc)
             continue;
         }
 
-        FutureForecast futureForecast(forecastTimestamp);
+        DayForecast dayForecast(forecastTimestamp);
 
         const auto condition = report[u"weatherTypeText"_s].toString().toLower();
         if (!condition.isEmpty()) {
-            futureForecast.setCondition(i18nc("weather forecast", condition.toUtf8().data()));
-            futureForecast.setConditionIcon(getWeatherIcon(isNight ? nightIcons() : dayIcons(), condition));
+            dayForecast.setCondition(i18nc("weather forecast", condition.toUtf8().data()));
+            dayForecast.setConditionIcon(getWeatherIcon(isNight ? nightIcons() : dayIcons(), condition));
         }
         if (report[u"minTempC"_s].isDouble()) {
-            futureForecast.setLowTemp(report[u"minTempC"_s].toDouble());
+            dayForecast.setLowTemp(report[u"minTempC"_s].toDouble());
         }
         if (report[u"maxTempC"_s].isDouble() && !isNight) {
-            futureForecast.setHighTemp(report[u"maxTempC"_s].toDouble());
+            dayForecast.setHighTemp(report[u"maxTempC"_s].toDouble());
         }
         const auto precipitationProbability = report[u"precipitationProbabilityInPercent"_s].toInt(-1);
         if (precipitationProbability != -1) {
-            futureForecast.setConditionProbability(precipitationProbability);
+            dayForecast.setConditionProbability(precipitationProbability);
         }
 
-        futureDays->addDay(futureForecast);
+        dayForecasts->addDay(dayForecast);
 
         isNight = false; // Just use it on the first report
         ++day;
@@ -680,7 +680,7 @@ bool UKMETIon::readForecast(const QJsonDocument &doc)
         return false;
     }
 
-    m_forecast->setFutureDays(futureDays);
+    m_weather->setDayForecasts(dayForecasts);
 
     qCDebug(WEATHER::ION::BBCUKMET) << "Read forecast data";
 
@@ -723,7 +723,7 @@ void UKMETIon::updateMetadata()
     metaData.setPressureUnit(KUnitConversion::Millibar);
     metaData.setWindSpeedUnit(KUnitConversion::MilePerHour);
 
-    m_forecast->setMetadata(metaData);
+    m_weather->setMetadata(metaData);
 
     qCDebug(WEATHER::ION::BBCUKMET) << "Updated weather data for" << m_placeName;
 }

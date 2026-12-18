@@ -14,8 +14,8 @@
 #include <QDateTime>
 #include <QList>
 
-#include <forecast.h>
 #include <locations.h>
+#include <weather.h>
 
 class KJob;
 namespace KIO
@@ -31,9 +31,9 @@ public:
     explicit UKMETIon(QObject *parent, const QVariantList &args);
     ~UKMETIon() override;
 
-    void findPlaces(std::shared_ptr<QPromise<std::shared_ptr<Locations>>> promise, const QString &searchString) override;
+    void findLocations(std::shared_ptr<QPromise<std::shared_ptr<Locations>>> promise, const QString &searchString) override;
 
-    void fetchForecast(std::shared_ptr<QPromise<std::shared_ptr<Forecast>>> promise, const QString &placeInfo) override;
+    void fetchWeather(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QString &placeInfo) override;
 
 private:
     /* UKMET Methods - Internal for Ion */
@@ -89,7 +89,7 @@ private:
     QString m_placeName;
     QString m_placeId;
     QByteArray m_forecastData;
-    std::shared_ptr<Forecast> m_forecast;
+    std::shared_ptr<Weather> m_weather;
 
     int m_pendingSearchCount = 0;
     int m_retryAttempts = 0;
@@ -98,5 +98,5 @@ private:
     bool m_isLegacy = false;
 
     std::shared_ptr<QPromise<std::shared_ptr<Locations>>> m_locationPromise;
-    std::shared_ptr<QPromise<std::shared_ptr<Forecast>>> m_forecastPromise;
+    std::shared_ptr<QPromise<std::shared_ptr<Weather>>> m_weatherPromise;
 };

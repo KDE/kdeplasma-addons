@@ -4,9 +4,9 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
-#include "futurehours.h"
+#include "hourlyforecasts.h"
 
-FutureHours::FutureHours(QObject *parent)
+HourlyForecasts::HourlyForecasts(QObject *parent)
     : QAbstractTableModel(parent)
     , m_hasProbability(false)
     , m_hasPrecipitation(false)
@@ -17,11 +17,11 @@ FutureHours::FutureHours(QObject *parent)
 {
 }
 
-FutureHours::~FutureHours()
+HourlyForecasts::~HourlyForecasts()
 {
 }
 
-void FutureHours::addHour(const FutureHourForecast &forecast)
+void HourlyForecasts::addHour(const HourlyForecast &forecast)
 {
     if ((forecast.conditionProbability().has_value()) && !qIsNaN(forecast.conditionProbability().value())) {
         m_hasProbability = true;
@@ -43,14 +43,14 @@ void FutureHours::addHour(const FutureHourForecast &forecast)
     endInsertColumns();
 }
 
-void FutureHours::addHours(const QList<FutureHourForecast> &forecasts)
+void HourlyForecasts::addHours(const QList<HourlyForecast> &forecasts)
 {
     for (const auto &forecast : forecasts) {
         addHour(forecast);
     }
 }
 
-int FutureHours::rowCount(const QModelIndex &parent) const
+int HourlyForecasts::rowCount(const QModelIndex &parent) const
 {
     if (parent.isValid()) {
         return 0;
@@ -59,7 +59,7 @@ int FutureHours::rowCount(const QModelIndex &parent) const
     return EndRow;
 }
 
-int FutureHours::columnCount(const QModelIndex &parent) const
+int HourlyForecasts::columnCount(const QModelIndex &parent) const
 {
     if (parent.isValid()) {
         return 0;
@@ -68,7 +68,7 @@ int FutureHours::columnCount(const QModelIndex &parent) const
     return m_allHours.count();
 }
 
-QVariant FutureHours::data(const QModelIndex &index, int role) const
+QVariant HourlyForecasts::data(const QModelIndex &index, int role) const
 {
     if (!index.isValid()) {
         return {};
@@ -102,7 +102,7 @@ QVariant FutureHours::data(const QModelIndex &index, int role) const
     return {};
 }
 
-QVariant FutureHours::displayTemperature(int dayIndex) const
+QVariant HourlyForecasts::displayTemperature(int dayIndex) const
 {
     if (dayIndex < 0 || dayIndex >= m_allHours.count()) {
         return {};
@@ -116,7 +116,7 @@ QVariant FutureHours::displayTemperature(int dayIndex) const
     return {};
 }
 
-QVariant FutureHours::displayPrecipitation(int dayIndex) const
+QVariant HourlyForecasts::displayPrecipitation(int dayIndex) const
 {
     if (dayIndex < 0 || dayIndex >= m_allHours.count()) {
         return {};
@@ -130,7 +130,7 @@ QVariant FutureHours::displayPrecipitation(int dayIndex) const
     return {};
 }
 
-QVariant FutureHours::displayConditionProbability(int dayIndex) const
+QVariant HourlyForecasts::displayConditionProbability(int dayIndex) const
 {
     if (dayIndex < 0 || dayIndex >= m_allHours.count()) {
         return {};
@@ -144,7 +144,7 @@ QVariant FutureHours::displayConditionProbability(int dayIndex) const
     return {};
 }
 
-qreal FutureHours::normalize(qreal value, qreal min, qreal max) const
+qreal HourlyForecasts::normalize(qreal value, qreal min, qreal max) const
 {
     const qreal range = max - min;
     if (qFuzzyIsNull(range)) {
@@ -153,22 +153,22 @@ qreal FutureHours::normalize(qreal value, qreal min, qreal max) const
     return (value - min) / range * 100.0;
 }
 
-bool FutureHours::hasPrecipitation() const
+bool HourlyForecasts::hasPrecipitation() const
 {
     return m_hasPrecipitation;
 }
 
-bool FutureHours::hasProbability() const
+bool HourlyForecasts::hasProbability() const
 {
     return m_hasProbability;
 }
 
-int FutureHours::totalHours() const
+int HourlyForecasts::totalHours() const
 {
     return m_allHours.count();
 }
 
-int FutureHours::totalDays() const
+int HourlyForecasts::totalDays() const
 {
     if (m_allHours.isEmpty()) {
         return 0;
@@ -195,7 +195,7 @@ int FutureHours::totalDays() const
     return days;
 }
 
-QDateTime FutureHours::minDate() const
+QDateTime HourlyForecasts::minDate() const
 {
     if (m_allHours.isEmpty()) {
         return {};
@@ -204,7 +204,7 @@ QDateTime FutureHours::minDate() const
     return m_allHours.at(0).timestamp();
 }
 
-QDateTime FutureHours::maxDate() const
+QDateTime HourlyForecasts::maxDate() const
 {
     if (m_allHours.isEmpty()) {
         return {};
@@ -213,102 +213,102 @@ QDateTime FutureHours::maxDate() const
     return m_allHours.at(m_allHours.count() - 1).timestamp();
 }
 
-QDateTime FutureHours::firstDayDate() const
+QDateTime HourlyForecasts::firstDayDate() const
 {
     auto date = minDate();
     date.setTime(QTime(0, 0));
     return date;
 }
 
-QDateTime FutureHours::lastDayDate() const
+QDateTime HourlyForecasts::lastDayDate() const
 {
     auto date = maxDate();
     date.setTime(QTime(0, 0));
     return date;
 }
 
-qreal FutureHours::minTemp() const
+qreal HourlyForecasts::minTemp() const
 {
     return m_minTemp;
 }
 
-qreal FutureHours::maxTemp() const
+qreal HourlyForecasts::maxTemp() const
 {
     return m_maxTemp;
 }
 
-qreal FutureHours::minPrecipitation() const
+qreal HourlyForecasts::minPrecipitation() const
 {
     return m_minPrecipitation;
 }
 
-qreal FutureHours::maxPrecipitation() const
+qreal HourlyForecasts::maxPrecipitation() const
 {
     return m_maxPrecipitation;
 }
 
-FutureHourForecast::FutureHourForecast(const QDateTime &timestamp)
+HourlyForecast::HourlyForecast(const QDateTime &timestamp)
     : m_timestamp(timestamp)
 {
 }
 
-FutureHourForecast::~FutureHourForecast()
+HourlyForecast::~HourlyForecast()
 {
 }
 
-QDateTime FutureHourForecast::timestamp() const
+QDateTime HourlyForecast::timestamp() const
 {
     return m_timestamp;
 }
 
-std::optional<QString> FutureHourForecast::conditionIcon() const
+std::optional<QString> HourlyForecast::conditionIcon() const
 {
     return m_conditionIcon;
 }
 
-std::optional<QString> FutureHourForecast::condition() const
+std::optional<QString> HourlyForecast::condition() const
 {
     return m_condition;
 }
 
-std::optional<qreal> FutureHourForecast::temperature() const
+std::optional<qreal> HourlyForecast::temperature() const
 {
     return m_temperature;
 }
 
-std::optional<qreal> FutureHourForecast::precipitation() const
+std::optional<qreal> HourlyForecast::precipitation() const
 {
     return m_precipitation;
 }
 
-std::optional<qreal> FutureHourForecast::conditionProbability() const
+std::optional<qreal> HourlyForecast::conditionProbability() const
 {
     return m_conditionProbability;
 }
 
-void FutureHourForecast::setConditionIcon(const QString &conditionIcon)
+void HourlyForecast::setConditionIcon(const QString &conditionIcon)
 {
     m_conditionIcon = conditionIcon;
 }
 
-void FutureHourForecast::setCondition(const QString &condition)
+void HourlyForecast::setCondition(const QString &condition)
 {
     m_condition = condition;
 }
 
-void FutureHourForecast::setTemperature(qreal generalTemp)
+void HourlyForecast::setTemperature(qreal generalTemp)
 {
     m_temperature = generalTemp;
 }
 
-void FutureHourForecast::setPrecipitation(qreal precipitation)
+void HourlyForecast::setPrecipitation(qreal precipitation)
 {
     m_precipitation = precipitation;
 }
 
-void FutureHourForecast::setConditionProbability(qreal conditionProbability)
+void HourlyForecast::setConditionProbability(qreal conditionProbability)
 {
     m_conditionProbability = conditionProbability;
 }
 
-#include "moc_futurehours.cpp"
+#include "moc_hourlyforecasts.cpp"
