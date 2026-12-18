@@ -45,12 +45,13 @@ Rectangle {
     visible: {
         const hasConditionIcon = !!conditionIcon && conditionIcon !== "" && conditionIcon !== "weather-none-available";
         const hasCondition = !!condition && condition !== "";
+        const hasGeneralTemp = !isNaN(generalTemp);
         const hasHighTemp = !isNaN(highTemp);
         const hasLowTemp = !isNaN(lowTemp);
         const hasPrecipitation = !isNaN(precipitation);
         const hasConditionProbability = !isNaN(conditionProbability);
 
-        return hasConditionIcon || hasCondition || hasHighTemp || hasLowTemp || hasPrecipitation || hasConditionProbability;
+        return hasConditionIcon || hasCondition || hasGeneralTemp || hasHighTemp || hasLowTemp || hasPrecipitation || hasConditionProbability;
     }
 
     color: highlightColor(0.15)
