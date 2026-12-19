@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_weather\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 01:02+0000\n"
+"POT-Creation-Date: 2026-12-19 01:02+0000\n"
 "PO-Revision-Date: 2008-01-14 21:23+0200\n"
 "Last-Translator: Darafei Praliaskouski <komzpa@gmail.com>\n"
 "Language-Team: Belarusian <i18n@mova.org>\n"
@@ -148,7 +148,7 @@ msgctxt "credit line, keep string short"
 msgid "Data from BBC Weather"
 msgstr ""
 
-#: ions/dwd/ion_dwd.cpp:652
+#: ions/dwd/ion_dwd.cpp:651
 #, kde-format
 msgctxt "credit line, don't change name!"
 msgid "Source: Deutscher Wetterdienst"
@@ -407,25 +407,25 @@ msgctxt "weather credit"
 msgid "Weather data by Open-Meteo"
 msgstr ""
 
-#: qml/cards/ForecastDelegate.qml:95
+#: qml/cards/ForecastDelegate.qml:100
 #, kde-format
 msgctxt "certain weather condition (probability percentage)"
 msgid "%1 (%2%)"
 msgstr ""
 
-#: qml/cards/ForecastDelegate.qml:110
+#: qml/cards/ForecastDelegate.qml:115
 #, kde-format
 msgctxt "High and low temperature wrapper"
 msgid "%1/<font color='%2'>%3</font>"
 msgstr ""
 
-#: qml/cards/ForecastDelegate.qml:124
+#: qml/cards/ForecastDelegate.qml:129
 #, kde-format
 msgctxt "Short for no data available"
 msgid "-"
 msgstr ""
 
-#: qml/cards/ForecastDelegate.qml:136
+#: qml/cards/ForecastDelegate.qml:143
 #, kde-format
 msgctxt "Probability of precipitation in percentage"
 msgid "☂%1%"
@@ -529,28 +529,34 @@ msgctxt "@option:check"
 msgid "Day Forecast"
 msgstr ""
 
-#: qml/config/ConfigUnits.qml:36
+#: qml/config/ConfigUnits.qml:29
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Temperature:"
 msgstr ""
 
-#: qml/config/ConfigUnits.qml:44
+#: qml/config/ConfigUnits.qml:37
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Pressure:"
 msgstr ""
 
-#: qml/config/ConfigUnits.qml:52
+#: qml/config/ConfigUnits.qml:45
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Wind speed:"
 msgstr ""
 
-#: qml/config/ConfigUnits.qml:60
+#: qml/config/ConfigUnits.qml:53
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Visibility:"
+msgstr ""
+
+#: qml/config/ConfigUnits.qml:60
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Precipitation:"
 msgstr ""
 
 #: qml/config/ConfigWeatherStation.qml:67
@@ -631,28 +637,34 @@ msgid ""
 "Try again later."
 msgstr ""
 
-#: qml/DayForecastGraph.qml:42 qml/HourlyForecastGraph.qml:44
+#: qml/DayForecastGraph.qml:43 qml/HourlyForecastGraph.qml:45
 #, kde-format
 msgctxt "@label"
 msgid "Temperature"
 msgstr ""
 
-#: qml/DayForecastGraph.qml:59 qml/HourlyForecastGraph.qml:61
+#: qml/DayForecastGraph.qml:60 qml/HourlyForecastGraph.qml:62
 #, kde-format
 msgctxt "@label"
 msgid "High Temperature"
 msgstr ""
 
-#: qml/DayForecastGraph.qml:76 qml/HourlyForecastGraph.qml:78
+#: qml/DayForecastGraph.qml:77 qml/HourlyForecastGraph.qml:79
 #, kde-format
 msgctxt "@label"
 msgid "Low Temperature"
 msgstr ""
 
-#: qml/DayForecastGraph.qml:93 qml/HourlyForecastGraph.qml:95
+#: qml/DayForecastGraph.qml:94 qml/HourlyForecastGraph.qml:96
 #, kde-format
 msgctxt "@label"
 msgid "Chance of precipitation"
+msgstr ""
+
+#: qml/DayForecastGraph.qml:111 qml/HourlyForecastGraph.qml:113
+#, kde-format
+msgctxt "@label"
+msgid "Precipitation"
 msgstr ""
 
 #: qml/DetailsView.qml:35
@@ -721,37 +733,37 @@ msgctxt "@action"
 msgid "Go to last day"
 msgstr ""
 
-#: qml/FullRepresentation.qml:61
+#: qml/FullRepresentation.qml:62
 #, kde-format
 msgctxt "@action:button"
 msgid "Return to Weather Forecast"
 msgstr ""
 
-#: qml/FullRepresentation.qml:78
+#: qml/FullRepresentation.qml:79
 #, kde-format
 msgctxt "@info PlaceholderMessage text"
 msgid "Please set your location"
 msgstr ""
 
-#: qml/FullRepresentation.qml:81
+#: qml/FullRepresentation.qml:82
 #, kde-format
 msgctxt "@action:button PlaceholderMessage helpfulAction"
 msgid "Set location…"
 msgstr ""
 
-#: qml/FullRepresentation.qml:95
+#: qml/FullRepresentation.qml:96
 #, kde-format
 msgctxt "@info:status PlaceholderMessage text"
 msgid "Unable to retrieve weather information for %1"
 msgstr ""
 
-#: qml/FullRepresentation.qml:95
+#: qml/FullRepresentation.qml:96
 #, kde-format
 msgctxt "@info:status PlaceholderMessage text"
 msgid "Unable to retrieve weather information"
 msgstr ""
 
-#: qml/FullRepresentation.qml:96
+#: qml/FullRepresentation.qml:97
 #, kde-format
 msgctxt "@info:usagetip"
 msgid ""
@@ -759,13 +771,13 @@ msgid ""
 "weather station provider. Check again later."
 msgstr ""
 
-#: qml/FullRepresentation.qml:105 qml/main.qml:118
+#: qml/FullRepresentation.qml:106 qml/main.qml:119
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Unable to load weather forecast"
 msgstr ""
 
-#: qml/FullRepresentation.qml:106
+#: qml/FullRepresentation.qml:107
 #, kde-kuit-format
 msgctxt "@info:usagetip"
 msgid ""
@@ -786,13 +798,13 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: qml/main.qml:83
+#: qml/main.qml:84
 #, kde-format
 msgctxt "Wind condition"
 msgid "Calm"
 msgstr ""
 
-#: qml/main.qml:105
+#: qml/main.qml:106
 #, kde-format
 msgctxt ""
 "@info:usagetip Minimize the length of this string so it is as short as "
@@ -801,37 +813,37 @@ msgctxt ""
 msgid "Set up Weather Report…"
 msgstr ""
 
-#: qml/main.qml:114
+#: qml/main.qml:115
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Click to choose a location and monitor the weather there"
 msgstr ""
 
-#: qml/main.qml:131
+#: qml/main.qml:132
 #, kde-format
 msgctxt "weather condition + temperature"
 msgid "%1 %2"
 msgstr ""
 
-#: qml/main.qml:144
+#: qml/main.qml:145
 #, kde-format
 msgctxt "winddirection windspeed (windgust)"
 msgid "%1 %2 (%3)"
 msgstr ""
 
-#: qml/main.qml:146
+#: qml/main.qml:147
 #, kde-format
 msgctxt "winddirection windspeed"
 msgid "%1 %2"
 msgstr ""
 
-#: qml/main.qml:157
+#: qml/main.qml:158
 #, kde-format
 msgctxt "pressure (tendency)"
 msgid "%1 (%2)"
 msgstr ""
 
-#: qml/main.qml:166
+#: qml/main.qml:167
 #, kde-format
 msgctxt "@info:tooltip fragment, %1 is humidity in configured unit"
 msgid "Humidity: %1"
@@ -880,31 +892,31 @@ msgctxt ""
 msgid "Feels like %1"
 msgstr ""
 
-#: qml/WeatherPage.qml:96
+#: qml/WeatherPage.qml:97
 #, kde-format
 msgctxt "@label"
 msgid "Today"
 msgstr ""
 
-#: qml/WeatherPage.qml:98
+#: qml/WeatherPage.qml:99
 #, kde-format
 msgctxt "@label"
 msgid "Tomorrow"
 msgstr ""
 
-#: qml/WeatherPage.qml:104
+#: qml/WeatherPage.qml:105
 #, kde-format
 msgctxt "@label"
 msgid "Today to Tomorrow"
 msgstr ""
 
-#: qml/WeatherPage.qml:106
+#: qml/WeatherPage.qml:107
 #, kde-format
 msgctxt "@label %1 is a day of the week"
 msgid "Today to %1"
 msgstr ""
 
-#: qml/WeatherPage.qml:109
+#: qml/WeatherPage.qml:110
 #, kde-format
 msgctxt "@label %1 and %2 are days of the week"
 msgid "%1 to %2"
@@ -940,13 +952,13 @@ msgctxt "@item %1 is a unit description and %2 its unit symbol"
 msgid "%1 (%2)"
 msgstr ""
 
-#: weatherdata/futuredays.cpp:292
+#: weatherdata/futuredays.cpp:349
 #, kde-format
 msgctxt "Short for Day"
 msgid "D"
 msgstr ""
 
-#: weatherdata/futuredays.cpp:295
+#: weatherdata/futuredays.cpp:352
 #, kde-format
 msgctxt "Short for Night"
 msgid "N"
