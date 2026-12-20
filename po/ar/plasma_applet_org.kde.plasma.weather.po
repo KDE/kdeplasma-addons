@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: plasma_applet_weather\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-19 01:02+0000\n"
-"PO-Revision-Date: 2026-12-17 09:45+0400\n"
+"PO-Revision-Date: 2026-12-19 13:40+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -556,12 +556,10 @@ msgid "Visibility:"
 msgstr "الرؤية:"
 
 #: qml/config/ConfigUnits.qml:60
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Chance of precipitation"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Precipitation:"
-msgstr "احتمال التساقط"
+msgstr "هطول الأمطار:"
 
 #: qml/config/ConfigWeatherStation.qml:67
 #, kde-format
@@ -671,12 +669,10 @@ msgid "Chance of precipitation"
 msgstr "احتمال التساقط"
 
 #: qml/DayForecastGraph.qml:111 qml/HourlyForecastGraph.qml:113
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Chance of precipitation"
+#, kde-format
 msgctxt "@label"
 msgid "Precipitation"
-msgstr "احتمال التساقط"
+msgstr "هطول الأمطار"
 
 #: qml/DetailsView.qml:35
 #, kde-format

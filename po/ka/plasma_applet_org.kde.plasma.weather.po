@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kdeplasma-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-19 01:02+0000\n"
-"PO-Revision-Date: 2026-12-11 06:05+0100\n"
+"PO-Revision-Date: 2026-12-19 06:56+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -555,12 +555,10 @@ msgid "Visibility:"
 msgstr "ხილვადობა:"
 
 #: qml/config/ConfigUnits.qml:60
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Chance of precipitation"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Precipitation:"
-msgstr "ნალექის ალბათობა"
+msgstr "ნალექი:"
 
 #: qml/config/ConfigWeatherStation.qml:67
 #, kde-format
@@ -665,12 +663,10 @@ msgid "Chance of precipitation"
 msgstr "ნალექის ალბათობა"
 
 #: qml/DayForecastGraph.qml:111 qml/HourlyForecastGraph.qml:113
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Chance of precipitation"
+#, kde-format
 msgctxt "@label"
 msgid "Precipitation"
-msgstr "ნალექის ალბათობა"
+msgstr "ნალექი"
 
 #: qml/DetailsView.qml:35
 #, kde-format

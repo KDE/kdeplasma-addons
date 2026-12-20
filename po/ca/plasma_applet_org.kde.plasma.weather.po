@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: kdeplasma-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-19 01:02+0000\n"
-"PO-Revision-Date: 2026-12-11 09:40+0100\n"
+"PO-Revision-Date: 2026-12-19 11:05+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Accelerator-Marker: &\n"
-"X-Generator: Lokalize 25.04.0\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: i18n.dat:1
 #, kde-format
@@ -558,12 +558,10 @@ msgid "Visibility:"
 msgstr "Visibilitat:"
 
 #: qml/config/ConfigUnits.qml:60
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Chance of precipitation"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Precipitation:"
-msgstr "Possibilitat de precipitació"
+msgstr "Precipitació:"
 
 #: qml/config/ConfigWeatherStation.qml:67
 #, kde-format
@@ -669,12 +667,10 @@ msgid "Chance of precipitation"
 msgstr "Possibilitat de precipitació"
 
 #: qml/DayForecastGraph.qml:111 qml/HourlyForecastGraph.qml:113
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Chance of precipitation"
+#, kde-format
 msgctxt "@label"
 msgid "Precipitation"
-msgstr "Possibilitat de precipitació"
+msgstr "Precipitació"
 
 #: qml/DetailsView.qml:35
 #, kde-format
