@@ -8,6 +8,7 @@
 
 HourlyForecasts::HourlyForecasts(QObject *parent)
     : QAbstractTableModel(parent)
+    , m_hasTemperature(false)
     , m_hasProbability(false)
     , m_hasPrecipitation(false)
     , m_minTemp(std::numeric_limits<qreal>::max())
@@ -28,6 +29,7 @@ void HourlyForecasts::addHour(const HourlyForecast &forecast)
     }
 
     if (forecast.temperature().has_value() && !qIsNaN(forecast.temperature().value())) {
+        m_hasTemperature = true;
         m_minTemp = std::min(forecast.temperature().value(), m_minTemp);
         m_maxTemp = std::max(forecast.temperature().value(), m_maxTemp);
     }
@@ -151,6 +153,11 @@ qreal HourlyForecasts::normalize(qreal value, qreal min, qreal max) const
         return 0.0;
     }
     return (value - min) / range * 100.0;
+}
+
+bool HourlyForecasts::hasTemperature() const
+{
+    return m_hasTemperature;
 }
 
 bool HourlyForecasts::hasPrecipitation() const

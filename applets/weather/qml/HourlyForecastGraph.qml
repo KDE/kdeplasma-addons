@@ -33,7 +33,7 @@ ColumnLayout {
     property list<ForecastGraph.SeriesDefinition> seriesDefinitions: [
         ForecastGraph.SeriesDefinition {
             name: "temperature"
-            visible: true
+            visible: root.hourlyForecasts?.hasTemperature ?? false
             color: "red"
             ySection: WeatherData.HourlyForecasts.Temperature
             legendText: i18nc("@label", "Temperature")
@@ -137,6 +137,7 @@ ColumnLayout {
             Layout.bottomMargin: forecastGraph.marginBottom
             max: maxTemp
             min: minTemp
+            visible: root.hourlyForecasts?.hasTemperature ?? false
             labelsCount: root.verticalLabelsCount
             spacing: root.minimalSpacing
             formatter: function (temp) {
@@ -149,9 +150,10 @@ ColumnLayout {
             Layout.fillWidth: true
             Layout.fillHeight: true
 
-            // If the percentage labels are hidden, reserve the same space on the right
-            // as the temperature labels occupy on the left to keep the graph centered.
-            Layout.rightMargin: precipitationLabels.visible ? 0 : tempLabels.implicitWidth
+            // If the percentage labels are hidden, reserve space on the right equal to the
+            // temperature labels' width to keep the graph centered. Do not reserve space
+            // when temperature data is unavailable.
+            Layout.rightMargin: precipitationLabels.visible || !tempLabels.visible ? 0 : tempLabels.implicitWidth
 
             implicitHeight: forecastGraph.implicitHeight + forecastLine.timestampLabelHeight
 
@@ -241,9 +243,14 @@ ColumnLayout {
                 anchors.verticalCenterOffset: forecastLine.timestampLabelHeight
                 visible: {
                     if (!root.hourlyForecasts) {
-                        return false;
+                        return true;
                     }
-                    return forecastGraph.axisX.visualMin > root.hourlyForecasts.maxDate || forecastGraph.axisX.visualMax < root.hourlyForecasts.minDate;
+
+                    if (!root.seriesDefinitions.some(series => series.visible)) {
+                        return true;
+                    }
+
+                    return forecastGraph.axisX.visualMin >= root.hourlyForecasts.maxDate || forecastGraph.axisX.visualMax <= root.hourlyForecasts.minDate;
                 }
             }
 

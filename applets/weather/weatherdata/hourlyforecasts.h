@@ -52,6 +52,7 @@ class PLASMAWEATHERDATA_EXPORT HourlyForecasts : public QAbstractTableModel
     Q_OBJECT
     QML_ANONYMOUS
 
+    Q_PROPERTY(bool hasTemperature READ hasTemperature CONSTANT)
     Q_PROPERTY(bool hasProbability READ hasProbability CONSTANT)
     Q_PROPERTY(bool hasPrecipitation READ hasPrecipitation CONSTANT)
     Q_PROPERTY(int totalHours READ totalHours CONSTANT)
@@ -94,6 +95,7 @@ public:
 private:
     qreal normalize(qreal value, qreal min, qreal max) const;
 
+    bool hasTemperature() const;
     bool hasPrecipitation() const;
     bool hasProbability() const;
     int totalHours() const;
@@ -108,6 +110,7 @@ private:
     qreal maxPrecipitation() const;
 
 private:
+    bool m_hasTemperature;
     bool m_hasProbability;
     bool m_hasPrecipitation;
 
