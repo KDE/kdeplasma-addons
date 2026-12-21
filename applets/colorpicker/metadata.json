@@ -49,6 +49,7 @@
                 "Name[tr]": "Kai Uwe Broulik",
                 "Name[ug]": "Kai Uwe Broulik",
                 "Name[uk]": "Kai Uwe Broulik",
+                "Name[uz]": "Kai Uwe Broulik",
                 "Name[vi]": "Kai Uwe Broulik",
                 "Name[zh_CN]": "Kai Uwe Broulik",
                 "Name[zh_TW]": "Kai Uwe Broulik"
@@ -101,6 +102,7 @@
         "Description[ta]": "திரையிலிருந்து ஓர் நிறத்தைத் தேர்ந்தெடுக்க உதவும்",
         "Description[tr]": "Masaüstünden bir renk seçin",
         "Description[uk]": "Вибір кольору зі стільниці",
+        "Description[uz]": "Iş stolidan ixtiyoriy rangni tanlab oliş",
         "Description[vi]": "Nhặt một màu trên bàn làm việc",
         "Description[zh_CN]": "拾取桌面环境中的颜色",
         "Description[zh_TW]": "從桌面上提取顏色",
@@ -155,6 +157,7 @@
         "Name[tr]": "Renk Seçicisi",
         "Name[ug]": "رەڭ ئالغۇچ",
         "Name[uk]": "Піпетка",
+        "Name[uz]": "Rang tanlagiç",
         "Name[vi]": "Trình nhặt màu",
         "Name[zh_CN]": "拾色器",
         "Name[zh_TW]": "取色工具",

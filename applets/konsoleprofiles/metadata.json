@@ -48,6 +48,7 @@
                 "Name[tr]": "Shaun Reich",
                 "Name[ug]": "Shaun Reich",
                 "Name[uk]": "Shaun Reich",
+                "Name[uz]": "Shaun Reich",
                 "Name[vi]": "Shaun Reich",
                 "Name[zh_CN]": "Shaun Reich",
                 "Name[zh_TW]": "Shaun Reich"
@@ -100,6 +101,7 @@
         "Description[ta]": "கான்சோல் பயன்முறைகளைக் காட்டும் மற்றும் இயக்க விடும்",
         "Description[tr]": "Konsole profillerini listeleyin ve çalıştırın",
         "Description[uk]": "Перегляньте і запустіть профілі Konsole",
+        "Description[uz]": "Konsole profillari röyxatini köriş va işga tuşiriş",
         "Description[vi]": "Liệt kê và khởi chạy các hồ sơ Konsole",
         "Description[zh_CN]": "列出并启动 Konsole 配置方案",
         "Description[zh_TW]": "列出並啟動 Konsole 設定檔",
@@ -154,6 +156,7 @@
         "Name[tr]": "Konsol Profilleri",
         "Name[ug]": "Konsole سەپلىمە ھۆججەت",
         "Name[uk]": "Профілі Konsole",
+        "Name[uz]": "Konsole profillari",
         "Name[vi]": "Hồ sơ Konsole",
         "Name[zh_CN]": "Konsole 配置方案",
         "Name[zh_TW]": "Konsole 設定檔",

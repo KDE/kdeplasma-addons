@@ -48,6 +48,7 @@
                 "Name[tr]": "Friedrich W. H. Kossebau",
                 "Name[ug]": "Friedrich W. H. Kossebau",
                 "Name[uk]": "Friedrich W. H. Kossebau",
+                "Name[uz]": "Friedrich W. H. Kossebau",
                 "Name[vi]": "Friedrich W. H. Kossebau",
                 "Name[zh_CN]": "Friedrich W. H. Kossebau",
                 "Name[zh_TW]": "Friedrich W. H. Kossebau"
@@ -91,6 +92,7 @@
         "Description[ta]": "நிலவின் கலைகளையும் சம இரவு நாட்களையும் கதிர்த்திருப்ப நாட்களையும் காட்டும்",
         "Description[tr]": "Ay’ın evrelerini, gündönümlerini ve ekinoksları gösterin",
         "Description[uk]": "Показ фаз місяця, сонцестоянь та рівнодень",
+        "Description[uz]": "Oy fazalari, kun töxtaşi va tengkunliklarni körsatiş",
         "Description[zh_CN]": "显示月相、至点和分点",
         "Description[zh_TW]": "顯示月相、夏至冬至與春分秋分",
         "Icon": "weather-clear-night",
@@ -140,6 +142,7 @@
         "Name[ta]": "வானியல் நிகழ்வுகள்",
         "Name[tr]": "Gökbilimsel Olaylar",
         "Name[uk]": "Астрономічні події",
+        "Name[uz]": "Astronomik hodisalar",
         "Name[vi]": "Các sự kiện thiên văn",
         "Name[zh_CN]": "天文事件",
         "Name[zh_TW]": "天文事件"

@@ -37,6 +37,7 @@
         "Description[ta]": "சுற்றுச்சூழல் கனடா வழங்கும் XML தரவு",
         "Description[tr]": "Environment Canada’dan gelen XML verisi",
         "Description[uk]": "Дані XML з метеорологічного відділу Канади",
+        "Description[uz]": "Environment Canada XML maʼlumotlari",
         "Description[zh_CN]": "Environment Canada 提供的 XML 数据",
         "Description[zh_TW]": "來自 Environment Canada 的 XML 資料",
         "Icon": "noneyet",
@@ -76,6 +77,7 @@
         "Name[ta]": "சுற்றுச்சூழல் கனடா",
         "Name[tr]": "Environment Canada",
         "Name[uk]": "Погода в Канаді",
+        "Name[uz]": "Environment Canada",
         "Name[zh_CN]": "Environment Canada",
         "Name[zh_TW]": "Environment Canada"
     },

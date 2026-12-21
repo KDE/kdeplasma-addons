@@ -37,6 +37,7 @@
         "Description[ta]": "BBC வழங்கும் XML தரவு",
         "Description[tr]": "BBC’den gelen XML verisi",
         "Description[uk]": "Дані XML від BBC",
+        "Description[uz]": "British Broadcasting Corporation XML maʼlumotlari",
         "Description[zh_CN]": "BBC 提供的 XML 数据",
         "Description[zh_TW]": "來自英國廣播公司 (BBC) 的 XML 資料",
         "Icon": "noneyet",
@@ -76,6 +77,7 @@
         "Name[ta]": "BBC வானிலை",
         "Name[tr]": "BBC Hava Durumu",
         "Name[uk]": "Погода BBC",
+        "Name[uz]": "BBC Ob-havo",
         "Name[zh_CN]": "BBC Weather",
         "Name[zh_TW]": "BBC 天氣"
     },
