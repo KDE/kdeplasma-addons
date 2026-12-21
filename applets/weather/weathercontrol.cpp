@@ -83,6 +83,7 @@ void WeatherControl::onWeatherDataUpdated()
         qCDebug(WEATHER::CONTROLLER) << "WeatherControl: weather data didn't updated due to error";
         m_status = Timeout;
         Q_EMIT weatherChanged();
+        return;
     }
 
     m_status = Normal;
