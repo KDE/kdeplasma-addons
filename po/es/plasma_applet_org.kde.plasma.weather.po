@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: plasma_applet_org.kde.plasma.weather\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-19 01:02+0000\n"
-"PO-Revision-Date: 2026-12-11 16:39+0100\n"
+"PO-Revision-Date: 2026-12-19 14:37+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: i18n.dat:1
 #, kde-format
@@ -556,12 +556,10 @@ msgid "Visibility:"
 msgstr "Visibilidad:"
 
 #: qml/config/ConfigUnits.qml:60
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Chance of precipitation"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Precipitation:"
-msgstr "Posibilidad de precipitaciones"
+msgstr "Precipitación:"
 
 #: qml/config/ConfigWeatherStation.qml:67
 #, kde-format
@@ -667,12 +665,10 @@ msgid "Chance of precipitation"
 msgstr "Posibilidad de precipitaciones"
 
 #: qml/DayForecastGraph.qml:111 qml/HourlyForecastGraph.qml:113
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Chance of precipitation"
+#, kde-format
 msgctxt "@label"
 msgid "Precipitation"
-msgstr "Posibilidad de precipitaciones"
+msgstr "Precipitación"
 
 #: qml/DetailsView.qml:35
 #, kde-format
