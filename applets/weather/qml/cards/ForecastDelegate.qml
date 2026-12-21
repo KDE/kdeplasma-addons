@@ -20,6 +20,7 @@ Rectangle {
 
     required property int index
 
+    required property bool isCompact
     required property bool isInteractive
     required property bool hasProbability
     required property bool hasPrecipitation
@@ -41,6 +42,9 @@ Rectangle {
     readonly property int minimalSpacing: 2
 
     readonly property int verticalPadding: Kirigami.Units.smallSpacing * 2
+
+    readonly property real narrowItemWidth: Kirigami.Units.iconSizes.large + 3
+    readonly property real wideItemWidth: Kirigami.Units.iconSizes.large + Kirigami.Units.largeSpacing
 
     visible: {
         const hasConditionIcon = !!conditionIcon && conditionIcon !== "" && conditionIcon !== "weather-none-available";
@@ -68,8 +72,9 @@ Rectangle {
         return contentHeight + minimalSpacing * spacingCount + verticalPadding;
     }
 
-    // equalize the vertical spacing and the horizontal spacing for the default System Tray popup size with slider
-    implicitWidth: Kirigami.Units.iconSizes.large + 3
+    // fill the minimum applet size;
+    // use the narrower width when a vertical scrollbar is present.
+    implicitWidth: isCompact ? narrowItemWidth : wideItemWidth
 
     function highlightColor(opacity) {
         if (ListView.isCurrentItem && root.isInteractive) {

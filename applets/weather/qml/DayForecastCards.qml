@@ -24,6 +24,14 @@ ListView {
 
     readonly property real minimalSpacing: Kirigami.Units.smallSpacing
 
+    readonly property bool isCompact: {
+        if (!currentItem || count <= 0) {
+            return true;
+        }
+        const requiredWidth = (count * currentItem.wideItemWidth) + (Math.max(0, count - 1) * minimalSpacing);
+        return width < requiredWidth;
+    }
+
     interactive: false
 
     // Limit the forecast to 7 days: forecasts beyond 7 days have lower accuracy,
@@ -52,6 +60,7 @@ ListView {
     }
 
     delegate: ForecastDelegate {
+        isCompact: root.isCompact
         isInteractive: root.hasHourlyData
         metaData: root.metaData
         hasProbability: root.futureDays?.hasProbability ?? false
