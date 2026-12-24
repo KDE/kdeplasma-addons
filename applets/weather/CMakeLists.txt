@@ -42,6 +42,9 @@ plasma_add_applet(org.kde.plasma.weather
         qml/main.qml
         qml/WeatherPage.qml
         qml/WarningsPage.qml
+        qml/HourlyGraphPage.qml
+        qml/FullView.qml
+        qml/CompactView.qml
         qml/LocationHeader.qml
         qml/TopPanel.qml
         qml/config/ConfigAppearance.qml

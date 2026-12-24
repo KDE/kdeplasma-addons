@@ -36,13 +36,45 @@ PlasmaExtras.Representation {
 
     readonly property alias stackDepth: stack.depth
 
+    property var warningsPageItem: null
+    property var hourlyGraphPageItem: null
+
     function popStack(): void {
-        stack.pop();
+        stack.pop(null);
+        warningsPageItem = null;
+        hourlyGraphPageItem = null;
     }
 
-    // Match the native system tray applet minimum dimensions. The applet can't be smaller
+    // Return to the weather page when the forecast is no longer available.
+    onStatusChanged: {
+        if (status === WeatherControl.Timeout || root.status === WeatherControl.NeedsConfiguration) {
+            stack.pop(null);
+            warningsPageItem = null;
+            hourlyGraphPageItem = null;
+        }
+    }
+
+    // Close the warnings page when warnings are no longer available.
+    onWarningsChanged: {
+        if (!warnings && warningsPageItem) {
+            stack.removePage(warningsPageItem);
+            warningsPageItem = null;
+        }
+    }
+
+    // Close the hourly graph page when hourly forecast data is no longer available.
+    onHourlyForecastsChanged: {
+        if (!hourlyForecasts || hourlyForecasts.totalHours === 0) {
+            if (hourlyGraphPageItem) {
+                stack.removePage(hourlyGraphPageItem);
+                hourlyGraphPageItem = null;
+            }
+        }
+    }
+
+    // Ensure the applet is large enough to display the weather forecast in compact mode.
     Layout.minimumWidth: Math.max(Kirigami.Units.gridUnit * 24, stack.implicitWidth + rightPadding + leftPadding)
-    Layout.minimumHeight: Math.max(Kirigami.Units.gridUnit * 21, stack.implicitHeight + topPadding + bottomPadding)
+    Layout.minimumHeight: Math.max(Kirigami.Units.gridUnit * 14, stack.implicitHeight + topPadding + bottomPadding)
     Layout.margins: Kirigami.Units.smallSpacing
 
     header: PlasmaExtras.PlasmoidHeading {
@@ -117,14 +149,19 @@ PlasmaExtras.Representation {
 
         visible: root.status === WeatherControl.Normal && ((!!root.dayForecasts && root.dayForecasts.daysNumber > 0) || (!!root.hourlyForecasts && root.hourlyForecasts.totalHours > 0))
 
-        initialPage: weatherPage
-
-        defaultColumnWidth: currentItem.width
-
         implicitWidth: items[0].implicitWidth + items[0].rightPadding + items[0].leftPadding
         implicitHeight: items[0].implicitHeight + items[0].topPadding + items[0].bottomPadding
 
-        WeatherPage {
+        onPageRemoved: page => {
+            if (page === root.warningsPageItem) {
+                root.warningsPageItem = null;
+            }
+            if (page === root.hourlyGraphPageItem) {
+                root.hourlyGraphPageItem = null;
+            }
+        }
+
+        initialPage: WeatherPage {
             id: weatherPage
 
             status: root.status
@@ -143,13 +180,35 @@ PlasmaExtras.Representation {
             lastObservation: root.lastObservation
             metaData: root.metaData
 
-            onOpenWarnings: stack.push(warningsPage)
+            onOpenWarnings: {
+                root.warningsPageItem = stack.push(warningsPage);
+            }
+
+            onOpenHourlyGraph: index => {
+                root.hourlyGraphPageItem = stack.push(graphPage);
+                root.hourlyGraphPageItem.scrollToIndex(index);
+            }
         }
 
-        WarningsPage {
+        Component {
             id: warningsPage
 
-            model: root.warnings
+            WarningsPage {
+                model: root.warnings
+            }
+        }
+
+        Component {
+            id: graphPage
+
+            HourlyGraphPage {
+                invalidUnit: root.invalidUnit
+                displayTemperatureUnit: root.displayTemperatureUnit
+                displayPrecipitationUnit: root.displayPrecipitationUnit
+
+                hourlyForecasts: root.hourlyForecasts
+                metaData: root.metaData
+            }
         }
     }
 }

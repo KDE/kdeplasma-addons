@@ -20,6 +20,7 @@ Rectangle {
 
     required property int index
 
+    required property bool highlightSelectedDay
     required property bool isCompact
     required property bool isInteractive
     required property bool hasProbability
@@ -77,7 +78,7 @@ Rectangle {
     implicitWidth: isCompact ? narrowItemWidth : wideItemWidth
 
     function highlightColor(opacity) {
-        if (ListView.isCurrentItem && root.isInteractive) {
+        if (ListView.isCurrentItem && root.isInteractive && root.highlightSelectedDay) {
             return Qt.alpha(Kirigami.Theme.highlightColor, opacity);
         }
 
@@ -191,8 +192,6 @@ Rectangle {
     TapHandler {
         id: delegateTapHandler
         enabled: root.isInteractive
-        onTapped: {
-            root.ListView.view.currentIndex = root.index;
-        }
+        onTapped: root.ListView.view.delegateTapped(root.index)
     }
 }

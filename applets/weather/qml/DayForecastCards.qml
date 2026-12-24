@@ -19,6 +19,8 @@ ListView {
 
     required property bool hasHourlyData
 
+    required property bool highlightSelectedDay
+
     property var metaData: null
     property var dayForecasts: null
 
@@ -31,6 +33,8 @@ ListView {
         const requiredWidth = (count * currentItem.wideItemWidth) + (Math.max(0, count - 1) * minimalSpacing);
         return width < requiredWidth;
     }
+
+    signal delegateTapped(int index)
 
     interactive: false
 
@@ -62,6 +66,7 @@ ListView {
     delegate: ForecastDelegate {
         isCompact: root.isCompact
         isInteractive: root.hasHourlyData
+        highlightSelectedDay: root.highlightSelectedDay
         metaData: root.metaData
         hasProbability: root.dayForecasts?.hasProbability ?? false
         hasPrecipitation: root.dayForecasts?.hasPrecipitation ?? false

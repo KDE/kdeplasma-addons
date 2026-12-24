@@ -87,16 +87,20 @@ ColumnLayout {
     spacing: 0
 
     function scrollToIndex(dayIndex) {
-        const totalSpan = forecastGraph.axisX.max - forecastGraph.axisX.min;
+        // Defer the update until the graph's axis properties have been initialized.
+        // Otherwise, changing the page index may leave the graph showing the first day.
+        Qt.callLater(() => {
+            const totalSpan = forecastGraph.axisX.max - forecastGraph.axisX.min;
 
-        // Calculate the width of the visible window based on zoom level
-        // (Zoom is totalDays, making the window exactly 1 day wide)
-        const windowWidth = totalSpan / forecastGraph.axisX.zoom;
+            // Calculate the width of the visible window based on zoom level
+            // (Zoom is totalDays, making the window exactly 1 day wide)
+            const windowWidth = totalSpan / forecastGraph.axisX.zoom;
 
-        // Shift left by dayIndex to bring subsequent days into the view window
-        forecastGraph.axisX.pan = forecastGraph.axisX.pan - (currentPageIndex - dayIndex) * windowWidth;
+            // Shift left by dayIndex to bring subsequent days into the view window
+            forecastGraph.axisX.pan = forecastGraph.axisX.pan - (currentPageIndex - dayIndex) * windowWidth;
 
-        currentPageIndex = dayIndex;
+            currentPageIndex = dayIndex;
+        });
     }
 
     // Initialize the position when the data model maps its min and max bounds
