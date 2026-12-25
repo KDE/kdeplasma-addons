@@ -21,8 +21,6 @@ ColumnLayout {
     property int displayTemperatureUnit: 0
     property int displayPrecipitationUnit: 0
 
-    readonly property int minimalSpacing: Kirigami.Units.largeSpacing
-
     readonly property int dateTimeSection: WeatherData.HourlyForecasts.Timestamp
 
     readonly property int horizontalLabelsCount: 5
@@ -120,8 +118,9 @@ ColumnLayout {
     RowLayout {
         Layout.fillWidth: true
         Layout.fillHeight: true
+        Layout.topMargin: Kirigami.Units.smallSpacing
 
-        spacing: root.minimalSpacing
+        spacing: 0
 
         // Use custom graph labels because GraphView does not support custom label sizing
         // or displaying labels on both sides of the graph.
@@ -143,7 +142,7 @@ ColumnLayout {
             min: minTemp
             visible: root.hourlyForecasts?.hasTemperature ?? false
             labelsCount: root.verticalLabelsCount
-            spacing: root.minimalSpacing
+            spacing: Kirigami.Units.largeSpacing
             formatter: function (temp) {
                 return !!root.metaData ? Util.temperatureToDisplayString(root.displayTemperatureUnit, temp, root.metaData.temperatureUnit) : "";
             }
@@ -171,7 +170,7 @@ ColumnLayout {
                 min: forecastGraph.axisX.visualMin
                 labelsCount: root.horizontalLabelsCount
                 horizontal: true
-                spacing: root.minimalSpacing
+                spacing: Kirigami.Units.smallSpacing
                 visible: !forecastGraph.hovered
                 formatter: function (timestamp) {
                     const date = new Date(timestamp);
@@ -319,7 +318,7 @@ ColumnLayout {
             min: useProbability ? 0 : (usePrecipitation ? minPrecip : 0)
             labelsCount: root.verticalLabelsCount
             visible: useProbability || usePrecipitation
-            spacing: root.minimalSpacing
+            spacing: Kirigami.Units.largeSpacing
             formatter: function (value) {
                 if (useProbability) {
                     return Util.percentToDisplayString(value);
@@ -334,6 +333,7 @@ ColumnLayout {
 
     ForecastGraphLegend {
         Layout.alignment: Qt.AlignHCenter
+        Layout.topMargin: Kirigami.Units.smallSpacing
         Layout.bottomMargin: Kirigami.Units.largeSpacing
 
         seriesDefinitions: root.seriesDefinitions

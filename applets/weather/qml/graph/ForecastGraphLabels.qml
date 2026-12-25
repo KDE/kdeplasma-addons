@@ -43,8 +43,8 @@ Item {
                 return root.min + index * (root.max - root.min) / (root.labelsCount - 1);
             }
 
-            anchors.leftMargin: root.spacing
-            anchors.rightMargin: root.spacing
+            anchors.leftMargin: root.leftAlign ? root.spacing : 0
+            anchors.rightMargin: root.leftAlign ? 0 : root.spacing
 
             text: root.formatter(value)
             font: Kirigami.Theme.smallFont

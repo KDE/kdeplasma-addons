@@ -69,8 +69,8 @@ Item {
 
     Graphs.GraphsView {
         id: forecastGraph
-        marginBottom: Kirigami.Units.largeSpacing
-        marginTop: Kirigami.Units.largeSpacing
+        marginBottom: Kirigami.Units.smallSpacing
+        marginTop: Kirigami.Units.smallSpacing
         anchors.fill: parent
 
         // Don't clip the plot area to prevent the point delegates near the
