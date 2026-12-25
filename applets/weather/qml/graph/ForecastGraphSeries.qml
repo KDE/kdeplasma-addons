@@ -6,47 +6,16 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtGraphs as Graphs
-import org.kde.kirigami as Kirigami
 
-Graphs.SplineSeries {
+MonotoneSplineSeries {
     id: root
 
     required property color seriesColor
-    required property int xSection
-    required property int ySection
-    required property var model
-
     required property int selectedIndex
     required property bool graphHovered
-
-    signal pointSelected(real x, real y)
 
     width: 3
     color: seriesColor
 
-    pointDelegate: Item {
-        id: delegate
-
-        property real pointValueX
-        property real pointValueY
-        property int pointIndex
-
-        Connections {
-            target: root
-            function onSelectedIndexChanged() {
-                if (root.selectedIndex === delegate.pointIndex) {
-                    root.pointSelected(delegate.pointValueX, delegate.pointValueY);
-                }
-            }
-        }
-    }
-
-    Graphs.XYModelMapper {
-        orientation: Qt.Horizontal
-        xSection: root.xSection
-        ySection: root.ySection
-        model: root.model
-        series: root
-    }
+    onSelectedIndexChanged: root.selectPoint(root.selectedIndex)
 }

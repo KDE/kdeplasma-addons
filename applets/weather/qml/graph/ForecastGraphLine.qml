@@ -190,9 +190,11 @@ Item {
 
                 property real preferredY: {
                     const value = root.currentPointValues[modelData.name];
+                    if (value === undefined || Number.isNaN(value)) {
+                        return 0;
+                    }
 
                     const graphPlaneHeight = dataLabels.height - root.graphMarginTop - root.graphMarginBottom;
-
                     const coefficient = 1.0 - value / 100;
 
                     return coefficient * graphPlaneHeight + root.graphMarginTop - height / 2;

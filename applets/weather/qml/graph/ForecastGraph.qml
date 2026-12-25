@@ -124,20 +124,25 @@ Item {
                     return;
                 }
 
-                const ratio = xInPlot / plotWidth;
+                const colCount = root.pointsModel.columnCount();
+                if (colCount <= 0) {
+                    root.hovered = false;
+                    root.currentPointIndex = -1;
+                    return;
+                }
 
+                const ratio = xInPlot / plotWidth;
                 const visualMin = (forecastGraph.axisX as Graphs.DateTimeAxis).visualMin.getTime();
                 const visualMax = (forecastGraph.axisX as Graphs.DateTimeAxis).visualMax.getTime();
                 const targetTime = visualMin + ratio * (visualMax - visualMin);
 
                 let left = 0;
-                let right = root.pointsModel.columnCount() - 1;
+                let right = colCount - 1;
 
                 // Binary search for the first timestamp >= targetTime.
                 while (left < right) {
                     const mid = Math.floor((left + right) / 2);
-
-                    const time = new Date(root.pointsModel.data(root.pointsModel.index(root.xModelRow, mid), Qt.DisplayRole)).getTime();
+                    const time = root.columnTimestamp(mid);
 
                     if (time < targetTime) {
                         left = mid + 1;
@@ -146,16 +151,43 @@ Item {
                     }
                 }
 
-                let closest = left;
-
-                // Compare with the previous point to find the nearest one.
-                if (left > 0) {
-                    const previousTime = new Date(root.pointsModel.data(root.pointsModel.index(root.xModelRow, left - 1), Qt.DisplayRole)).getTime();
-                    const currentTime = new Date(root.pointsModel.data(root.pointsModel.index(root.xModelRow, left), Qt.DisplayRole)).getTime();
-
-                    if (Math.abs(previousTime - targetTime) < Math.abs(currentTime - targetTime) || currentTime > visualMax) {
-                        closest = left - 1;
+                // Walk outward to find the nearest valid, on-screen column to the left and right
+                let prevValid = left - 1;
+                while (prevValid >= 0 && !root.isValidVisibleColumn(prevValid, visualMin, visualMax)) {
+                    // Stop early if we've already stepped past the left edge of the visible window
+                    if (root.columnTimestamp(prevValid) < visualMin) {
+                        prevValid = -1;
+                        break;
                     }
+                    prevValid--;
+                }
+
+                let nextValid = left;
+                while (nextValid < colCount && !root.isValidVisibleColumn(nextValid, visualMin, visualMax)) {
+                    // Stop early if we've already stepped past the right edge of the visible window
+                    if (root.columnTimestamp(nextValid) > visualMax) {
+                        nextValid = colCount;
+                        break;
+                    }
+                    nextValid++;
+                }
+
+                let closest = -1;
+                if (prevValid >= 0 && nextValid < colCount) {
+                    const prevTime = root.columnTimestamp(prevValid);
+                    const nextTime = root.columnTimestamp(nextValid);
+
+                    closest = (Math.abs(prevTime - targetTime) < Math.abs(nextTime - targetTime)) ? prevValid : nextValid;
+                } else if (prevValid >= 0) {
+                    closest = prevValid;
+                } else if (nextValid < colCount) {
+                    closest = nextValid;
+                }
+
+                if (closest === -1) {
+                    root.hovered = false;
+                    root.currentPointIndex = -1;
+                    return;
                 }
 
                 root.currentPointIndex = closest;
@@ -166,6 +198,48 @@ Item {
         Component.onCompleted: {
             root.updateSeries();
         }
+    }
+
+    function columnTimestamp(col) {
+        return new Date(root.pointsModel.data(root.pointsModel.index(root.xModelRow, col), Qt.DisplayRole)).getTime();
+    }
+
+    function isValidVisibleColumn(col, visualMin, visualMax) {
+        if (!root.pointsModel || col < 0 || col >= root.pointsModel.columnCount()) {
+            return false;
+        }
+
+        const time = columnTimestamp(col);
+        if (Number.isNaN(time) || time < visualMin || time > visualMax) {
+            return false;
+        }
+
+        for (const definition of root.forecastSeries) {
+            if (!definition.visible) {
+                continue;
+            }
+            const val = root.pointsModel.data(root.pointsModel.index(definition.ySection, col), Qt.DisplayRole);
+            if (val !== undefined && val !== null && !Number.isNaN(Number(val))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    function hasValidDataAt(col) {
+        if (!root.pointsModel || col < 0 || col >= root.pointsModel.columnCount()) {
+            return false;
+        }
+        for (const definition of root.forecastSeries) {
+            if (!definition.visible) {
+                continue;
+            }
+            const val = root.pointsModel.data(root.pointsModel.index(definition.ySection, col), Qt.DisplayRole);
+            if (val !== undefined && val !== null && !Number.isNaN(Number(val))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     function updateSeries() {

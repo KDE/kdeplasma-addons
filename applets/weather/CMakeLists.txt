@@ -70,6 +70,7 @@ plasma_add_applet(org.kde.plasma.weather
         weatherdata.cpp
         locationsdata.cpp
         types.h
+        monotonesplineseries.cpp
     RESOURCES
         main.xml
     GENERATE_APPLET_CLASS
@@ -94,6 +95,7 @@ target_link_libraries(org.kde.plasma.weather PRIVATE
     Qt::Qml
     Qt::Network
     Qt::Gui
+    Qt::Graphs
     KF6::KIOCore
     plasmaweatherion
     plasmaweatherdata
