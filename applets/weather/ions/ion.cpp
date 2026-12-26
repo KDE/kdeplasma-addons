@@ -21,6 +21,16 @@ Ion::~Ion()
 {
 }
 
+void Ion::findPositionByCoordinates(std::shared_ptr<QPromise<std::shared_ptr<Position>>> promise, const QGeoCoordinate &coordinates)
+{
+    Q_UNUSED(coordinates);
+    promise->start();
+    auto position = std::make_shared<Position>();
+    position->setError();
+    promise->addResult(position);
+    promise->finish();
+}
+
 void Ion::fetchWeatherByCoordinates(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QGeoCoordinate &coordinates)
 {
     Q_UNUSED(coordinates);

@@ -30,6 +30,8 @@ target_sources(plasmaweatherdata PRIVATE
     weather.cpp
     locations.h
     locations.cpp
+    position.h
+    position.cpp
 )
 
 generate_export_header(plasmaweatherdata)
@@ -39,6 +41,7 @@ target_link_libraries(plasmaweatherdata PRIVATE
     KF6::I18n
     KF6::UnitConversion
     Qt::Qml
+    Qt::Positioning
 )
 
 set_target_properties(plasmaweatherdata PROPERTIES

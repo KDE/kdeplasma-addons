@@ -16,6 +16,7 @@
 #include <QtPlugin>
 
 #include "locations.h"
+#include "position.h"
 #include "weather.h"
 
 /*!
@@ -131,6 +132,14 @@ public Q_SLOTS:
      * \a placeInfo a specific string which is used to request a weather
      */
     virtual void fetchWeatherByPlaceInfo(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QString &placeInfo) = 0;
+
+    /*!
+     * Requests location matching the given geographic \a coordinates.
+     *
+     * \a promise The promise used to return the matching location.
+     * \a coordinates The geographic coordinates to search near.
+     */
+    virtual void findPositionByCoordinates(std::shared_ptr<QPromise<std::shared_ptr<Position>>> promise, const QGeoCoordinate &coordinates);
 
     /*!
      * Slot which is used to request weather. Can be not implemented
