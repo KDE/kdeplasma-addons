@@ -34,7 +34,7 @@ Item {
     component DetailsEntry: QtObject {
         property string label
         property string text
-        property string note: ""
+        property string iconName: ""
         property bool available: false
     }
 
@@ -43,7 +43,19 @@ Item {
             label: i18nc("@label", "Pressure")
             available: !isNaN(root.lastObservation?.pressure) && root.lastObservation.pressure !== 0.0 && !!root.metaData?.pressureUnit
             text: available ? Util.valueToDisplayString(root.displayPressureUnit, root.lastObservation.pressure, root.metaData.pressureUnit, 2) : ""
-            note: available && !!root.lastObservation?.pressureTendency ? root.lastObservation.pressureTendency : ""
+            iconName: {
+                if (!available || !root.lastObservation?.pressureTendency) {
+                    return "";
+                }
+                const tendency = String(root.lastObservation.pressureTendency).toLowerCase();
+                if (tendency.includes("rising") || tendency === "up") {
+                    return "arrow-up";
+                }
+                if (tendency.includes("falling") || tendency === "down") {
+                    return "arrow-down";
+                }
+                return "";
+            }
         },
         DetailsEntry {
             label: i18nc("@label", "Visibility")
@@ -62,13 +74,11 @@ Item {
             label: i18nc("@label", "Wind")
             available: !isNaN(root.lastObservation?.windSpeed) && root.lastObservation.windSpeed !== 0.0 && !!root.metaData?.windSpeedUnit
             text: available ? Util.valueToDisplayString(root.displaySpeedUnit, root.lastObservation.windSpeed, root.metaData.windSpeedUnit, 1) : ""
-            note: {
-                if (!available || isNaN(root.lastObservation?.windGust) || root.lastObservation.windGust === 0.0) {
-                    return "";
-                }
-                const gustText = Util.valueToDisplayString(root.displaySpeedUnit, root.lastObservation.windGust, root.metaData.windSpeedUnit, 1);
-                return i18nc("@label short note showing wind gust speed", "gust %1", gustText);
-            }
+        },
+        DetailsEntry {
+            label: i18nc("@label", "Gust")
+            available: !isNaN(root.lastObservation?.windGust) && root.lastObservation.windGust !== 0.0 && !!root.metaData?.windSpeedUnit
+            text: available ? Util.valueToDisplayString(root.displaySpeedUnit, root.lastObservation.windGust, root.metaData.windSpeedUnit, 1) : ""
         },
         DetailsEntry {
             label: i18nc("@label", "Humidity")
@@ -89,11 +99,8 @@ Item {
 
         width: Math.min(parent.width, implicitWidth)
 
-        anchors.right: parent.right
-
         rows: 2
         columns: 3
-        layoutDirection: Qt.RightToLeft
         flow: GridLayout.TopToBottom
         rowSpacing: Kirigami.Units.smallSpacing
         columnSpacing: Kirigami.Units.largeSpacing * 2
@@ -119,25 +126,30 @@ Item {
                     text: modelData.label
                 }
 
-                PlasmaComponents.Label {
-                    horizontalAlignment: Text.AlignLeft
-                    elide: Text.ElideRight
+                RowLayout {
                     Layout.fillWidth: true
                     Layout.minimumWidth: 0
-                    textFormat: Text.PlainText
-                    text: modelData.text
-                }
+                    spacing: Kirigami.Units.smallSpacing / 2
 
-                PlasmaComponents.Label {
-                    visible: modelData.note.length > 0
-                    horizontalAlignment: Text.AlignLeft
-                    elide: Text.ElideRight
-                    Layout.fillWidth: true
-                    Layout.minimumWidth: 0
-                    font: Kirigami.Theme.smallFont
-                    opacity: 0.75
-                    textFormat: Text.PlainText
-                    text: modelData.note
+                    PlasmaComponents.Label {
+                        horizontalAlignment: Text.AlignLeft
+                        elide: Text.ElideRight
+                        Layout.fillWidth: true
+                        Layout.minimumWidth: 0
+                        font: Kirigami.Theme.smallFont
+                        textFormat: Text.PlainText
+                        text: modelData.text
+                        wrapMode: Text.Wrap
+                    }
+
+                    Kirigami.Icon {
+                        visible: !!modelData.iconName
+                        source: visible ? modelData.iconName : ""
+                        Layout.preferredWidth: Kirigami.Units.iconSizes.small
+                        Layout.preferredHeight: Kirigami.Units.iconSizes.small
+                        Layout.alignment: Qt.AlignVCenter
+                        Accessible.ignored: true
+                    }
                 }
             }
         }

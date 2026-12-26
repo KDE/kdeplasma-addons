@@ -18,119 +18,116 @@ RowLayout {
     property var station: null
     property var dayForecasts: null
 
+    property bool detailsExpanded: false
+
     property int invalidUnit: 0
     property int displaySpeedUnit: 0
     property int displayTemperatureUnit: 0
     property int displayVisibilityUnit: 0
     property int displayPressureUnit: 0
 
-    readonly property bool isTemperaturePresent: !isNaN(root.lastObservation?.temperature) && root.lastObservation?.temperature !== null && !!root.metaData?.temperatureUnit
-
-    readonly property var currentFeelsLike: {
-        if (!root.isTemperaturePresent) {
-            return null;
-        }
-        const candidates = [root.lastObservation?.windchill, root.lastObservation?.heatIndex, root.lastObservation?.humidex];
-        for (const value of candidates) {
-            if (!isNaN(value)) {
-                return value;
-            }
-        }
-        return null;
-    }
+    readonly property bool isUpdateTimeValid: !!lastObservation && !isNaN(lastObservation.observationTimestamp)
 
     spacing: Kirigami.Units.largeSpacing * 2
 
-    RowLayout {
-        // Limit the maximum width to implicit width. Otherwise RowLayout will try to
-        // resize its children to fill the width and break layout.
-        Layout.maximumWidth: dataLabels.implicitWidth + conditionIcon.width + spacing
+    // Keep the back control outside StackLayout so its width is never squeezed
+    // while the resting summary and DetailsView cross-fade/slide.
+    PlasmaComponents.ToolButton {
+        id: backButton
+
+        visible: root.detailsExpanded
         Layout.alignment: Qt.AlignVCenter
-        spacing: Kirigami.Units.smallSpacing
-
-        Kirigami.Icon {
-            id: conditionIcon
-
-            visible: !!root.lastObservation?.conditionIcon || !!root.dayForecasts?.firstDayIcon
-
-            Layout.alignment: Qt.AlignVCenter
-            Layout.preferredWidth: Kirigami.Units.iconSizes.huge
-            Layout.preferredHeight: Kirigami.Units.iconSizes.huge
-
-            fallback: Util.unknownWeatherIcon
-            source: {
-                if (!!root.lastObservation?.conditionIcon && root.lastObservation.conditionIcon !== Util.unknownWeatherIcon) {
-                    return root.lastObservation.conditionIcon;
-                }
-                if (!!root.dayForecasts?.firstDayIcon) {
-                    return root.dayForecasts.firstDayIcon;
-                }
-                return Util.unknownWeatherIcon;
-            }
-        }
-
-        ColumnLayout {
-            id: dataLabels
-            Layout.alignment: Qt.AlignVCenter
-            spacing: 0
-
-            PlasmaComponents.Label {
-                id: tempLabel
-                visible: root.isTemperaturePresent
-
-                font.pixelSize: Kirigami.Units.gridUnit * 1.5
-                font.bold: true
-                wrapMode: Text.NoWrap
-                textFormat: Text.PlainText
-
-                text: root.isTemperaturePresent ? Util.temperatureToDisplayString(root.displayTemperatureUnit, root.lastObservation.temperature, root.metaData.temperatureUnit, true, false) : ""
-            }
-
-            PlasmaComponents.Label {
-                id: feelsLikeLabel
-
-                visible: root.currentFeelsLike !== null && root.currentFeelsLike !== root.lastObservation.temperature
-
-                wrapMode: Text.Wrap
-                textFormat: Text.PlainText
-                opacity: 0.75
-
-                text: {
-                    if (!visible) {
-                        return "";
-                    }
-                    const feelsTemperatureString = Util.temperatureToDisplayString(root.displayTemperatureUnit, root.currentFeelsLike, root.metaData.temperatureUnit, true, false);
-                    return i18nc("@label %1 is the perceived temperature due to conditions like wind or humidity. Use the common phrasing for this concept and keep it short, adding a colon if necessary", "Feels like %1", feelsTemperatureString);
-                }
-            }
-
-            PlasmaComponents.Label {
-                id: conditionLabel
-
-                Layout.maximumWidth: Kirigami.Units.gridUnit * 5
-                visible: !!root.lastObservation?.currentConditions
-                text: visible ? root.lastObservation.currentConditions : ""
-
-                wrapMode: Text.Wrap
-                textFormat: Text.PlainText
-                opacity: 0.75
-            }
-        }
+        icon.name: "go-previous"
+        text: i18nc("@action:button", "Back")
+        display: PlasmaComponents.AbstractButton.IconOnly
+        Accessible.name: i18nc("@action:button", "Back to current conditions")
+        onClicked: root.detailsExpanded = false
     }
 
-    DetailsView {
-        id: detailsView
+    StackLayout {
+        id: contentStack
 
         Layout.fillWidth: true
         Layout.alignment: Qt.AlignVCenter
+        currentIndex: root.detailsExpanded ? 1 : 0
 
-        invalidUnit: root.invalidUnit
-        displayTemperatureUnit: root.displayTemperatureUnit
-        displayVisibilityUnit: root.displayVisibilityUnit
-        displayPressureUnit: root.displayPressureUnit
-        displaySpeedUnit: root.displaySpeedUnit
+        // Lock height to the taller page to avoid vertical chart jumps during transitions.
+        implicitHeight: Math.max(summaryView.implicitHeight, detailsView.implicitHeight)
 
-        metaData: root.metaData
-        lastObservation: root.lastObservation
+        SummaryView {
+            id: summaryView
+
+            Layout.fillWidth: true
+            Layout.alignment: Qt.AlignVCenter
+
+            opacity: contentStack.currentIndex === 0 ? 1 : 0
+
+            transform: Translate {
+                x: contentStack.currentIndex === 0 ? 0 : -Kirigami.Units.gridUnit
+
+                Behavior on x {
+                    NumberAnimation {
+                        duration: Kirigami.Units.shortDuration
+                        easing.type: Easing.OutCubic
+                    }
+                }
+            }
+
+            Behavior on opacity {
+                NumberAnimation {
+                    duration: Kirigami.Units.shortDuration
+                }
+            }
+
+            metaData: root.metaData
+            lastObservation: root.lastObservation
+            dayForecasts: root.dayForecasts
+            updateTime: root.lastObservation.observationTimestamp
+            displayTemperatureUnit: root.displayTemperatureUnit
+
+            hasDetails: detailsView.hasItems
+
+            onDetailsRequested: root.detailsExpanded = true
+        }
+
+        DetailsView {
+            id: detailsView
+
+            Layout.fillWidth: true
+            Layout.alignment: Qt.AlignVCenter
+
+            opacity: contentStack.currentIndex === 1 ? 1 : 0
+            transform: Translate {
+                x: contentStack.currentIndex === 1 ? 0 : Kirigami.Units.gridUnit
+
+                Behavior on x {
+                    NumberAnimation {
+                        duration: Kirigami.Units.shortDuration
+                        easing.type: Easing.OutCubic
+                    }
+                }
+            }
+
+            Behavior on opacity {
+                NumberAnimation {
+                    duration: Kirigami.Units.shortDuration
+                }
+            }
+
+            invalidUnit: root.invalidUnit
+            displayTemperatureUnit: root.displayTemperatureUnit
+            displayVisibilityUnit: root.displayVisibilityUnit
+            displayPressureUnit: root.displayPressureUnit
+            displaySpeedUnit: root.displaySpeedUnit
+
+            metaData: root.metaData
+            lastObservation: root.lastObservation
+
+            onHasItemsChanged: {
+                if (!hasItems && root.detailsExpanded) {
+                    root.detailsExpanded = false;
+                }
+            }
+        }
     }
 }
