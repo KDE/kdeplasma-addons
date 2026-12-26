@@ -16,6 +16,7 @@ target_link_libraries(plasmaweatherion PUBLIC
     KF6::Holidays
     KF6::I18n
     Qt::Qml
+    Qt::Positioning
 PRIVATE
     Qt::Gui
 )

@@ -360,7 +360,7 @@ void EnvCanadaIon::findLocations(std::shared_ptr<QPromise<std::shared_ptr<Locati
     }
 }
 
-void EnvCanadaIon::fetchWeather(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QString &placeInfo)
+void EnvCanadaIon::fetchWeatherByPlaceInfo(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QString &placeInfo)
 {
     m_weatherPromise = promise;
 
@@ -392,7 +392,7 @@ void EnvCanadaIon::fetchWeather(std::shared_ptr<QPromise<std::shared_ptr<Weather
             return;
         }
         if (auto it = m_places.constFind(placeInfo); it != m_places.constEnd()) {
-            fetchWeather(m_weatherPromise, it->territoryName + u"|"_s + it->cityCode);
+            fetchWeatherByPlaceInfo(m_weatherPromise, it->territoryName + u"|"_s + it->cityCode);
             return;
         }
         m_isLegacy = false;
@@ -454,7 +454,7 @@ void EnvCanadaIon::places_slotJobFinished(KJob *job)
         readXMLSetup();
         if (auto it = m_places.constFind(m_legacyPlaceInfo); it != m_places.constEnd()) {
             qCDebug(WEATHER::ION::ENVCAN) << "Start fetching default forecast";
-            fetchWeather(m_weatherPromise, it->territoryName + u"|"_s + it->cityCode);
+            fetchWeatherByPlaceInfo(m_weatherPromise, it->territoryName + u"|"_s + it->cityCode);
             return;
         }
         m_isLegacy = false;

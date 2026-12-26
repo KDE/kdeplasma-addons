@@ -172,7 +172,7 @@ void NOAAIon::getStationList()
     qCDebug(WEATHER::ION::NOAA) << "Total stations: " << m_places.count();
 }
 
-void NOAAIon::fetchWeather(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QString &placeInfo)
+void NOAAIon::fetchWeatherByPlaceInfo(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QString &placeInfo)
 {
     m_weatherPromise = promise;
 
@@ -202,7 +202,7 @@ void NOAAIon::fetchWeather(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> p
     if (info.size() == 3 && info[1] == "weather"_L1 && !m_isLegacy) {
         m_isLegacy = true;
         m_newPlaceInfo = info[2];
-        fetchWeather(m_weatherPromise, m_newPlaceInfo);
+        fetchWeatherByPlaceInfo(m_weatherPromise, m_newPlaceInfo);
         return;
     }
 

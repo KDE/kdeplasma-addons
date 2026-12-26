@@ -167,7 +167,7 @@ public:
 
     void findLocations(std::shared_ptr<QPromise<std::shared_ptr<Locations>>> promise, const QString &searchString) override;
 
-    void fetchWeather(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QString &placeInfo) override;
+    void fetchWeatherByPlaceInfo(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QString &placeInfo) override;
 
 private:
     void updateWeather();

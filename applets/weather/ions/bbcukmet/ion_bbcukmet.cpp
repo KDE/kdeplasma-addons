@@ -228,7 +228,7 @@ void UKMETIon::findLocations(std::shared_ptr<QPromise<std::shared_ptr<Locations>
     connect(getAutoJob, &KJob::result, this, &UKMETIon::places_slotJobAutoFinished);
 }
 
-void UKMETIon::fetchWeather(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QString &placeInfo)
+void UKMETIon::fetchWeatherByPlaceInfo(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QString &placeInfo)
 {
     m_weatherPromise = promise;
 
@@ -246,7 +246,7 @@ void UKMETIon::fetchWeather(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> 
 
     if (info.size() == 4 && info[1] == "weather"_L1 && !m_isLegacy) {
         m_isLegacy = true;
-        fetchWeather(m_weatherPromise, info[2] + '|'_L1 + info[3]);
+        fetchWeatherByPlaceInfo(m_weatherPromise, info[2] + '|'_L1 + info[3]);
         return;
     }
 

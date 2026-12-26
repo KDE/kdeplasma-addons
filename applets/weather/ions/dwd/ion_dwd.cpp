@@ -185,7 +185,7 @@ void DWDIon::places_slotJobFinished(KJob *job)
     clearLocationData();
 }
 
-void DWDIon::fetchWeather(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QString &placeInfo)
+void DWDIon::fetchWeatherByPlaceInfo(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QString &placeInfo)
 {
     m_weatherPromise = promise;
 
@@ -202,7 +202,7 @@ void DWDIon::fetchWeather(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> pr
 
     if (info.size() == 4 && info[1] == "weather"_L1 && !m_isLegacy) {
         m_isLegacy = true;
-        fetchWeather(m_weatherPromise, info[2] + '|'_L1 + info[3]);
+        fetchWeatherByPlaceInfo(m_weatherPromise, info[2] + '|'_L1 + info[3]);
         return;
     }
 

@@ -8,6 +8,7 @@
 
 #include <plasmaweatherion_export.h>
 
+#include <QGeoCoordinate>
 #include <QList>
 #include <QPromise>
 #include <QString>
@@ -29,12 +30,17 @@
  * to retrieve locations and weather data, respectively.
  *
  * The derived class must be installed as a KPlugin to be loaded and used. Its
- * metadata must be provided through \c K_PLUGIN_CLASS_WITH_JSON and include
- * the following additional value:
- * * Quality: the quality of the provider, as an integer.
- *
- * If this metadata is not provided, the provider is considered to have low quality
- * and may be skipped when searching for locations.
+ * metadata must be provided through \c K_PLUGIN_CLASS_WITH_JSON and include the
+ * following entries:
+ * * \c Quality: the quality of the provider, as an integer. If not provided,
+ *   the provider is considered to have low quality and may be skipped when
+ *   searching for locations.
+ * * \c SupportsCoordinates: whether the provider supports retrieving weather
+ *   data using geographic coordinates. Defaults to \c false if not provided.
+ * * \c SpatialResolution: the approximate spatial resolution of the provider's
+ *   weather data, in meters. Used to avoid unnecessary weather requests when
+ *   the device position changes by less than this distance. Defaults to the
+ *   application-wide threshold if not provided.
  */
 class PLASMAWEATHERION_EXPORT Ion : public QObject
 {
@@ -124,7 +130,16 @@ public Q_SLOTS:
      * \a promise the promise which is used to return the weather
      * \a placeInfo a specific string which is used to request a weather
      */
-    virtual void fetchWeather(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QString &placeInfo) = 0;
+    virtual void fetchWeatherByPlaceInfo(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QString &placeInfo) = 0;
+
+    /*!
+     * Slot which is used to request weather. Can be not implemented
+     *
+     * \a promise The promise used to return the weather.
+     * \a latitude The latitude of the location.
+     * \a longitude The longitude of the location.
+     */
+    virtual void fetchWeatherByCoordinates(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QGeoCoordinate &coordinates);
 
 protected:
     /*!

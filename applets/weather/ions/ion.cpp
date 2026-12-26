@@ -21,6 +21,16 @@ Ion::~Ion()
 {
 }
 
+void Ion::fetchWeatherByCoordinates(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QGeoCoordinate &coordinates)
+{
+    Q_UNUSED(coordinates);
+    promise->start();
+    auto weather = std::make_shared<Weather>();
+    weather->setError();
+    promise->addResult(weather);
+    promise->finish();
+}
+
 /**
  * Return wind direction svg element to display in applet when given a wind direction.
  */

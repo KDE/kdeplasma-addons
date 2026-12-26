@@ -33,7 +33,7 @@ IonControl::IonControl(const QString &name, const std::shared_ptr<Ion> &ion, con
     });
 
     connect(this, &IonControl::fetchLocationsRequest, ion.get(), &Ion::findLocations);
-    connect(this, &IonControl::fetchWeatherRequest, ion.get(), &Ion::fetchWeather);
+    connect(this, &IonControl::fetchWeatherRequest, ion.get(), &Ion::fetchWeatherByPlaceInfo);
     qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": Initialized";
 }
 

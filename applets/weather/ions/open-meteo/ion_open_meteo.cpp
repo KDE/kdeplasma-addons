@@ -347,7 +347,7 @@ void OpenMeteoIon::findLocations(std::shared_ptr<QPromise<std::shared_ptr<Locati
         Qt::SingleShotConnection);
 }
 
-void OpenMeteoIon::fetchWeather(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QString &placeInfo)
+void OpenMeteoIon::fetchWeatherByPlaceInfo(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QString &placeInfo)
 {
     promise->start();
     const auto coords = placeInfo.split(u"||"_s);
