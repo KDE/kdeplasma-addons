@@ -17,6 +17,10 @@ import org.kde.kcmutils as KCM
 KCM.ScrollViewKCM {
     id: weatherStationConfigPage
 
+    ProviderControl {
+        id: providerListModel
+    }
+
     LocationsControl {
         id: locationListModel
         onLocationSearchDone: {
@@ -53,8 +57,8 @@ KCM.ScrollViewKCM {
 
         Kirigami.InlineMessage {
             Layout.fillWidth: true
-            visible: ['wettercom', 'dwd'].includes(weatherStationConfigPage.cfg_provider)
-            text: i18nc("@label:info. %1 is the name of a weather service", "“%1” may not offer the current temperature or other weather conditions for this location.", locationListModel.getProviderDisplayName(weatherStationConfigPage.cfg_provider))
+            visible: providerListModel.providerQuality(weatherStationConfigPage.cfg_provider) < 2
+            text: i18nc("@label:info. %1 is the name of a weather service", "“%1” may not offer the current temperature or other weather conditions for this location.", providerListModel.getProviderDisplayName(weatherStationConfigPage.cfg_provider))
         }
 
         Kirigami.Form {

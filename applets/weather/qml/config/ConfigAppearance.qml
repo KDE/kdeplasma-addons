@@ -31,8 +31,8 @@ KCM.SimpleKCM {
         cfg_showTemperatureInBadge = inBadge;
     }
 
-    LocationsControl {
-        id: locations
+    ProviderControl {
+        id: providers
     }
 
     ColumnLayout {
@@ -40,8 +40,8 @@ KCM.SimpleKCM {
 
         Kirigami.InlineMessage {
             Layout.fillWidth: true
-            visible: ['wettercom', 'dwd'].includes(Plasmoid.configuration.provider)
-            text: i18nc("@label:info. %1 is the name of a weather service", "“%1” may not offer the current temperature or other weather conditions for this location.", locations.getProviderDisplayName(Plasmoid.configuration.provider))
+            visible: providers.providerQuality(Plasmoid.configuration.provider) < 2
+            text: i18nc("@label:info. %1 is the name of a weather service", "“%1” may not offer the current temperature or other weather conditions for this location.", providers.getProviderDisplayName(Plasmoid.configuration.provider))
         }
 
         Kirigami.Form {
