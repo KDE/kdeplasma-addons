@@ -29,8 +29,6 @@ class LocationsControl : public QConcatenateTablesProxyModel
     Q_OBJECT
     QML_ELEMENT
 
-    Q_PROPERTY(bool hasProviders READ getHasProviders CONSTANT)
-
 public:
     explicit LocationsControl(QObject *parent = nullptr);
     ~LocationsControl() override;
@@ -65,8 +63,6 @@ public:
     Q_INVOKABLE QVariant getPlaceInfoByIndex(int position);
 
 private:
-    bool getHasProviders() const;
-
     /*!
      * Used whenever high quality providers return empty locations to check
      * low quality providers.

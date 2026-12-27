@@ -278,9 +278,4 @@ QVariant LocationsControl::getPlaceInfoByIndex(int position)
     return data(locationPosition, Locations::PlaceInfo);
 }
 
-bool LocationsControl::getHasProviders() const
-{
-    return !m_weatherDataMonitor->getProviders().isEmpty();
-}
-
 #include "moc_locationscontrol.cpp"

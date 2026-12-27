@@ -130,7 +130,7 @@ KCM.ScrollViewKCM {
         focus: true
         activeFocusOnTab: true
         keyNavigationEnabled: true
-        enabled: locationListModel.hasProviders
+        enabled: providerListModel.hasProviders
 
         headerPositioning: ListView.OverlayHeader
         header: Kirigami.InlineViewHeader {
@@ -144,7 +144,7 @@ KCM.ScrollViewKCM {
                         width: viewHeader.availableWidth
 
                         focus: true
-                        enabled: locationListModel.hasProviders
+                        enabled: providerListModel.hasProviders
                         placeholderText: weatherStationConfigPage.hasSource ? i18nc("@info:placeholder", "Enter new location") : i18nc("@info:placeholder", "Enter location")
 
                         Binding {

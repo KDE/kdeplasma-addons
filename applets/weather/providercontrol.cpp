@@ -93,6 +93,11 @@ void ProviderControl::loadCoordinateProviders()
     loadProviders(true);
 }
 
+bool ProviderControl::hasProviders() const
+{
+    return !m_weatherDataMonitor->getProviders().isEmpty();
+}
+
 void ProviderControl::loadProviders(bool coordinateOnly)
 {
     const QStringList providers = m_weatherDataMonitor->getProviders();

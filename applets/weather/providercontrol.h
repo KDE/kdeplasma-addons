@@ -27,6 +27,7 @@ class ProviderControl : public QAbstractListModel
     Q_OBJECT
     QML_ELEMENT
 
+    Q_PROPERTY(bool hasProviders READ hasProviders CONSTANT)
     Q_PROPERTY(int count READ default NOTIFY countChanged BINDABLE bindableCount)
 
 public:
@@ -90,6 +91,8 @@ public:
     Q_INVOKABLE void loadCoordinateProviders();
 
 private:
+    bool hasProviders() const;
+
     void loadProviders(bool coordinateOnly);
 
     QBindable<int> bindableCount();
