@@ -65,6 +65,7 @@ plasma_add_applet(org.kde.plasma.weather
         abstractunitlistmodel.cpp
         locationscontrol.cpp
         weathercontrol.cpp
+        providercontrol.cpp
         weatherdatamonitor_p.cpp
         abstractunitlistmodel.cpp
         ioncontrol_p.cpp
