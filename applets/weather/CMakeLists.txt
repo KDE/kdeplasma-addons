@@ -95,6 +95,7 @@ target_link_libraries(org.kde.plasma.weather PRIVATE
     Qt::DBus
     Qt::Qml
     Qt::Network
+    Qt::Positioning
     Qt::Gui
     Qt::Graphs
     KF6::KIOCore

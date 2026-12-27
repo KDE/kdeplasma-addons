@@ -20,6 +20,8 @@
 
 using namespace Qt::StringLiterals;
 
+inline constexpr int MAX_SPATIAL_RESOLUTION = 50'000;
+
 std::shared_ptr<WeatherDataMonitor> WeatherDataMonitor::instance()
 {
     static std::weak_ptr<WeatherDataMonitor> s_clip;
@@ -57,6 +59,24 @@ QStringList WeatherDataMonitor::getProviders() const
 {
     qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: get providers request";
     return m_providers;
+}
+
+int WeatherDataMonitor::spatialResolution(const QString &providerName) const
+{
+    if (auto it = m_ions.constFind(providerName); it != m_ions.cend()) {
+        const QJsonObject &metaData = it.value().rawData();
+        return metaData.value("SpatialResolution"_L1).toInt(MAX_SPATIAL_RESOLUTION);
+    }
+    return MAX_SPATIAL_RESOLUTION;
+}
+
+bool WeatherDataMonitor::supportsCoordinates(const QString &providerName) const
+{
+    if (auto it = m_ions.constFind(providerName); it != m_ions.cend()) {
+        const QJsonObject &metaData = it.value().rawData();
+        return metaData.value("SupportsCoordinates"_L1).toBool(false);
+    }
+    return false;
 }
 
 int WeatherDataMonitor::providerQuality(const QString &providerName) const
@@ -105,34 +125,79 @@ std::shared_ptr<LocationsData> WeatherDataMonitor::getLocationData(const QString
 
 std::shared_ptr<WeatherData> WeatherDataMonitor::getWeatherData(const QString &providerName, const QString &placeInfo)
 {
-    qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: get weather request for provider: " << providerName;
+    return getOrCreateWeatherData(providerName, WeatherData::WeatherLocation{placeInfo});
+}
 
-    if (auto it = m_ionControls.find(providerName); it != m_ionControls.end()) {
-        // If such IonInfo exists then check it WeatherDataList for WeatherData with similar placeInfo.
-        for (auto listIt = it.value().weatherDataList.begin(); listIt != it.value().weatherDataList.end(); ++listIt) {
-            if (listIt->first == placeInfo) {
-                // If WeatherData with such placeInfo exists then return pointer to it.
-                qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: weather with provider: " << providerName << " and place: " << placeInfo
-                                             << " already exists. Return it";
-                return listIt->second.lock();
-            }
-        }
-    } else {
-        // If there is no IonInfo with such name then create a new.
-        if (!createIonControl(providerName)) {
-            qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: can't find provider: " << providerName;
-            return nullptr;
-        }
+std::shared_ptr<WeatherData> WeatherDataMonitor::getWeatherData(const QString &providerName, const QGeoCoordinate &coordinates)
+{
+    if (!coordinates.isValid() || !supportsCoordinates(providerName)) {
+        qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: invalid coordinates or provider does not support coordinate-based weather retrieval";
+        return nullptr;
     }
 
-    // Create new WeatherData and add it to WeatherDataList
-    std::shared_ptr<WeatherData> weatherData{new WeatherData(providerName, placeInfo)};
+    return getOrCreateWeatherData(providerName, WeatherData::WeatherLocation{coordinates});
+}
+
+std::shared_ptr<WeatherData> WeatherDataMonitor::getOrCreateWeatherData(const QString &providerName, const WeatherData::WeatherLocation &location)
+{
+    qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: get weather request for provider:" << providerName;
+
+    if (providerName.isEmpty()) {
+        return nullptr;
+    }
+
+    auto it = m_ionControls.find(providerName);
+    if (it == m_ionControls.end()) {
+        if (!createIonControl(providerName)) {
+            return nullptr;
+        }
+
+        it = m_ionControls.find(providerName);
+    }
+
+    const auto requestedCoordinates = std::get_if<QGeoCoordinate>(&location);
+    const int resolution = requestedCoordinates ? spatialResolution(providerName) : 0;
+
+    std::shared_ptr<WeatherData> matchingWeatherData;
+    qreal closestDistance = std::numeric_limits<qreal>::max();
+
+    // Find an existing WeatherData for the requested location.
+    for (auto listIt = it->weatherDataList.begin(); listIt != it->weatherDataList.end();) {
+        auto weatherData = listIt->second.lock();
+
+        if (!weatherData) {
+            // Remove expired entries.
+            listIt = it->weatherDataList.erase(listIt);
+            continue;
+        }
+
+        if (requestedCoordinates) {
+            // Reuse weather data for nearby coordinates within the provider's spatial resolution.
+            if (const auto existingCoordinates = std::get_if<QGeoCoordinate>(&listIt->first)) {
+                const qreal distance = requestedCoordinates->distanceTo(*existingCoordinates);
+
+                // Prefer the closest matching location if multiple entries are within the resolution.
+                if (distance <= resolution && distance < closestDistance) {
+                    closestDistance = distance;
+                    matchingWeatherData = std::move(weatherData);
+                }
+            }
+        } else if (listIt->first == location) {
+            // Place-based requests require an exact match.
+            return weatherData;
+        }
+
+        ++listIt;
+    }
+
+    if (matchingWeatherData) {
+        return matchingWeatherData;
+    }
+
+    auto weatherData = std::shared_ptr<WeatherData>{new WeatherData(providerName, location)};
     connect(weatherData.get(), &WeatherData::weatherDataRemoved, this, &WeatherDataMonitor::onWeatherDataRemoved);
+    it->weatherDataList.append({location, weatherData});
 
-    qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: add new weather to weather list";
-    m_ionControls[providerName].weatherDataList.append({placeInfo, weatherData});
-
-    qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: WeatherData successfully created. Return";
     return weatherData;
 }
 
@@ -161,9 +226,9 @@ void WeatherDataMonitor::updateLocationData(const std::shared_ptr<LocationsData>
     qCWarning(WEATHER::CONTROLLER) << "WeatherDataMonitor: locationData don't exist";
 }
 
-void WeatherDataMonitor::onWeatherDataRemoved(const QString &provider, const QString &place)
+void WeatherDataMonitor::onWeatherDataRemoved(const QString &provider, const WeatherData::WeatherLocation &location)
 {
-    qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: weatherData remove signal arrived for provider: " << provider << " place: " << place;
+    qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: weatherData remove signal arrived for provider:" << provider;
 
     if (m_isShuttingDown) {
         qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: ignoring weatherData remove signal during shutdown";
@@ -172,12 +237,13 @@ void WeatherDataMonitor::onWeatherDataRemoved(const QString &provider, const QSt
 
     if (auto it = m_ionControls.find(provider); it != m_ionControls.end()) {
         for (auto listIt = it->weatherDataList.begin(); listIt != it->weatherDataList.end(); ++listIt) {
-            if (listIt->second.expired() && listIt->first == place) {
-                qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: remove weather data from weather data list. List size: " << it->weatherDataList.size();
+            if (listIt->second.expired() && listIt->first == location) {
+                qCDebug(WEATHER::CONTROLLER) << "WeatherDataMonitor: remove weather data from weather data list. List size:" << it->weatherDataList.size();
                 it->weatherDataList.erase(listIt);
                 break;
             }
         }
+
         finishRemoving(provider);
     }
 }

@@ -9,7 +9,7 @@
 #include <QObject>
 
 #include <QDBusInterface>
-#include <QHash>
+#include <QGeoCoordinate>
 #include <QObjectBindableProperty>
 #include <QTimer>
 
@@ -22,10 +22,12 @@ class WeatherDataMonitor;
 /*!
  * \class WeatherControl
  *
- * \brief Request a weather from a provider with specific placeInfo
+ * \brief Provides weather data and update status to QML.
  *
- * The WeatherControl class is used from qml to retrieve weather and the status of update.
- * Also sets a timer to periodic update.
+ * The WeatherControl class retrieves weather data from a provider using
+ * either provider-specific place information or geographic coordinates.
+ * It also handles periodic updates and updates after the system resumes
+ * from sleep.
  */
 class WeatherControl : public QObject
 {
@@ -42,6 +44,7 @@ public:
         Connecting,
         NeedsConfiguration,
         Timeout,
+        InvalidCoordinates,
     };
     Q_ENUM(Status);
 
@@ -50,39 +53,73 @@ public:
     ~WeatherControl() override;
 
     /*!
-     * Sets the interval at which the weather will be updated
+     * Sets the interval at which weather data is updated.
      *
-     * \a minutes interval in minutes
+     * \a minutes The update interval in minutes. A value of zero disables
+     * periodic updates.
      */
     Q_INVOKABLE void setUpdateInterval(int minutes);
+
     /*!
-     * Set the provider and placeInfo by which weather will be retrieved
+     * Sets the provider and provider-specific place information used to
+     * retrieve weather data.
      *
-     * \a provider A provider name
-     * \a placeInfo A specific string by which the provider understand the location for which the weather can be received
+     * \a provider The name of the weather provider.
+     * \a placeInfo The provider-specific string identifying the location.
      */
     Q_INVOKABLE bool setWeatherLocation(const QString &provider, const QString &placeInfo);
 
+    /*!
+     * Sets the provider and geographic coordinates used to retrieve weather data.
+     *
+     * \a provider The name of the weather provider.
+     * \a coordinates The geographic coordinates of the location.
+     */
+    Q_INVOKABLE bool setWeatherCoordinates(const QString &provider, const QGeoCoordinate &coordinates);
+
 private:
     /*!
-     * Return \c true if weather is outdated and false otherwise
+     * Returns whether the current weather data is outdated.
      */
     bool isDataOutdated() const;
 
+    /*!
+     * Returns the bindable status property.
+     */
     QBindable<Status> bindableStatus();
 
+    /*!
+     * Returns the current weather data as a QVariant.
+     */
     QVariant weather();
 
     /*!
-     * Called whenever weather need to be updated
+     * Clears the current weather data and disconnects its update signal.
+     */
+    void clearWeatherData();
+
+    /*!
+     * Sets the current weather data, connects its update signal, and
+     * requests an update if necessary.
+     *
+     * \a weatherData The weather data to use.
+     */
+    bool setWeatherData(const std::shared_ptr<WeatherData> &weatherData);
+
+    /*!
+     * Requests a weather update if the current data is outdated.
      */
     void updateWeatherInfo();
 
 Q_SIGNALS:
     /*!
-     * Emitted when weather was updated
+     * Emitted when the weather property changes.
      */
     void weatherChanged();
+
+    /*!
+     * Emitted when the status property changes.
+     */
     void statusChanged();
 
 private Q_SLOTS:
@@ -90,7 +127,7 @@ private Q_SLOTS:
     void onSleepStateChanged(bool active);
 
 private:
-    QTimer *m_updateTimer;
+    QTimer *m_updateTimer = nullptr;
 
     std::shared_ptr<WeatherData> m_weatherData;
 

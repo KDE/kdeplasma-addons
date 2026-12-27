@@ -7,8 +7,8 @@
 #pragma once
 
 #include <QDateTime>
+#include <QGeoCoordinate>
 #include <QObject>
-#include <QTimer>
 
 #include "weather.h"
 
@@ -28,31 +28,43 @@ class WeatherData : public QObject
     friend class WeatherDataMonitor;
     friend class IonControl;
 
+    using WeatherLocation = std::variant<QString, QGeoCoordinate>;
+
 public:
     /*!
-     * Return provider for which this WeatherData is related
+     * Returns whether geographic coordinates are used to retrieve weather data.
+     */
+    bool hasCoordinates() const;
+    /*!
+     * Returns the provider for which this WeatherData is used.
      */
     QString provider() const;
     /*!
-     * Return placeInfo by which weather is updated
+     * Returns the provider-specific place information used to retrieve weather data.
+     * Returns an empty string if weather data is retrieved using geographic coordinates.
      */
     QString placeInfo() const;
     /*!
-     * Return the last time there was an update of weather
+     * Returns the geographic coordinates used to retrieve weather data.
+     * Returns an invalid coordinate if weather data is retrieved using place information.
+     */
+    QGeoCoordinate coordinates() const;
+    /*!
+     * Returns the last time the weather data was updated.
      */
     QDateTime lastUpdateTime() const;
     /*!
-     * Return the weather. If the weather is empty return \c nullptr
+     * Returns the weather data. Returns an empty shared pointer if no weather is available.
      */
     const std::shared_ptr<Weather> &weather() const;
 
     ~WeatherData() override;
 
 private:
-    explicit WeatherData(const QString &provider, const QString &place);
+    explicit WeatherData(const QString &provider, const WeatherLocation &location);
 
     /*!
-     * Set the weather. Used only by \c IonControl.
+     * Sets the weather data. Used only by \c IonControl.
      */
     void setWeather(const std::shared_ptr<Weather> &weather);
 
@@ -62,16 +74,15 @@ Q_SIGNALS:
      */
     void weatherUpdated();
     /*!
-     * Emitted when the WeatherData is about to be removed
+     * Emitted when the WeatherData is about to be removed.
      */
-    void weatherDataRemoved(const QString &provider, const QString &place);
+    void weatherDataRemoved(const QString &provider, const WeatherLocation &location);
 
 private:
     QDateTime m_lastUpdateTime;
 
     QString m_provider;
-
-    QString m_placeInfo;
+    WeatherLocation m_location;
 
     std::shared_ptr<Weather> m_weather;
 };

@@ -9,6 +9,8 @@
 #include "locationsdata.h"
 #include "weatherdata.h"
 
+#include <QGeoCoordinate>
+
 #include <KPluginMetaData>
 
 class IonControl;
@@ -26,6 +28,8 @@ class WeatherDataMonitor : public QObject
 {
     Q_OBJECT
 
+    using WeatherDataList = QList<std::pair<WeatherData::WeatherLocation, std::weak_ptr<WeatherData>>>;
+
 public:
     /*!
      * Return the instance of WeatherDataMonitor.
@@ -36,6 +40,22 @@ public:
      * Return the names of available providers.
      */
     QStringList getProviders() const;
+
+    /*!
+     * Returns the approximate spatial resolution of the provider's weather data,
+     * in meters.
+     *
+     * \a providerName The name of the provider.
+     */
+    int spatialResolution(const QString &providerName) const;
+
+    /*!
+     * Returns whether the provider supports retrieving weather data using
+     * geographic coordinates.
+     *
+     * \a providerName The name of the provider.
+     */
+    bool supportsCoordinates(const QString &providerName) const;
 
     /*!
      * Return the quality of provider as \c int (the higher the number the better).
@@ -68,18 +88,33 @@ public:
     void updateLocationData(const std::shared_ptr<LocationsData> &locationData, const QString &searchString);
 
     /*!
-     * Return the \c std::shared_ptr to \c WeatherData associated with given provider and place info.
-     * If provider with such name does not exist return shared pointer with \c nullptr.
+     * Returns the \c std::shared_ptr to the \c WeatherData associated with the
+     * given provider and place information.
      *
-     * \a providerName The name of a provider.
-     * \a placeInfo A Specific \c QString which is used by provider to retrieve weather. Сan be obtained from LocationsData.
+     * Returns an empty shared pointer if no provider with the given name exists.
+     *
+     * \a providerName The name of the provider.
+     * \a placeInfo The provider-specific \c QString used to retrieve weather data.
+     *              Can be obtained from \c LocationsData.
      */
     std::shared_ptr<WeatherData> getWeatherData(const QString &providerName, const QString &placeInfo);
 
     /*!
-     * updates the \c WeatherData with a new weather
+     * Returns the \c std::shared_ptr to the \c WeatherData associated with the
+     * given provider and geographic coordinates.
      *
-     * \a weatherData The \c std::shared_ptr which points to \c weatherData which needs to be updated.
+     * Returns an empty shared pointer if no provider with the given name exists
+     * or the provider does not support coordinate-based weather retrieval.
+     *
+     * \a providerName The name of the provider.
+     * \a coordinates The geographic coordinates of the location.
+     */
+    std::shared_ptr<WeatherData> getWeatherData(const QString &providerName, const QGeoCoordinate &coordinates);
+
+    /*!
+     * Updates the \c WeatherData with the latest weather information.
+     *
+     * \a weatherData The shared pointer to the \c WeatherData to update.
      */
     void updateWeatherData(const std::shared_ptr<WeatherData> &weatherData);
 
@@ -98,11 +133,17 @@ private:
      */
     bool createIonControl(const QString &providerName);
 
+    /**
+     * Returns the existing WeatherData for the given provider and location,
+     * or creates a new one if none exists.
+     */
+    std::shared_ptr<WeatherData> getOrCreateWeatherData(const QString &providerName, const WeatherData::WeatherLocation &location);
+
 public Q_SLOTS:
     /*!
      * Called whenever \c getWeatherData is destroyed to manage the usages of the plugin
      */
-    void onWeatherDataRemoved(const QString &providerName, const QString &place);
+    void onWeatherDataRemoved(const QString &provider, const WeatherData::WeatherLocation &location);
 
     /*!
      * Called whenever \c LocationsData is destroyed to manage the usages of the plugin
@@ -119,7 +160,7 @@ private:
     struct IonInfo {
         std::shared_ptr<IonControl> ionControl;
         int locationCount = 0;
-        QList<std::pair<QString, std::weak_ptr<WeatherData>>> weatherDataList;
+        WeatherDataList weatherDataList;
     };
 
     QHash<QString, IonInfo> m_ionControls;

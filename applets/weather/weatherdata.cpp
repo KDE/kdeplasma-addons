@@ -6,15 +6,20 @@
 
 #include "weatherdata.h"
 
-WeatherData::WeatherData(const QString &provider, const QString &place)
+WeatherData::WeatherData(const QString &provider, const WeatherLocation &location)
     : m_provider(provider)
-    , m_placeInfo(place)
+    , m_location(location)
 {
 }
 
 WeatherData::~WeatherData()
 {
-    Q_EMIT weatherDataRemoved(m_provider, m_placeInfo);
+    Q_EMIT weatherDataRemoved(m_provider, m_location);
+}
+
+bool WeatherData::hasCoordinates() const
+{
+    return std::holds_alternative<QGeoCoordinate>(m_location);
 }
 
 QString WeatherData::provider() const
@@ -24,7 +29,20 @@ QString WeatherData::provider() const
 
 QString WeatherData::placeInfo() const
 {
-    return m_placeInfo;
+    if (const auto *place = std::get_if<QString>(&m_location)) {
+        return *place;
+    }
+
+    return {};
+}
+
+QGeoCoordinate WeatherData::coordinates() const
+{
+    if (const auto *coordinates = std::get_if<QGeoCoordinate>(&m_location)) {
+        return *coordinates;
+    }
+
+    return {};
 }
 
 QDateTime WeatherData::lastUpdateTime() const

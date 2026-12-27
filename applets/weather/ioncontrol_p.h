@@ -8,6 +8,7 @@
 
 #include <QFuture>
 #include <QFutureWatcher>
+#include <QGeoCoordinate>
 #include <QNetworkInformation>
 #include <QObject>
 #include <QQueue>
@@ -17,6 +18,8 @@
 #include "weatherdata.h"
 
 #include "ion.h"
+
+class QTimer;
 
 /*!
  * \class IonControl
@@ -64,7 +67,11 @@ Q_SIGNALS:
     /*!
      * Used to request a weather update from a provider(ion).
      */
-    void fetchWeatherRequest(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QString &place);
+    void fetchWeatherByPlaceInfoRequest(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QString &place);
+    /*!
+     * Used to request a weather update from a provider(ion).
+     */
+    void fetchWeatherByCoordinatesRequest(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QGeoCoordinate &coordinates);
 
 private Q_SLOTS:
     /*!

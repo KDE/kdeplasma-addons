@@ -57,18 +57,18 @@ WeatherControl::WeatherControl(QObject *parent)
     qCDebug(WEATHER::CONTROLLER) << "WeatherControl: successfully initialized";
 }
 
+WeatherControl::~WeatherControl()
+{
+    qCDebug(WEATHER::CONTROLLER) << "WeatherControl: destroying";
+}
+
 QVariant WeatherControl::weather()
 {
     if (m_weatherData && m_weatherData->weather()) {
         return QVariant::fromValue(*m_weatherData->weather());
     }
-    return {};
-}
 
-// Destructor
-WeatherControl::~WeatherControl()
-{
-    qCDebug(WEATHER::CONTROLLER) << "WeatherControl: destroying";
+    return {};
 }
 
 QBindable<WeatherControl::Status> WeatherControl::bindableStatus()
@@ -78,9 +78,14 @@ QBindable<WeatherControl::Status> WeatherControl::bindableStatus()
 
 void WeatherControl::onWeatherDataUpdated()
 {
+    if (!m_weatherData || sender() != m_weatherData.get()) {
+        return;
+    }
+
     qCDebug(WEATHER::CONTROLLER) << "WeatherControl: weatherDataUpdated signal received";
+
     if (!m_weatherData->weather() || m_weatherData->weather()->isError()) {
-        qCDebug(WEATHER::CONTROLLER) << "WeatherControl: weather data didn't updated due to error";
+        qCDebug(WEATHER::CONTROLLER) << "WeatherControl: weather data update failed";
         m_status = Timeout;
         Q_EMIT weatherChanged();
         return;
@@ -90,22 +95,26 @@ void WeatherControl::onWeatherDataUpdated()
 
     Q_EMIT weatherChanged();
 
-    qCDebug(WEATHER::CONTROLLER) << "WeatherControl: weatherDataUpdated successfully updated";
+    qCDebug(WEATHER::CONTROLLER) << "WeatherControl: weather data successfully updated";
 }
 
 void WeatherControl::onSleepStateChanged(bool active)
 {
     qCDebug(WEATHER::CONTROLLER) << "WeatherControl: sleepStateChanged signal received";
+
     if (!active && m_weatherData) {
         qCDebug(WEATHER::CONTROLLER) << "WeatherControl: try to update weather";
         updateWeatherInfo();
-        m_updateTimer->start();
+
+        if (m_updateTimer->interval() > 0) {
+            m_updateTimer->start();
+        }
     }
 }
 
 void WeatherControl::setUpdateInterval(int minutes)
 {
-    // stop weather update if minutes is zero
+    // Stop periodic updates if the interval is zero.
     if (minutes == 0) {
         if (m_updateTimer->isActive()) {
             qCDebug(WEATHER::CONTROLLER) << "WeatherControl: stop active timer";
@@ -119,32 +128,92 @@ void WeatherControl::setUpdateInterval(int minutes)
     m_updateTimer->start();
 }
 
-bool WeatherControl::setWeatherLocation(const QString &provider, const QString &place)
+void WeatherControl::clearWeatherData()
 {
-    qCDebug(WEATHER::CONTROLLER) << "WeatherControl: set new weather location";
-    if (m_weatherData) {
-        qCDebug(WEATHER::CONTROLLER) << "WeatherControl: remove old weather location";
-        m_weatherData.reset();
+    if (!m_weatherData) {
+        return;
     }
 
-    if (provider.isEmpty() || place.isEmpty()) {
+    qCDebug(WEATHER::CONTROLLER) << "WeatherControl: remove old weather location";
+
+    disconnect(m_weatherData.get(), &WeatherData::weatherUpdated, this, &WeatherControl::onWeatherDataUpdated);
+    m_weatherData.reset();
+
+    Q_EMIT weatherChanged();
+}
+
+bool WeatherControl::setWeatherCoordinates(const QString &provider, const QGeoCoordinate &coordinates)
+{
+    qCDebug(WEATHER::CONTROLLER) << "WeatherControl: set new weather coordinates";
+
+    if (m_weatherData && m_weatherData->provider() == provider && m_weatherData->hasCoordinates() && m_weatherData->coordinates() == coordinates) {
+        return true;
+    }
+
+    clearWeatherData();
+
+    if (provider.isEmpty()) {
         m_status = NeedsConfiguration;
         return false;
     }
 
-    m_weatherData = m_weatherDataMonitor->getWeatherData(provider, place);
+    if (!coordinates.isValid()) {
+        m_status = InvalidCoordinates;
+        return false;
+    }
 
-    if (!m_weatherData) {
-        qCDebug(WEATHER::CONTROLLER) << "WeatherControl: error when receiving new WeatherData from weatherDataMonitor";
+    if (!m_weatherDataMonitor->supportsCoordinates(provider)) {
+        qCDebug(WEATHER::CONTROLLER) << "WeatherControl: provider does not support coordinate-based weather retrieval";
+        m_status = NeedsConfiguration;
+        return false;
+    }
+
+    auto weatherData = m_weatherDataMonitor->getWeatherData(provider, coordinates);
+
+    if (!weatherData) {
+        qCDebug(WEATHER::CONTROLLER) << "WeatherControl: error when receiving new WeatherData from WeatherDataMonitor";
         m_status = Timeout;
         return false;
     }
+
+    return setWeatherData(weatherData);
+}
+
+bool WeatherControl::setWeatherLocation(const QString &provider, const QString &placeInfo)
+{
+    qCDebug(WEATHER::CONTROLLER) << "WeatherControl: set new weather place";
+
+    if (m_weatherData && m_weatherData->provider() == provider && !m_weatherData->hasCoordinates() && m_weatherData->placeInfo() == placeInfo) {
+        return true;
+    }
+
+    clearWeatherData();
+
+    if (provider.isEmpty() || placeInfo.isEmpty()) {
+        m_status = NeedsConfiguration;
+        return false;
+    }
+
+    auto weatherData = m_weatherDataMonitor->getWeatherData(provider, placeInfo);
+
+    if (!weatherData) {
+        qCDebug(WEATHER::CONTROLLER) << "WeatherControl: error when receiving new WeatherData from WeatherDataMonitor";
+        m_status = Timeout;
+        return false;
+    }
+
+    return setWeatherData(weatherData);
+}
+
+bool WeatherControl::setWeatherData(const std::shared_ptr<WeatherData> &weatherData)
+{
+    m_weatherData = weatherData;
 
     connect(m_weatherData.get(), &WeatherData::weatherUpdated, this, &WeatherControl::onWeatherDataUpdated);
 
     updateWeatherInfo();
 
-    qCDebug(WEATHER::CONTROLLER) << "WeatherControl: weather data successfully updated";
+    qCDebug(WEATHER::CONTROLLER) << "WeatherControl: new weather data configured";
 
     return true;
 }
@@ -161,8 +230,8 @@ void WeatherControl::updateWeatherInfo()
         return;
     }
 
-    // Check is weather is outdated before request update. It is possible that the weather
-    // was update from another applet instance.
+    // Check whether the weather data is outdated before requesting an update.
+    // Another applet instance may have already updated it.
     if (!isDataOutdated()) {
         qCDebug(WEATHER::CONTROLLER) << "WeatherControl: weather is not outdated. Skipping";
         m_status = Normal;
@@ -172,7 +241,7 @@ void WeatherControl::updateWeatherInfo()
 
     m_weatherDataMonitor->updateWeatherData(m_weatherData);
 
-    qCDebug(WEATHER::CONTROLLER) << "WeatherControl: successfully updated";
+    qCDebug(WEATHER::CONTROLLER) << "WeatherControl: weather update requested";
 
     Q_EMIT weatherChanged();
 }
@@ -181,16 +250,14 @@ bool WeatherControl::isDataOutdated() const
 {
     qCDebug(WEATHER::CONTROLLER) << "WeatherControl: check if weather data is outdated";
 
-    QDateTime lastUpdate = m_weatherData->lastUpdateTime();
+    const QDateTime lastUpdate = m_weatherData->lastUpdateTime();
 
     if (!lastUpdate.isValid()) {
-        qCDebug(WEATHER::CONTROLLER) << "WeatherControl: WeatherData contains invalid update time! Updating";
+        qCDebug(WEATHER::CONTROLLER) << "WeatherControl: WeatherData contains invalid update time. Updating";
         return true;
     }
 
-    lastUpdate = lastUpdate.addMSecs(m_updateTimer->interval());
-
-    return lastUpdate <= QDateTime::currentDateTime();
+    return lastUpdate.addMSecs(m_updateTimer->interval()) <= QDateTime::currentDateTime();
 }
 
 #include "moc_weathercontrol.cpp"
