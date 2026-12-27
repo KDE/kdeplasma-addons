@@ -553,12 +553,10 @@ msgid "Visibility:"
 msgstr "能见度："
 
 #: qml/config/ConfigUnits.qml:60
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Chance of precipitation"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Precipitation:"
-msgstr "降水概率"
+msgstr "降水："
 
 #: qml/config/ConfigWeatherStation.qml:67
 #, kde-format
@@ -662,12 +660,10 @@ msgid "Chance of precipitation"
 msgstr "降水概率"
 
 #: qml/DayForecastGraph.qml:111 qml/HourlyForecastGraph.qml:113
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Chance of precipitation"
+#, kde-format
 msgctxt "@label"
 msgid "Precipitation"
-msgstr "降水概率"
+msgstr "降水"
 
 #: qml/DetailsView.qml:35
 #, kde-format
