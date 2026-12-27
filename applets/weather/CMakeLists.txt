@@ -70,6 +70,7 @@ plasma_add_applet(org.kde.plasma.weather
         ioncontrol_p.cpp
         weatherdata.cpp
         locationsdata.cpp
+        weatherposition.cpp
         types.h
         monotonesplineseries.cpp
     RESOURCES
