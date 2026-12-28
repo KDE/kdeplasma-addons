@@ -100,7 +100,7 @@
         "Description[ta]": "மெய்நிகர் பணிமேடைகளை கனசதுரமாக அடுக்கி காட்டும்; விசைப்பலகை சுருக்குவழியைக் கொண்டு இதைத் தூண்டலாம்",
         "Description[tr]": "Masaüstlerini sanal bir küp biçiminde düzenleyin; klavye kısayoluyla etkinleştirilir",
         "Description[uk]": "Упорядкування стільниць у віртуальний куб; активується клавіатурним скороченням",
-        "Description[uz]": "Iş stollarini virtual kub körinişida joylaştiriş",
+        "Description[uz]": "Iş stollarini virtual kub körinişida joylaştiriş; klaviatura tezkor tugmasi bilan faollaştiriladi",
         "Description[zh_CN]": "在一个虚拟立方体中排列桌面；使用键盘快捷键激活",
         "Description[zh_TW]": "將各虛擬桌面排列成一個立體方塊——需要用鍵盤快捷鍵觸發",
         "EnabledByDefault": false,
