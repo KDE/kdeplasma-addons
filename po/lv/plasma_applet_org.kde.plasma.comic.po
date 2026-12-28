@@ -7,21 +7,22 @@
 # Viesturs Zariņš <viesturs.zarins@mii.lu.lv>, 2009.
 # Einars Sprugis <einars8@gmail.com>, 2012.
 # SPDX-FileCopyrightText: 2024, 2025 Toms Trasūns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_comic\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-18 01:12+0000\n"
-"PO-Revision-Date: 2025-05-26 16:53+0300\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-27 16:52+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 25.04.1\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
+"X-Generator: Poedit 3.10\n"
 
 #: comicdata.cpp:76
 #, kde-format
@@ -42,26 +43,22 @@ msgid "Visit the comic website"
 msgstr "Apmeklēt komiksa tīmekļa vietni"
 
 #: qml/ComicCentralView.qml:125
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Go to Strip"
+#, kde-format
 msgctxt "@action:button in floating toolbar, icon-only"
 msgid "Go to previous strip"
-msgstr "Iet uz komiska lapu"
+msgstr "Iet uz iepriekšējo komiksa lapu"
 
 #: qml/ComicCentralView.qml:130
 #, kde-format
 msgctxt "@action:button in floating toolbar, icon-only"
 msgid "Show full-size in popup"
-msgstr ""
+msgstr "Rādīt pilnā izmērā uznirstošā logā"
 
 #: qml/ComicCentralView.qml:136
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Go to Strip"
+#, kde-format
 msgctxt "@action:button in floating toolbar, icon-only"
 msgid "Go to next strip"
-msgstr "Iet uz komiska lapu"
+msgstr "Iet uz nākamo komiksa lapu"
 
 #: qml/config.qml:13
 #, kde-format
@@ -205,7 +202,7 @@ msgstr "Mēģiniet vēlāk vai izvēlieties citu komiksu"
 #, kde-format
 msgctxt "@info placeholdermessage title if offline"
 msgid "Offline"
-msgstr "Nesaistē"
+msgstr "Bezsaistē"
 
 #: qml/ErrorPlaceholder.qml:28
 #, kde-format
@@ -260,7 +257,8 @@ msgid ""
 "The image for this day is not available or cannot be read. Try a different "
 "date."
 msgstr ""
-"Šodienas attēls nav pieejams vai to neizdodas nolasīt. Mēģiniet citu datumu."
+"Šīs dienas attēls nav pieejams vai to neizdodas nolasīt. Mēģiniet citu "
+"datumu."
 
 #: qml/main.qml:87
 #, kde-format
@@ -272,25 +270,25 @@ msgstr "&Nākamā cilne ar jaunu komiksa lapu"
 #, kde-format
 msgctxt "@action"
 msgid "Jump to &First Strip"
-msgstr "Iet uz &pirmo komiksu lapu"
+msgstr "Iet uz &pirmo komiksa lapu"
 
 #: qml/main.qml:100
 #, kde-format
 msgctxt "@action"
 msgid "Jump to &Current Strip"
-msgstr "Iet uz &jaunāko komiksu lapu"
+msgstr "Iet uz &jaunāko komiksa lapu"
 
 #: qml/main.qml:106
 #, kde-format
 msgctxt "@action"
 msgid "Jump to Strip…"
-msgstr "Iet uz komiksu..."
+msgstr "Iet uz komiksa lapu…"
 
 #: qml/main.qml:112
 #, kde-format
 msgctxt "@action"
 msgid "Visit the Website"
-msgstr "Apmeklēt tīmekļā vietni"
+msgstr "Apmeklēt tīmekļa vietni"
 
 #: qml/main.qml:117
 #, kde-format
@@ -302,7 +300,7 @@ msgstr "Apmeklēt &veikala vietni"
 #, kde-format
 msgctxt "@action"
 msgid "&Save Comic As…"
-msgstr "&Saglabāt komiksu kā..."
+msgstr "&Saglabāt komiksu kā…"
 
 #: qml/main.qml:131
 #, kde-format
@@ -338,7 +336,7 @@ msgstr "%1/%2 — %3.png"
 #, kde-format
 msgctxt "@title:window"
 msgid "Go to Strip"
-msgstr "Iet uz komiska lapu"
+msgstr "Iet uz komiksa lapu"
 
 #: stripselector.cpp:39
 #, kde-format
@@ -413,7 +411,6 @@ msgstr "Komiksa lapas identifikators:"
 #~ msgstr "Atvērt ar „%1“"
 
 #, fuzzy
-#~| msgid "Error Handling"
 #~ msgctxt "@info placeholdermessage if comic loading failed"
 #~ msgid "Error loading comic"
 #~ msgstr "Kļūdu apstrāde"
@@ -430,7 +427,6 @@ msgstr "Komiksa lapas identifikators:"
 #~ msgstr[2] " dienām"
 
 #, fuzzy
-#~| msgid "&Create Comic Book Archive..."
 #~ msgctxt "@action"
 #~ msgid "&Create Comic Book Archive…"
 #~ msgstr "&Saglabāt komiksu grāmatas arhīvu..."
@@ -439,7 +435,6 @@ msgstr "Komiksa lapas identifikators:"
 #~ msgstr "Komiksa arhivēšana neizdevās"
 
 #, fuzzy
-#~| msgid "Create %1 Comic Book Archive"
 #~ msgctxt "@title:window"
 #~ msgid "Create %1 Comic Book Archive"
 #~ msgstr "Izveidot %1 komiksu grāmatas arhīvu"
@@ -460,12 +455,10 @@ msgstr "Komiksa lapas identifikators:"
 #~ msgstr "Visi"
 
 #, fuzzy
-#~| msgid "From beginning to ..."
 #~ msgid "From beginning to …"
 #~ msgstr "No sākuma līdz..."
 
 #, fuzzy
-#~| msgid "From end to ..."
 #~ msgid "From end to …"
 #~ msgstr "No beigām līdz..."
 
@@ -526,44 +519,36 @@ msgstr "Komiksa lapas identifikators:"
 #~ "lentu."
 
 #, fuzzy
-#~| msgctxt "refers to caching of files on the users hd"
-#~| msgid "Cache"
 #~ msgctxt "@title:group"
 #~ msgid "Cache"
 #~ msgstr "Kešatmiņa"
 
 #, fuzzy
-#~| msgid "Show arrows only on &hover:"
 #~ msgctxt "@option:check"
 #~ msgid "Show arrows only on mouse-over"
 #~ msgstr "Rādīt bultas tikai ja &pele virsū:"
 
 #, fuzzy
-#~| msgid "Information"
 #~ msgctxt "@title:group"
 #~ msgid "Information"
 #~ msgstr "Informācija"
 
 #, fuzzy
-#~| msgid "Show comic &URL:"
 #~ msgctxt "@option:check"
 #~ msgid "Show comic URL"
 #~ msgstr "Rādīt komiksa &URL:"
 
 #, fuzzy
-#~| msgid "Update"
 #~ msgctxt "@title:group"
 #~ msgid "Update"
 #~ msgstr "Atjaunināt"
 
 #, fuzzy
-#~| msgid "Automatically update comic plugins:"
 #~ msgctxt "@label:spinbox"
 #~ msgid "Automatically update comic plugins:"
 #~ msgstr "Automātiski atjaunināt komiksa spraudņus:"
 
 #, fuzzy
-#~| msgid "Appearance"
 #~ msgctxt "@title:group"
 #~ msgid "Appearance"
 #~ msgstr "Izskats"

@@ -2,13 +2,14 @@
 # This file is distributed under the same license as the kdeplasma-addons package.
 #
 # SPDX-FileCopyrightText: 2024 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kdeplasma-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-28 18:25+0000\n"
-"PO-Revision-Date: 2024-04-03 08:01+0300\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-27 16:52+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -16,19 +17,19 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
-"X-Generator: Lokalize 23.08.5\n"
+"X-Generator: Poedit 3.10\n"
 
 #: config.qml:12
 #, kde-format
 msgctxt "@title"
 msgid "General"
-msgstr "Pamata"
+msgstr "Vispārīgi"
 
 #: ConfigGeneral.qml:29
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Maximum columns:"
-msgstr "Maksimālais kolonnu skaits"
+msgstr "Maksimālais kolonnu skaits:"
 
 #: ConfigGeneral.qml:29
 #, kde-format
@@ -40,7 +41,7 @@ msgstr "Maksimālais rindu skaits:"
 #, kde-format
 msgctxt "@title:group"
 msgid "Appearance:"
-msgstr "Izskats"
+msgstr "Izskats:"
 
 #: ConfigGeneral.qml:42
 #, kde-format
@@ -70,11 +71,10 @@ msgstr "Rādīt:"
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Custom title"
-msgstr "Pielāgotu virsrakstu"
+msgstr "Pielāgots virsraksts"
 
 #: IconItem.qml:184
-#, fuzzy, kde-format
-#| msgid "Launch %1"
+#, kde-format
 msgctxt "@action:button accessible description"
 msgid "Launch %1"
 msgstr "Palaist „%1“"
@@ -83,46 +83,41 @@ msgstr "Palaist „%1“"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Add Launcher…"
-msgstr "Pievienot palaidēju..."
+msgstr "Pievienot palaidēju…"
 
 #: IconItem.qml:274
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Edit Launcher…"
-msgstr "Rediģēt palaidēju..."
+msgstr "Rediģēt palaidēju…"
 
 #: IconItem.qml:280
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Remove Launcher"
-msgstr "Noņemt palaidēju..."
+msgstr "Noņemt palaidēju"
 
 #: main.qml:112
-#, fuzzy, kde-format
-#| msgid "Quicklaunch"
+#, kde-format
 msgctxt "@info:tooltip widget title"
 msgid "Quicklaunch"
 msgstr "Ātrais palaidējs"
 
 #: main.qml:113
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Add launchers by Drag and Drop or by using the context menu."
+#, kde-format
 msgctxt "@info:tooltip widget subtitle"
 msgid "Add launchers by Drag and Drop or by using the context menu."
 msgstr ""
-"Pievienojiet palaidējus velkot un nometot vai izmantojot konteksta izvēlni"
+"Pievienojiet palaidējus, velkot un nometot vai izmantojot konteksta izvēlni."
 
 #: main.qml:145
-#, fuzzy, kde-format
-#| msgid "Hide icons"
+#, kde-format
 msgctxt "@info:tooltip for expander arrow"
 msgid "Hide icons"
 msgstr "Paslēpt ikonas"
 
 #: main.qml:145
-#, fuzzy, kde-format
-#| msgid "Show hidden icons"
+#, kde-format
 msgctxt "@info:tooltip for expander arrow"
 msgid "Show hidden icons"
 msgstr "Rādīt paslēptās ikonas"
@@ -131,4 +126,4 @@ msgstr "Rādīt paslēptās ikonas"
 #, kde-format
 msgctxt "@action"
 msgid "Add Launcher…"
-msgstr "Pievienot palaidēju..."
+msgstr "Pievienot palaidēju…"

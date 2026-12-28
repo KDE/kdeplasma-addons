@@ -2,13 +2,14 @@
 # This file is distributed under the same license as the kdeplasma-addons package.
 #
 # SPDX-FileCopyrightText: 2024, 2025 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kdeplasma-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-03 07:25+0000\n"
-"PO-Revision-Date: 2025-03-04 18:20+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-27 16:52+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -16,13 +17,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
-"X-Generator: Lokalize 24.12.2\n"
+"X-Generator: Poedit 3.10\n"
 
 #: qml/config.qml:11
 #, kde-format
 msgctxt "@title"
 msgid "General"
-msgstr "Pamata"
+msgstr "Vispārīgi"
 
 #: qml/configGeneral.qml:25
 #, kde-format
@@ -40,7 +41,7 @@ msgstr "Pilns vārds (ja pieejams)"
 #, kde-format
 msgctxt "@option:radio"
 msgid "Login username"
-msgstr "Ierakstīšanās lietotājvārds"
+msgstr "Pierakstīšanās lietotājvārds"
 
 #: qml/configGeneral.qml:48
 #, kde-format
@@ -79,15 +80,13 @@ msgid "Show technical session information"
 msgstr "Rādīt sesijas tehnisko informāciju"
 
 #: qml/main.qml:47
-#, fuzzy, kde-format
-#| msgid "You are logged in as <b>%1</b>"
+#, kde-format
 msgctxt "@info:tooltip widget subtitle"
 msgid "You are logged in as <b>%1</b>"
-msgstr "Jūs ierakstījāties kā <b>%1</b>"
+msgstr "Pašreizējais lietotājs: <b>%1</b>"
 
 #: qml/main.qml:148
-#, fuzzy, kde-format
-#| msgid "Current user"
+#, kde-format
 msgctxt "@item subtitle for current user entry"
 msgid "Current user"
 msgstr "Pašreizējais lietotājs"

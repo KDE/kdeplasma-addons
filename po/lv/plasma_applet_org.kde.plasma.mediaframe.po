@@ -2,13 +2,14 @@
 # This file is distributed under the same license as the kdeplasma-addons package.
 #
 # SPDX-FileCopyrightText: 2024, 2025, 2026 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kdeplasma-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-18 01:06+0000\n"
-"PO-Revision-Date: 2026-01-16 19:33+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-27 16:52+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -16,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
-"X-Generator: Lokalize 25.12.1\n"
+"X-Generator: Poedit 3.10\n"
 
 #: qml/config.qml:13
 #, kde-format
@@ -31,29 +32,25 @@ msgid "Behavior"
 msgstr "Uzvedība"
 
 #: qml/ConfigBehavior.qml:33
-#, fuzzy, kde-format
-#| msgid "Change picture every:"
+#, kde-format
 msgctxt "@label:group form label for spinboxes"
 msgid "Change picture every:"
 msgstr "Mainīt attēlu ik pēc:"
 
 #: qml/ConfigBehavior.qml:52
-#, fuzzy, kde-format
-#| msgid "Hours"
+#, kde-format
 msgctxt "@item:valuesuffix"
 msgid "Hours"
 msgstr "stundām"
 
 #: qml/ConfigBehavior.qml:66
-#, fuzzy, kde-format
-#| msgid "Minutes"
+#, kde-format
 msgctxt "@item:valuesuffix"
 msgid "Minutes"
 msgstr "minūtēm"
 
 #: qml/ConfigBehavior.qml:80
-#, fuzzy, kde-format
-#| msgid "Seconds"
+#, kde-format
 msgctxt "@item:valuesuffix"
 msgid "Seconds"
 msgstr "sekundēm"
@@ -65,12 +62,10 @@ msgid "Randomize order"
 msgstr "Jaukta secība"
 
 #: qml/ConfigBehavior.qml:95
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Pause slideshow when cursor is over image"
+#, kde-format
 msgctxt "@option:check"
 msgid "Pause slideshow when hovered"
-msgstr "Pauzēt slīdrādi, kad uz attēla ir kursors"
+msgstr "Pauzēt slīdrādi, kad virs tās ir peles rādītājs"
 
 #: qml/ConfigBehavior.qml:101
 #, kde-format
@@ -114,13 +109,13 @@ msgctxt "@info"
 msgid "The image is scaled uniformly to fill, cropping if necessary"
 msgstr ""
 "Attēla izmēri proporcionāli mainās, lai aizpildītu visu laukumu, attēla "
-"malas apgriežot, Ja nepieciešams."
+"malas apgriežot, ja nepieciešams"
 
 #: qml/ConfigBehavior.qml:124
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Tile"
-msgstr "Flīzēt"
+msgstr "Mozaīka"
 
 #: qml/ConfigBehavior.qml:125
 #, kde-format
@@ -132,25 +127,25 @@ msgstr "Attēlu dublē horizontāli un vertikāli"
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Tile vertically"
-msgstr "Flīzēt vertikāli"
+msgstr "Mozaīka vertikāli"
 
 #: qml/ConfigBehavior.qml:130
 #, kde-format
 msgctxt "@info"
 msgid "The image is stretched horizontally and tiled vertically"
-msgstr "Attēlu izstiepj horizontāli un flīzē vertikāli"
+msgstr "Attēlu izstiepj horizontāli un vertikāli izkārto mozaīkā"
 
 #: qml/ConfigBehavior.qml:134
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Tile horizontally"
-msgstr "Flīzēt horizontāli"
+msgstr "Mozaīka horizontāli"
 
 #: qml/ConfigBehavior.qml:135
 #, kde-format
 msgctxt "@info"
 msgid "The image is stretched vertically and tiled horizontally"
-msgstr "Attēlu izstiepj vertikāli un flīzē horizontāli"
+msgstr "Attēlu izstiepj vertikāli un horizontāli izkārto mozaīkā"
 
 #: qml/ConfigBehavior.qml:139
 #, kde-format
@@ -168,15 +163,13 @@ msgstr "Attēls paliek nemainīts"
 #, kde-format
 msgctxt "@option:check prefix completes … Open in external application"
 msgid "When clicking image:"
-msgstr ""
+msgstr "Noklikšķinot uz attēla:"
 
 #: qml/ConfigBehavior.qml:153
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Click on image to open in external application"
+#, kde-format
 msgctxt "@option:check"
 msgid "Open in external application"
-msgstr "Spiest uz attēla, lai to atvērtu ārējā programmā"
+msgstr "Atvērt ārējā lietotnē"
 
 #: qml/ConfigMedia.qml:26
 #, kde-format
@@ -206,7 +199,7 @@ msgstr "Multivide nav konfigurēta"
 #, kde-format
 msgctxt "@info placeholdermessage explanation"
 msgid "Add files or folders to display them in the widget."
-msgstr "Pievienojiet datnes vai mapes, ko parādīt"
+msgstr "Pievienojiet datnes vai mapes, lai tās rādītu logrīkā."
 
 #: qml/ConfigMedia.qml:100
 #, kde-format
@@ -224,19 +217,19 @@ msgstr "Izvēlēties mapi"
 #, kde-format
 msgctxt "@action:button icon-only"
 msgid "Show previous image"
-msgstr ""
+msgstr "Rādīt iepriekšējo attēlu"
 
 #: qml/main.qml:173
 #, kde-format
 msgctxt "@action:button icon-only"
 msgid "Show next image"
-msgstr ""
+msgstr "Rādīt nākamo attēlu"
 
 #: qml/main.qml:183
 #, kde-format
 msgctxt "@action:button icon-only"
 msgid "Open in default image viewer"
-msgstr ""
+msgstr "Atvērt noklusējuma attēlu skatītājā"
 
 #: qml/main.qml:371
 #, kde-format

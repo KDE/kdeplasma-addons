@@ -2,13 +2,14 @@
 # This file is distributed under the same license as the kdeplasma-addons package.
 #
 # SPDX-FileCopyrightText: 2026 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kdeplasma-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-09 00:57+0000\n"
-"PO-Revision-Date: 2026-01-16 19:44+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-27 16:52+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -16,15 +17,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
-"X-Generator: Lokalize 25.12.1\n"
+"X-Generator: Poedit 3.10\n"
 
 #: package/contents/ui/config.qml:21 package/contents/ui/config.qml:30
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Tile:"
+#, kde-format
 msgctxt "@label, noun"
 msgid "Tile:"
-msgstr "Flīze"
+msgstr "Mozaīkas attēls:"
 
 #: package/contents/ui/config.qml:22
 #, kde-format
@@ -36,7 +35,7 @@ msgstr "Atlasīt attēlu…"
 #, kde-format
 msgctxt "@action:button"
 msgid "Select a tile image"
-msgstr "Atlasiet flīzes attēlu"
+msgstr "Atlasiet mozaīkas attēlu"
 
 #: package/contents/ui/config.qml:52
 #, kde-format

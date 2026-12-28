@@ -93,7 +93,7 @@ msgstr "Meta qulflangan"
 #, kde-format
 msgctxt "@info:tooltip widget subtitle, AltGr applies to next press"
 msgid "Alt Gr is latched"
-msgstr "Alt Gr qulflandi (latched)"
+msgstr "Alt Gr qulflandi"
 
 #: main.qml:143
 #, kde-format

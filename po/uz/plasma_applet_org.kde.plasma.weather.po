@@ -20,7 +20,7 @@ msgstr ""
 #, kde-format
 msgctxt "wind direction"
 msgid "N"
-msgstr "N"
+msgstr "Şm"
 
 #: i18n.dat:2
 #, kde-format
@@ -44,7 +44,7 @@ msgstr "ŞŞ"
 #, kde-format
 msgctxt "wind direction"
 msgid "E"
-msgstr "E"
+msgstr "Şq"
 
 #: i18n.dat:6
 #, kde-format
@@ -68,7 +68,7 @@ msgstr "ŞJŞ"
 #, kde-format
 msgctxt "wind direction"
 msgid "S"
-msgstr "S"
+msgstr "J"
 
 #: i18n.dat:10
 #, kde-format
@@ -92,7 +92,7 @@ msgstr "ĞŞĞ"
 #, kde-format
 msgctxt "wind direction"
 msgid "W"
-msgstr "Vt"
+msgstr "Ğ"
 
 #: i18n.dat:14
 #, kde-format
@@ -222,7 +222,7 @@ msgstr "maydalab yoqqan yomğir"
 #, kde-format
 msgctxt "weather condition"
 msgid "light drizzle"
-msgstr "engil mayda yomğir"
+msgstr "yengil mayda yomğir"
 
 #: ions/open-meteo/ion_open_meteo.cpp:243
 #, kde-format
@@ -253,7 +253,7 @@ msgstr "yomğir"
 #, kde-format
 msgctxt "weather condition"
 msgid "light rain"
-msgstr "engil yomğir"
+msgstr "yengil yomğir"
 
 #: ions/open-meteo/ion_open_meteo.cpp:249
 #, kde-format
@@ -271,7 +271,7 @@ msgstr "kuçli yomğir"
 #, kde-format
 msgctxt "weather condition"
 msgid "light freezing rain"
-msgstr "engil muzlovçi yomğir"
+msgstr "yengil muzlovçi yomğir"
 
 #: ions/open-meteo/ion_open_meteo.cpp:252
 #, kde-format
@@ -283,7 +283,7 @@ msgstr "muzlovçi yomğir"
 #, kde-format
 msgctxt "weather condition"
 msgid "light rain snow"
-msgstr "engil yomğir va qor"
+msgstr "yengil yomğir va qor"
 
 #: ions/open-meteo/ion_open_meteo.cpp:254
 #, kde-format
@@ -302,7 +302,7 @@ msgstr "qor"
 #, kde-format
 msgctxt "weather condition"
 msgid "light snow"
-msgstr "engil qor"
+msgstr "yengil qor"
 
 #: ions/open-meteo/ion_open_meteo.cpp:258
 #, kde-format
@@ -327,7 +327,7 @@ msgstr "jadallik bilan yoqqan yomğir"
 #, kde-format
 msgctxt "weather condition"
 msgid "light showers"
-msgstr "engil qisqa yomğir"
+msgstr "yengil qisqa yomğir"
 
 #: ions/open-meteo/ion_open_meteo.cpp:263
 #, kde-format
@@ -339,7 +339,7 @@ msgstr "kuçli qisqa yomğir"
 #, kde-format
 msgctxt "weather condition"
 msgid "light snow rain showers"
-msgstr "engil qor-yomğirli jala"
+msgstr "yengil qor-yomğirli jala"
 
 #: ions/open-meteo/ion_open_meteo.cpp:265
 #, kde-format
@@ -351,7 +351,7 @@ msgstr "kuçli qor-yomğirli jala"
 #, kde-format
 msgctxt "weather condition"
 msgid "light snow showers"
-msgstr "engil qisqa qor yoğişi"
+msgstr "yengil qisqa qor yoğişi"
 
 #: ions/open-meteo/ion_open_meteo.cpp:267
 #, kde-format
@@ -370,7 +370,7 @@ msgstr "momaqaldiroq"
 #, kde-format
 msgctxt "weather condition"
 msgid "light thunderstorm"
-msgstr "engil momaqaldiroq"
+msgstr "yengil momaqaldiroq"
 
 #: ions/open-meteo/ion_open_meteo.cpp:271
 #, kde-format
@@ -390,7 +390,7 @@ msgstr "mavjud emas"
 #, kde-format
 msgctxt "weather condition"
 msgid "sunny"
-msgstr "quyyoşli"
+msgstr "quyoşli"
 
 #: ions/open-meteo/ion_open_meteo.cpp:278
 #, kde-format
@@ -958,13 +958,13 @@ msgstr "%1 (%2)"
 #, kde-format
 msgctxt "Short for Day"
 msgid "D"
-msgstr "D"
+msgstr "K"
 
 #: weatherdata/futuredays.cpp:352
 #, kde-format
 msgctxt "Short for Night"
 msgid "N"
-msgstr "N"
+msgstr "T"
 
 #: weatherdata/lastobservation.cpp:262
 #, kde-format

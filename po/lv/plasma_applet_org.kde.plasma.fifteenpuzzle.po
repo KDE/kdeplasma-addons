@@ -5,21 +5,22 @@
 # Viesturs Zarins <viesturs.zarins@mii.lu.lv>, 2008, 2010.
 # Viesturs Zariņš <viesturs.zarins@mii.lu.lv>, 2009.
 # SPDX-FileCopyrightText: 2024, 2026 Toms Trasūns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_fifteenPuzzle\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-18 01:12+0000\n"
-"PO-Revision-Date: 2026-01-16 19:32+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-27 16:52+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 25.12.1\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
+"X-Generator: Poedit 3.10\n"
 
 #: qml/config.qml:13
 #, kde-format
@@ -40,32 +41,28 @@ msgid "Background:"
 msgstr "Fons:"
 
 #: qml/configAppearance.qml:52
-#, fuzzy, kde-format
-#| msgctxt "@label:chooser opens background color picker"
-#| msgid "Color:"
+#, kde-format
 msgctxt "@label:chooser opens background color picker"
 msgid "Color"
-msgstr "Krāsa:"
+msgstr "Krāsa"
 
 #: qml/configAppearance.qml:67
-#, fuzzy, kde-format
-#| msgctxt "@label:chooser opens background image file picker"
-#| msgid "Image:"
+#, kde-format
 msgctxt "@label:chooser opens background image file picker"
 msgid "Image"
-msgstr "Attēls:"
+msgstr "Attēls"
 
 #: qml/configAppearance.qml:77
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Path to custom image…"
-msgstr "Ceļš uz pielāgotu attēlu..."
+msgstr "Ceļš uz pielāgotu attēlu…"
 
 #: qml/configAppearance.qml:93
 #, kde-format
 msgctxt "@action:button"
 msgid "Choose image…"
-msgstr "Izvēlieties attēlu..."
+msgstr "Izvēlieties attēlu…"
 
 #: qml/configAppearance.qml:104
 #, kde-format
@@ -83,20 +80,16 @@ msgstr "Attēlu datnes (*.png *.jpg *.jpeg *.bmp *.svg *.svgz)"
 #, kde-format
 msgctxt "@title:group formdata label"
 msgid "Tile labels:"
-msgstr "Flīžu etiķetes:"
+msgstr "Gabaliņu uzraksti:"
 
 #: qml/configAppearance.qml:132
-#, fuzzy, kde-format
-#| msgctxt "@label:chooser opens label color picker"
-#| msgid "Color:"
+#, kde-format
 msgctxt "@label:chooser opens label color picker"
 msgid "Color"
-msgstr "Krāsa:"
+msgstr "Krāsa"
 
 #: qml/configAppearance.qml:147
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Hide on image backgrounds"
+#, kde-format
 msgctxt "@option:check Hide tile labels"
 msgid "Hide on image backgrounds"
 msgstr "Slēpt, ja fonā ir attēls"
@@ -126,42 +119,36 @@ msgid "Solved! Try again."
 msgstr "Atrisināts! Mēģiniet vēlreiz."
 
 #: qml/main.qml:39
-#, fuzzy, kde-format
-#| msgid "Fifteen Puzzle"
+#, kde-format
 msgctxt "@info:tooltip main title for widget"
 msgid "Fifteen Puzzle"
 msgstr "„Piecpadsmit“ puzle"
 
 #: qml/main.qml:40
-#, fuzzy, kde-format
-#| msgid "Solve by arranging in order"
+#, kde-format
 msgctxt "@info:tooltip subtitle for widget"
 msgid "Solve by arranging in order"
-msgstr "Sakārtojiet, mainot secību"
+msgstr "Atrisiniet, saliekot gabaliņus pareizā secībā"
 
 #~ msgid "Colored numbers:"
 #~ msgstr "Krāsaini skaitļi:"
 
 #, fuzzy
-#~| msgid "Size:"
 #~ msgctxt "@label:spinbox"
 #~ msgid "Size:"
 #~ msgstr "Izmērs:"
 
 #, fuzzy
-#~| msgid "Use custom image:"
 #~ msgctxt "@option:check"
 #~ msgid "Use custom image"
 #~ msgstr "Izmantot pielāgotu attēlu:"
 
 #, fuzzy
-#~| msgid "Show numerals:"
 #~ msgctxt "@option:check"
 #~ msgid "Show numerals"
 #~ msgstr "Rādīt skaitļus:"
 
 #, fuzzy
-#~| msgid "Appearance"
 #~ msgctxt "@title:group"
 #~ msgid "Appearance"
 #~ msgstr "Izskats"

@@ -32,7 +32,7 @@ msgstr "Xulq-atvor"
 #, kde-format
 msgctxt "@label:group form label for spinboxes"
 msgid "Change picture every:"
-msgstr "Rasmni har doim almaştiriş oraliği:"
+msgstr "Rasmni almaştiriş oraliği:"
 
 #: qml/ConfigBehavior.qml:52
 #, kde-format
@@ -147,7 +147,7 @@ msgstr "Rasm vertikal çöziladi va gorizontal koşinlanadi"
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Pad"
-msgstr "Boşqaruv paneli (Pad)"
+msgstr "Çetlarini töldiriş"
 
 #: qml/ConfigBehavior.qml:140
 #, kde-format

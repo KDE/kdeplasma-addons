@@ -6,21 +6,22 @@
 # Maris Nartiss <maris.kde@gmail.com>, 2008.
 # Viesturs Zariņš <viesturs.zarins@mii.lu.lv>, 2009.
 # SPDX-FileCopyrightText: 2024, 2025, 2026 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_timer\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-24 01:07+0000\n"
-"PO-Revision-Date: 2026-01-16 19:34+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-27 16:52+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 25.12.1\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
+"X-Generator: Poedit 3.10\n"
 
 #: CompactRepresentation.qml:156
 #, kde-format
@@ -38,7 +39,7 @@ msgstr "Sākt taimeri"
 #, kde-format
 msgctxt "@title"
 msgid "General"
-msgstr "Pamata"
+msgstr "Vispārīgi"
 
 #: config.qml:19
 #, kde-format
@@ -50,142 +51,125 @@ msgstr "Saglabātie taimeri"
 #, kde-format
 msgctxt "@label:textbox timer name"
 msgid "Title:"
-msgstr ""
+msgstr "Nosaukums:"
 
 #: configGeneral.qml:39
 #, kde-format
 msgctxt "@info:placeholder for empty timer title"
 msgid "Set a title for notification and/or widget"
-msgstr ""
+msgstr "Iestatiet nosaukumu paziņojumam un/vai logrīkam"
 
 #: configGeneral.qml:43
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Show seconds"
+#, kde-format
 msgctxt "@label:listbox completes e.g. … Only in tooltip"
 msgid "Show seconds:"
-msgstr "Rādīt sekundes"
+msgstr "Rādīt sekundes:"
 
 #: configGeneral.qml:48
 #, kde-format
 msgctxt "item:inlistbox completes Show seconds…"
 msgid "Always"
-msgstr ""
+msgstr "Vienmēr"
 
 #: configGeneral.qml:49
 #, kde-format
 msgctxt "item:inlistbox completes Show seconds…"
 msgid "Only in tooltip"
-msgstr ""
+msgstr "Tikai rīkpadomā"
 
 #: configGeneral.qml:57
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Appearance"
+#, kde-format
 msgctxt "@title:label FormGroup title"
 msgid "Appearance"
 msgstr "Izskats"
 
 #: configGeneral.qml:59
-#, fuzzy, kde-format
-#| msgid "Timer Timeout"
+#, kde-format
 msgctxt "@label:listbox completes e.g. … Always show"
 msgid "Timer title:"
-msgstr "Taimera noildze"
+msgstr "Taimera nosaukums:"
 
 #: configGeneral.qml:65
 #, kde-format
 msgctxt "item:inlistbox completes Timer title…"
 msgid "Always show"
-msgstr ""
+msgstr "Rādīt vienmēr"
 
 #: configGeneral.qml:66
 #, kde-format
 msgctxt "item:inlistbox completes Timer title…"
 msgid "Never show"
-msgstr ""
+msgstr "Nekad nerādīt"
 
 #: configGeneral.qml:73
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Show progress bar"
+#, kde-format
 msgctxt "@label:listbox completes e.g. … Always show"
 msgid "Progress bar:"
-msgstr "Rādīt progresa joslu"
+msgstr "Progresa josla:"
 
 #: configGeneral.qml:78
 #, kde-format
 msgctxt "item:inlistbox completes Progress bar…"
 msgid "Always show"
-msgstr ""
+msgstr "Rādīt vienmēr"
 
 #: configGeneral.qml:79
 #, kde-format
 msgctxt "item:inlistbox completes Progress bar…"
 msgid "Never show"
-msgstr ""
+msgstr "Nekad nerādīt"
 
 #: configGeneral.qml:86
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Show remaining time"
+#, kde-format
 msgctxt "@label:listbox completes e.g. … Always show"
 msgid "Remaining time:"
-msgstr "Rādīt atlikušo laiku"
+msgstr "Atlikušais laiks:"
 
 #: configGeneral.qml:91
 #, kde-format
 msgctxt "item:inlistbox completes Remaining Time…"
 msgid "Always show"
-msgstr ""
+msgstr "Rādīt vienmēr"
 
 #: configGeneral.qml:92
 #, kde-format
 msgctxt "item:inlistbox completes Remaining Time…"
 msgid "Show only in popups"
-msgstr ""
+msgstr "Rādīt tikai uznirstošajos logos"
 
 #: configGeneral.qml:99
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Show timer toggle"
+#, kde-format
 msgctxt "@label:listbox completes e.g. … Never show"
 msgid "Timer toggle:"
-msgstr "Rādīt taimera slēdzi"
+msgstr "Taimera pārslēgs:"
 
 #: configGeneral.qml:104
 #, kde-format
 msgctxt "item:inlistbox completes Timer toggle…"
 msgid "Show on small widgets"
-msgstr ""
+msgstr "Rādīt uz maziem logrīkiem"
 
 #: configGeneral.qml:105
 #, kde-format
 msgctxt "item:inlistbox completes Timer toggle…"
 msgid "Never show"
-msgstr ""
+msgstr "Nekad nerādīt"
 
 #: configGeneral.qml:114
-#, fuzzy, kde-format
-#| msgctxt "@placeholder"
-#| msgid "Timer finished"
+#, kde-format
 msgctxt "@title:label FormGroup title"
 msgid "When timer finished"
-msgstr "Taimera laiks ir iztecējis"
+msgstr "Kad taimera laiks ir iztecējis"
 
 #: configGeneral.qml:116
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Show notification:"
+#, kde-format
 msgctxt ""
 "@option:check prefix for checkbox with text field for notification text"
 msgid "Show notification:"
 msgstr "Rādīt paziņojumu:"
 
 #: configGeneral.qml:131
-#, fuzzy, kde-format
-#| msgctxt "@placeholder"
-#| msgid "Timer finished"
+#, kde-format
 msgctxt ""
 "@info:placeholder default notification text if no custom notification set, "
 "keep in sync with the one in main.qml"
@@ -196,20 +180,16 @@ msgstr "Taimera laiks ir iztecējis"
 #, kde-format
 msgctxt "@action:button opens system settings on timer notification page"
 msgid "Open notification settings"
-msgstr ""
+msgstr "Atvērt paziņojumu iestatījumus"
 
 #: configGeneral.qml:144
-#, fuzzy, kde-format
-#| msgctxt "@option:check"
-#| msgid "Run command:"
+#, kde-format
 msgctxt "@option:check prefix for checkbox with text field for command"
 msgid "Run command:"
 msgstr "Darbināt komandu:"
 
 #: configGeneral.qml:162
-#, fuzzy, kde-format
-#| msgctxt "@placeholder"
-#| msgid "kdialog --msgbox 'Timer finished'"
+#, kde-format
 msgctxt "@info:placeholder, only translate the message in single quotes"
 msgid "kdialog --msgbox 'Timer finished'"
 msgstr "kdialog --msgbox 'Taimera laiks ir iztecējis'"
@@ -221,54 +201,47 @@ msgid "Add"
 msgstr "Pievienot"
 
 #: configTimes.qml:85
-#, fuzzy, kde-format
-#| msgid ""
-#| "If you add predefined timers here, they will appear in plasmoid context "
-#| "menu."
+#, kde-format
 msgctxt "@info:usagetip PlaceHolderMessage empty ListView"
 msgid ""
 "If you add predefined timers here, they will appear in the widget’s context "
 "menu."
-msgstr "Ja saglabāsiet taimerus, tie parādīsies plazmoīda konteksta izvēlnē."
+msgstr ""
+"Ja šeit pievienosiet iepriekš definētus taimerus, tie parādīsies logrīka "
+"konteksta izvēlnē."
 
 #: configTimes.qml:191
-#, fuzzy, kde-format
-#| msgid "Apply"
+#, kde-format
 msgctxt "@action:button accepts change timer"
 msgid "Apply"
-msgstr "Pielietot"
+msgstr "Lietot"
 
 #: configTimes.qml:210
-#, fuzzy, kde-format
-#| msgid "Cancel"
+#, kde-format
 msgctxt "@action:button aborts editing timer"
 msgid "Cancel"
 msgstr "Atcelt"
 
 #: configTimes.qml:229
-#, fuzzy, kde-format
-#| msgid "Edit"
+#, kde-format
 msgctxt "@action:button enter tmer edit mode"
 msgid "Edit"
 msgstr "Rediģēt"
 
 #: configTimes.qml:251
-#, fuzzy, kde-format
-#| msgid "Delete"
+#, kde-format
 msgctxt "@action:button delete timer"
 msgid "Delete"
 msgstr "Dzēst"
 
 #: main.qml:39
-#, fuzzy, kde-format
-#| msgid "%1 is running"
+#, kde-format
 msgctxt "@info:tooltip for widget, %1 is timer name"
 msgid "%1 is running"
 msgstr "%1 ir palaists"
 
 #: main.qml:41
-#, fuzzy, kde-format
-#| msgid "%1 not running"
+#, kde-format
 msgctxt "@info:tooltip for widget, %1 is timer name"
 msgid "%1 not running"
 msgstr "%1 nav palaists"
@@ -279,19 +252,16 @@ msgctxt ""
 "@info:tooltip for widget, %1 is remaining time, %2 is total duration, both "
 "in hh:mm:ss"
 msgid "%1 of %2 left"
-msgstr ""
+msgstr "Atlicis %1 no %2"
 
 #: main.qml:46
-#, fuzzy, kde-format
-#| msgid ""
-#| "Use mouse wheel to change digits or choose from predefined timers in the "
-#| "context menu"
+#, kde-format
 msgctxt "@info:tooltip for widget, subtitle, timer not running"
 msgid ""
 "Use mouse wheel to change digits or choose from predefined timers in the "
 "context menu"
 msgstr ""
-"Izmantojiet peles rullīti, lai mainītu ciparus vai atlasītu star "
+"Izmantojiet peles ritenīti, lai mainītu ciparus, vai izvēlieties kādu no "
 "saglabātajiem taimeriem konteksta izvēlnē"
 
 #: main.qml:60
@@ -300,29 +270,25 @@ msgctxt ""
 "@info:accessibility, %1 is remaining time, %2 is total duration, both as "
 "localized durations"
 msgid "%1 left of %2"
-msgstr ""
+msgstr "Atlicis %1 no %2"
 
 #: main.qml:86
-#, fuzzy, kde-format
-#| msgid "Timer"
+#, kde-format
 msgctxt "@title:window notification title with no custom timer name set"
 msgid "Timer"
 msgstr "Taimeris"
 
 #: main.qml:87
-#, fuzzy, kde-format
-#| msgid "Timer finished"
+#, kde-format
 msgctxt "@info:progress notification body when no custom message set"
 msgid "Timer finished"
-msgstr "Taimera laiks ir beidzies"
+msgstr "Taimera laiks ir iztecējis"
 
 #: main.qml:117
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "&Start"
+#, kde-format
 msgctxt "@action %1 is the duration that will be started, e.g. 00:05:00"
 msgid "&Start (%1)"
-msgstr "&Sākt"
+msgstr "&Sākt (%1)"
 
 #: main.qml:118
 #, kde-format
@@ -334,13 +300,13 @@ msgstr "&Sākt"
 #, kde-format
 msgctxt "@action"
 msgid "S&top"
-msgstr "&Beigt"
+msgstr "Ap&turēt"
 
 #: main.qml:130
 #, kde-format
 msgctxt "@action"
 msgid "&Reset"
-msgstr "&Sākt no sākuma"
+msgstr "&Atiestatīt"
 
 #~ msgctxt "@title:label"
 #~ msgid "Display:"
@@ -355,8 +321,6 @@ msgstr "&Sākt no sākuma"
 #~ msgstr "Iztekot laikam:"
 
 #, fuzzy
-#~| msgid "Remaining time left: %1 second"
-#~| msgid_plural "Remaining time left: %1 seconds"
 #~ msgctxt ""
 #~ "@info:tooltip for widget, subtitle, %1 is remaining time in seconds for "
 #~ "running timer"
@@ -367,7 +331,6 @@ msgstr "&Sākt no sākuma"
 #~ msgstr[2] "Atlikušais laiks: %1 sekunžu"
 
 #, fuzzy
-#~| msgid "Scroll over digits to change time"
 #~ msgctxt "@info:usagetip"
 #~ msgid "Scroll over digits to change time"
 #~ msgstr "Ritināt pāri cipariem, lai mainītu laiku"
@@ -396,7 +359,6 @@ msgstr "&Sākt no sākuma"
 #~ msgstr "Paziņojumi:"
 
 #, fuzzy
-#~| msgid "Command:"
 #~ msgctxt "@label:textbox"
 #~ msgid "Command:"
 #~ msgstr "Komanda:"

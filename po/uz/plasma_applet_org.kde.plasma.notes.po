@@ -220,13 +220,13 @@ msgstr "Hammasini tanlaş"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Bold"
-msgstr "Qalin (Bold)"
+msgstr "Qalin"
 
 #: qml/main.qml:553
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Italic"
-msgstr "Kursiv (Italic)"
+msgstr "Kursiv"
 
 #: qml/main.qml:566
 #, kde-format
@@ -268,7 +268,7 @@ msgstr "Oq"
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Black"
-msgstr "Qora (Black)"
+msgstr "Qora"
 
 #: qml/main.qml:711
 #, kde-format

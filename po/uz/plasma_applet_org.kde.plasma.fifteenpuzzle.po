@@ -98,7 +98,7 @@ msgstr "Vaqt: %1"
 #, kde-format
 msgctxt "@action:button"
 msgid "Shuffle"
-msgstr "Tasodifiy"
+msgstr "Aralaştiriş"
 
 #: qml/FifteenPuzzle.qml:345
 #, kde-format

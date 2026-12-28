@@ -283,7 +283,7 @@ msgstr "Veb-saytga taşrif buyuriş"
 #, kde-format
 msgctxt "@action"
 msgid "Visit the Shop &Website"
-msgstr "Dökon va &veb-saytga taşrif buyuriş"
+msgstr "Dökon &veb-saytiga taşrif buyuriş"
 
 #: qml/main.qml:122
 #, kde-format
