@@ -20,40 +20,79 @@ PlasmoidItem {
         enabled: (root.fullRepresentationItem as FullRepresentation)?.stackDepth > 1
     }
 
+    WeatherPosition {
+        id: weatherPosition
+
+        active: root.autoPosition
+        spatialResolution: root.spatialResolution
+
+        onCoordinatesChanged: {
+            if (!root.autoPosition || !coordinates.isValid) {
+                return;
+            }
+
+            weatherControl.setUpdateInterval(root.updateInterval);
+            weatherControl.setWeatherCoordinates(root.autoPositionProvider, coordinates);
+        }
+    }
+
     WeatherControl {
         id: weatherControl
-        Component.onCompleted: weatherPlaceInfoChanged()
 
-        //If weather contains new placeInfo then save it
+        // If weather contains new placeInfo then save it.
+        // Do not overwrite the manual location while autoposition is enabled.
         onWeatherChanged: {
+            if (root.autoPosition) {
+                return;
+            }
+
             const station = weatherControl.weather?.station;
             if (!station?.newPlaceInfo) {
                 return;
             }
-            //Reset the old source property if present as it is not needed anymore
+
+            // Reset the old source property if present as it is not needed anymore.
             Plasmoid.configuration.source = "";
             Plasmoid.configuration.placeInfo = station.newPlaceInfo;
             Plasmoid.configuration.placeDisplayName = station.place;
         }
     }
 
-    onWeatherPlaceInfoChanged: {
-        if (weatherPlaceInfo.length > 0) {
-            weatherControl.setUpdateInterval(root.updateInterval);
-            weatherControl.setWeatherLocation(root.weatherProvider, root.weatherPlaceInfo);
-            //If the old source property present try to fetch weather for it
+    function configureWeather() {
+        if (autoPosition) {
+            weatherControl.setUpdateInterval(updateInterval);
+            weatherControl.setWeatherCoordinates(autoPositionProvider, weatherPosition.coordinates);
+        } else if (weatherPlaceInfo.length > 0) {
+            weatherControl.setUpdateInterval(updateInterval);
+            weatherControl.setWeatherLocation(weatherProvider, weatherPlaceInfo);
         } else if (Plasmoid.configuration.source.length > 0) {
+            // If the old source property is present, try to fetch weather for it.
             const sourceDetails = Plasmoid.configuration.source.split('|');
-            weatherControl.setUpdateInterval(root.updateInterval);
+            weatherControl.setUpdateInterval(updateInterval);
             Plasmoid.configuration.provider = sourceDetails[0];
             weatherControl.setWeatherLocation(sourceDetails[0], Plasmoid.configuration.source);
         }
     }
 
+    onUpdateIntervalChanged: weatherControl.setUpdateInterval(updateInterval)
+
+    Component.onCompleted: configureWeather()
+
+    onAutoPositionChanged: configureWeather()
+
+    onWeatherPlaceInfoChanged: configureWeather()
+
+    onWeatherProviderChanged: configureWeather()
+
+    onAutoPositionProviderChanged: configureWeather()
+
     Plasmoid.backgroundHints: PlasmaCore.Types.DefaultBackground | PlasmaCore.Types.ConfigurableBackground
 
     readonly property bool inPanel: [PlasmaCore.Types.TopEdge, PlasmaCore.Types.RightEdge, PlasmaCore.Types.BottomEdge, PlasmaCore.Types.LeftEdge,].includes(Plasmoid.location)
 
+    readonly property bool autoPosition: Plasmoid.configuration.autoPosition
+    readonly property string autoPositionProvider: Plasmoid.configuration.autoPositionProvider
+    readonly property int spatialResolution: Plasmoid.configuration.spatialResolution
     readonly property string weatherProvider: Plasmoid.configuration.provider
     readonly property string weatherPlaceInfo: Plasmoid.configuration.placeInfo
     readonly property int updateInterval: Plasmoid.configuration.updateInterval

@@ -136,6 +136,19 @@ PlasmaExtras.Representation {
         onLinkActivated: link => Qt.openUrlExternally(link)
     }
 
+    PlasmaExtras.PlaceholderMessage {
+        visible: !stack.visible && root.status === WeatherControl.InvalidCoordinates
+        anchors.centerIn: parent
+        anchors.margins: Kirigami.Units.largeSpacing * 4
+        width: Math.min(parent.width, Kirigami.Units.gridUnit * 20)
+
+        iconName: "mark-location-symbolic"
+        text: i18nc("@info:placeholder", "Unable to determine your location")
+        explanation: i18nc("@info:usagetip", "Automatic location detection could not determine your location. Check your location services or select a weather station manually in the widget settings.")
+
+        onLinkActivated: link => Qt.openUrlExternally(link)
+    }
+
     QQC2.BusyIndicator {
         id: busy
         anchors.centerIn: parent
