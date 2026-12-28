@@ -31,13 +31,14 @@ PlasmoidItem {
                 return;
             }
 
-            weatherControl.setUpdateInterval(root.updateInterval);
             weatherControl.setWeatherCoordinates(root.autoPositionProvider, coordinates);
         }
     }
 
     WeatherControl {
         id: weatherControl
+
+        updateInterval: root.updateInterval
 
         // If weather contains new placeInfo then save it.
         // Do not overwrite the manual location while autoposition is enabled.
@@ -60,21 +61,16 @@ PlasmoidItem {
 
     function configureWeather() {
         if (autoPosition) {
-            weatherControl.setUpdateInterval(updateInterval);
             weatherControl.setWeatherCoordinates(autoPositionProvider, weatherPosition.coordinates);
         } else if (weatherPlaceInfo.length > 0) {
-            weatherControl.setUpdateInterval(updateInterval);
             weatherControl.setWeatherLocation(weatherProvider, weatherPlaceInfo);
         } else if (Plasmoid.configuration.source.length > 0) {
             // If the old source property is present, try to fetch weather for it.
             const sourceDetails = Plasmoid.configuration.source.split('|');
-            weatherControl.setUpdateInterval(updateInterval);
             Plasmoid.configuration.provider = sourceDetails[0];
             weatherControl.setWeatherLocation(sourceDetails[0], Plasmoid.configuration.source);
         }
     }
-
-    onUpdateIntervalChanged: weatherControl.setUpdateInterval(updateInterval)
 
     Component.onCompleted: configureWeather()
 

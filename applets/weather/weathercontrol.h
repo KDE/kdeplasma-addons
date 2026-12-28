@@ -35,6 +35,7 @@ class WeatherControl : public QObject
     QML_ELEMENT
 
     Q_PROPERTY(Status status READ default WRITE default NOTIFY statusChanged BINDABLE bindableStatus)
+    Q_PROPERTY(int updateInterval READ default WRITE setUpdateInterval NOTIFY updateIntervalChanged BINDABLE bindableUpdateInterval)
 
     Q_PROPERTY(QVariant weather READ weather NOTIFY weatherChanged)
 
@@ -51,14 +52,6 @@ public:
     explicit WeatherControl(QObject *parent = nullptr);
 
     ~WeatherControl() override;
-
-    /*!
-     * Sets the interval at which weather data is updated.
-     *
-     * \a minutes The update interval in minutes. A value of zero disables
-     * periodic updates.
-     */
-    Q_INVOKABLE void setUpdateInterval(int minutes);
 
     /*!
      * Sets the provider and provider-specific place information used to
@@ -84,11 +77,6 @@ private:
     bool isDataOutdated() const;
 
     /*!
-     * Returns the bindable status property.
-     */
-    QBindable<Status> bindableStatus();
-
-    /*!
      * Returns the current weather data as a QVariant.
      */
     QVariant weather();
@@ -111,6 +99,17 @@ private:
      */
     void updateWeatherInfo();
 
+    /*!
+     * Sets the interval at which weather data is updated.
+     *
+     * \a minutes The update interval in minutes. A value of zero disables
+     * periodic updates.
+     */
+    void setUpdateInterval(int minutes);
+
+    QBindable<Status> bindableStatus();
+    QBindable<int> bindableUpdateInterval();
+
 Q_SIGNALS:
     /*!
      * Emitted when the weather property changes.
@@ -121,6 +120,11 @@ Q_SIGNALS:
      * Emitted when the status property changes.
      */
     void statusChanged();
+
+    /*!
+     * Emitted when the updateInterval property changes.
+     */
+    void updateIntervalChanged();
 
 private Q_SLOTS:
     void onWeatherDataUpdated();
@@ -136,4 +140,5 @@ private:
     std::unique_ptr<QDBusInterface> m_login1Interface;
 
     Q_OBJECT_BINDABLE_PROPERTY_WITH_ARGS(WeatherControl, Status, m_status, NeedsConfiguration, &WeatherControl::statusChanged);
+    Q_OBJECT_BINDABLE_PROPERTY_WITH_ARGS(WeatherControl, int, m_updateInterval, 0, &WeatherControl::updateIntervalChanged);
 };

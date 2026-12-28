@@ -76,6 +76,11 @@ QBindable<WeatherControl::Status> WeatherControl::bindableStatus()
     return &m_status;
 }
 
+QBindable<int> WeatherControl::bindableUpdateInterval()
+{
+    return &m_updateInterval;
+}
+
 void WeatherControl::onWeatherDataUpdated()
 {
     if (!m_weatherData || sender() != m_weatherData.get()) {
@@ -115,17 +120,20 @@ void WeatherControl::onSleepStateChanged(bool active)
 void WeatherControl::setUpdateInterval(int minutes)
 {
     // Stop periodic updates if the interval is zero.
-    if (minutes == 0) {
+    if (minutes <= 0) {
         if (m_updateTimer->isActive()) {
             qCDebug(WEATHER::CONTROLLER) << "WeatherControl: stop active timer";
             m_updateTimer->stop();
         }
+        m_updateInterval = 0;
         return;
     }
 
     qCDebug(WEATHER::CONTROLLER) << "WeatherControl: set new update interval";
     m_updateTimer->setInterval(std::chrono::minutes(minutes));
     m_updateTimer->start();
+
+    m_updateInterval = minutes;
 }
 
 void WeatherControl::clearWeatherData()
