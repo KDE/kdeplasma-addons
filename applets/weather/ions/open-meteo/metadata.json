@@ -65,5 +65,7 @@
         "Name[zh_CN]": "Open-Meteo",
         "Name[zh_TW]": "Open-Meteo"
     },
-    "Quality": 2
+    "Quality": 2,
+    "SupportsCoordinates": true,
+    "SpatialResolution": 1000
 }

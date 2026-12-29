@@ -29,6 +29,9 @@ using namespace Qt::StringLiterals;
 static const QString SEARCH_ENDPOINT = u"https://geocoding-api.open-meteo.com/v1/search"_s;
 static const QString WEATHER_ENDPOINT = u"https://api.open-meteo.com/v1/forecast"_s;
 static const QString CREDIT_URL = u"https://open-meteo.com"_s;
+static const QString GEONAMES_NEARBY_ENDPOINT = u"https://api.geonames.org/findNearbyJSON"_s;
+static const QString GEONAMES_USERNAME = QString(); // TODO: fill in GeoNames username
+
 static const QUrlQuery WEATHER_QUERY{
     {u"hourly"_s, u"weather_code,temperature_2m,precipitation_probability"_s},
     {u"daily"_s, u"weather_code,temperature_2m_max,temperature_2m_min,wind_direction_10m_dominant,precipitation_probability_mean"_s},
@@ -63,6 +66,27 @@ static const QStringList WIND_DIRECTION_STRS{
     u"NW"_s,
     u"NNW"_s,
 };
+
+// https://www.geonames.org/export/web-services.html
+static QUrl getGeoNamesNearbyUrl(const QGeoCoordinate &coordinates)
+{
+    QUrl url(GEONAMES_NEARBY_ENDPOINT);
+    QUrlQuery urlQuery{
+        {u"lat"_s, QString::number(coordinates.latitude(), 'g', 8)},
+        {u"lng"_s, QString::number(coordinates.longitude(), 'g', 8)},
+        {u"featureClass"_s, u"P"_s},
+        {u"radius"_s, u"25"_s},
+        {u"maxRows"_s, u"1"_s},
+        {u"username"_s, GEONAMES_USERNAME},
+    };
+    url.setQuery(urlQuery);
+    return url;
+}
+
+static QString formatCoordinateFallback(const QGeoCoordinate &coordinates)
+{
+    return u"%1, %2"_s.arg(coordinates.latitude(), 0, 'f', 3).arg(coordinates.longitude(), 0, 'f', 3);
+}
 
 // https://open-meteo.com/en/docs/geocoding-api
 static QUrl searchPlacesUrl(const QString &placeQuery)
@@ -349,13 +373,45 @@ void OpenMeteoIon::findLocations(std::shared_ptr<QPromise<std::shared_ptr<Locati
 
 void OpenMeteoIon::fetchWeatherByPlaceInfo(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QString &placeInfo)
 {
-    promise->start();
     const auto coords = placeInfo.split(u"||"_s);
     if (coords.size() != 3) {
+        promise->start();
         promise->finish();
         return;
     }
-    auto url = getWeatherUrl(coords[1], coords[2]);
+
+    bool latOk = false;
+    bool lonOk = false;
+    const double lat = coords[1].toDouble(&latOk);
+    const double lon = coords[2].toDouble(&lonOk);
+    if (!latOk || !lonOk) {
+        promise->start();
+        promise->finish();
+        return;
+    }
+
+    fetchWeatherInternal(promise, QGeoCoordinate(lat, lon), titleNameFromFormattedPlaceName(coords[0]));
+}
+
+void OpenMeteoIon::fetchWeatherByCoordinates(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise, const QGeoCoordinate &coordinates)
+{
+    fetchWeatherInternal(promise, coordinates, {});
+}
+
+void OpenMeteoIon::fetchWeatherInternal(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise,
+                                        const QGeoCoordinate &coordinates,
+                                        const QString &stationPlace)
+{
+    qDebug() << "COORDINATES: " << coordinates;
+    promise->start();
+    if (!coordinates.isValid()) {
+        promise->finish();
+        return;
+    }
+
+    const QString latStr = QString::number(coordinates.latitude(), 'g', 8);
+    const QString lonStr = QString::number(coordinates.longitude(), 'g', 8);
+    auto url = getWeatherUrl(latStr, lonStr);
     if (url.isEmpty()) {
         promise->finish();
         return;
@@ -366,7 +422,7 @@ void OpenMeteoIon::fetchWeatherByPlaceInfo(std::shared_ptr<QPromise<std::shared_
         job,
         &KJob::result,
         this,
-        [job, promise, coords, this]() {
+        [job, promise, coordinates, stationPlace, this]() {
             const auto locale = QLocale::system();
             auto res = validateJob(job);
             if (!res.has_value()) {
@@ -382,10 +438,6 @@ void OpenMeteoIon::fetchWeatherByPlaceInfo(std::shared_ptr<QPromise<std::shared_
             auto time = parseTimestamp(current[u"time"_s].toInteger(), timezone);
             const int curWeatherCode = current[u"weather_code"_s].toInt();
             const int currentIsDay = !!current[u"is_day"_s].toInt();
-            Station station;
-            station.setPlace(titleNameFromFormattedPlaceName(coords[0]));
-            station.setCoordinates(coords[1].toDouble(), coords[2].toDouble());
-            data->setStation(station);
             MetaData metaData;
             metaData.setTemperatureUnit(KUnitConversion::Celsius);
             metaData.setWindSpeedUnit(KUnitConversion::KilometerPerHour);
@@ -442,6 +494,53 @@ void OpenMeteoIon::fetchWeatherByPlaceInfo(std::shared_ptr<QPromise<std::shared_
             }
             data->setDayForecasts(dayForecasts);
 
+            resolveStationAndFinish(promise, data, coordinates, stationPlace);
+        },
+        Qt::SingleShotConnection);
+}
+
+void OpenMeteoIon::resolveStationAndFinish(std::shared_ptr<QPromise<std::shared_ptr<Weather>>> promise,
+                                           std::shared_ptr<Weather> data,
+                                           const QGeoCoordinate &coordinates,
+                                           const QString &stationPlace)
+{
+    Station station;
+    station.setCoordinates(coordinates.latitude(), coordinates.longitude());
+
+    if (!stationPlace.isEmpty()) {
+        station.setPlace(stationPlace);
+        data->setStation(station);
+        resolvePromise(*promise, data);
+        return;
+    }
+
+    const QString fallbackName = formatCoordinateFallback(coordinates);
+    if (GEONAMES_USERNAME.isEmpty()) {
+        station.setPlace(fallbackName);
+        data->setStation(station);
+        resolvePromise(*promise, data);
+        return;
+    }
+
+    auto *geoJob = KIO::storedGet(getGeoNamesNearbyUrl(coordinates), KIO::Reload, KIO::HideProgressInfo); //
+    qCDebug(IONENGINE_OPEN_METEO) << "reverse geocode station via GeoNames findNearbyJSON for" << coordinates;
+    connect(
+        geoJob,
+        &KJob::result,
+        this,
+        [geoJob, promise, data, coordinates, station, fallbackName]() mutable {
+            if (auto geoRes = validateJob(geoJob); geoRes.has_value()) {
+                const QJsonArray places = geoRes->value(u"geonames"_s).toArray();
+                if (!places.isEmpty()) {
+                    const QString name = places.first().toObject().value(u"name"_s).toString();
+                    if (!name.isEmpty()) {
+                        station.setPlace(name);
+                    } else {
+                        station.setPlace(fallbackName);
+                    }
+                    data->setStation(station);
+                }
+            }
             resolvePromise(*promise, data);
         },
         Qt::SingleShotConnection);
