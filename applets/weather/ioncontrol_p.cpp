@@ -34,6 +34,7 @@ IonControl::IonControl(const QString &name, const std::shared_ptr<Ion> &ion, con
     });
 
     connect(this, &IonControl::fetchLocationsRequest, ion.get(), &Ion::findLocations);
+    connect(this, &IonControl::fetchPositionRequest, ion.get(), &Ion::findPositionByCoordinates);
     connect(this, &IonControl::fetchWeatherByPlaceInfoRequest, ion.get(), &Ion::fetchWeatherByPlaceInfo);
     connect(this, &IonControl::fetchWeatherByCoordinatesRequest, ion.get(), &Ion::fetchWeatherByCoordinates);
     qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": Initialized";
@@ -45,6 +46,7 @@ IonControl::~IonControl()
 
     m_currentLocationUpdate.reset();
     m_currentWeatherUpdate.reset();
+    m_currentPositionUpdate.reset();
 
     if (m_locationsFutureWatcher) {
         m_locationsFutureWatcher->cancel();
@@ -54,6 +56,11 @@ IonControl::~IonControl()
     if (m_weatherFutureWatcher) {
         m_weatherFutureWatcher->cancel();
         m_weatherFutureWatcher.reset();
+    }
+
+    if (m_positionFutureWatcher) {
+        m_positionFutureWatcher->cancel();
+        m_positionFutureWatcher.reset();
     }
 
     if (m_fetchThread) {
@@ -226,9 +233,9 @@ void IonControl::onFetchWeatherEnded()
             qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": fetch weather ended";
             m_currentWeatherUpdate->setWeather(m_weatherFutureWatcher->result());
         } else {
+            qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": fetch weather error";
             auto errorWeather = std::make_shared<Weather>();
             errorWeather->setError();
-            qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": fetch weather error";
             m_currentWeatherUpdate->setWeather(errorWeather);
         }
     }
@@ -244,67 +251,170 @@ void IonControl::onFetchWeatherEnded()
 
 void IonControl::onFetchWeatherCancelled()
 {
-    qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": fetch weather cancelled";
+    if (m_currentWeatherUpdate) {
+        qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": fetch weather cancelled";
+    }
+}
+
+void IonControl::updatePosition(const std::shared_ptr<PositionData> &positionData)
+{
+    qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": get position request";
+
+    // Skip update and add position to the queue if the network is offline.
+    const auto instance = QNetworkInformation::instance();
+    if (instance && instance->reachability() != QNetworkInformation::Reachability::Online) {
+        qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": Network connection is unavailable. Skip update position";
+        auto errorPosition = std::make_shared<Position>();
+        errorPosition->setError();
+        positionData->setPosition(errorPosition);
+        m_positionQueue.enqueue(positionData);
+        return;
+    }
+
+    if (m_positionQueue.contains(positionData)) {
+        qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": positionData already in queue. Don't add another one";
+        return;
+    }
+
+    if (m_currentPositionUpdate == positionData) {
+        qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": positionData is already being updated. Don't add another one";
+        return;
+    }
+
+    // If busy then some other data is already updating. Just add positionData to the queue.
+    if (m_isBusy) {
+        qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": control is busy. Add positionData to queue";
+        m_positionQueue.enqueue(positionData);
+        return;
+    }
+
+    qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": start position update for " << positionData->coordinates();
+    m_isBusy = true;
+
+    m_currentPositionUpdate = positionData;
+
+    if (m_fetchThread && !m_fetchThread->isRunning()) {
+        qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": start fetch thread: " << m_fetchThread.get();
+        m_fetchThread->start();
+    }
+
+    if (!m_positionFutureWatcher) {
+        qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": create new position watcher";
+        m_positionFutureWatcher = std::make_shared<QFutureWatcher<std::shared_ptr<Position>>>();
+        connect(m_positionFutureWatcher.get(), &QFutureWatcher<std::shared_ptr<Position>>::finished, this, &IonControl::onFetchPositionEnded);
+        connect(m_positionFutureWatcher.get(), &QFutureWatcher<std::shared_ptr<Position>>::canceled, this, &IonControl::onFetchPositionCancelled);
+    }
+
+    const auto promise = std::make_shared<QPromise<std::shared_ptr<Position>>>();
+
+    m_positionFutureWatcher->setFuture(promise->future());
+
+    Q_EMIT fetchPositionRequest(promise, m_currentPositionUpdate->coordinates());
+}
+
+void IonControl::onFetchPositionEnded()
+{
+    if (m_currentPositionUpdate && m_currentPositionUpdate.use_count() > 1) {
+        if (m_positionFutureWatcher->future().resultCount()) {
+            qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": fetch position ended for coordinates:" << m_currentPositionUpdate->coordinates();
+            m_currentPositionUpdate->setPosition(m_positionFutureWatcher->result());
+        } else {
+            auto errorPosition = std::make_shared<Position>();
+            errorPosition->setError();
+            qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": fetch position error for coordinates:" << m_currentPositionUpdate->coordinates();
+            m_currentPositionUpdate->setPosition(errorPosition);
+        }
+    }
+
+    m_currentPositionUpdate = nullptr;
+
+    m_isBusy = false;
+
+    const auto instance = QNetworkInformation::instance();
+    if (instance && instance->reachability() == QNetworkInformation::Reachability::Online) {
+        checkQueues();
+    }
+}
+
+void IonControl::onFetchPositionCancelled()
+{
+    if (m_currentPositionUpdate) {
+        qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": fetch position cancelled for coordinates:" << m_currentPositionUpdate->coordinates();
+    }
 }
 
 void IonControl::checkQueues()
 {
-    // check location queue first because locations mostly used when configuring. We don't want the user wait until all weather will be updated
     while (!m_locationQueue.isEmpty()) {
-        const auto location = m_locationQueue.dequeue();
-        if (location.use_count() != 1) {
-            qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": location queue is not empty. Start update next locationData";
-            updateLocations(location);
+        const auto locationData = m_locationQueue.dequeue();
+
+        if (locationData.use_count() > 1) {
+            updateLocations(locationData);
             return;
         }
-        qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": locationData is not used anymore. Skipping";
     }
 
     m_locationsFutureWatcher.reset();
 
-    while (!m_weatherQueue.isEmpty()) {
-        const auto weather = m_weatherQueue.dequeue();
-        if (weather.use_count() != 1) {
-            qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": weather queue is not empty. Start update next weatherData";
-            updateWeather(weather);
+    while (!m_positionQueue.isEmpty()) {
+        const auto positionData = m_positionQueue.dequeue();
+
+        if (positionData.use_count() > 1) {
+            updatePosition(positionData);
             return;
         }
-        qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": weatherData is not anymore. Skipping";
+    }
+
+    m_positionFutureWatcher.reset();
+
+    while (!m_weatherQueue.isEmpty()) {
+        const auto weatherData = m_weatherQueue.dequeue();
+
+        if (weatherData.use_count() > 1) {
+            updateWeather(weatherData);
+            return;
+        }
     }
 
     m_weatherFutureWatcher.reset();
 
+    qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": all queues are empty. Stop fetch thread";
+
     if (m_fetchThread && m_fetchThread->isRunning()) {
-        qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": stop fetch thread: " << m_fetchThread.get();
         m_fetchThread->quit();
     }
 }
 
 void IonControl::onOnlineStateChanged(QNetworkInformation::Reachability reachability)
 {
-    // if network is became online start update by check queue. If offline then cancel update and save all not updated data
     if (reachability == QNetworkInformation::Reachability::Online) {
-        qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": Network is online. Starting updating weather";
+        qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": Network connection is available. Start reconnect timer";
         m_reconnectTimer->start();
-    } else {
-        qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": Network is offline. Stop updating weather";
-        m_reconnectTimer->stop();
-
-        if (m_fetchThread && m_fetchThread->isRunning()) {
-            qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": stop fetch thread: " << m_fetchThread.get();
-            m_fetchThread->quit();
-        }
-
-        if (m_currentLocationUpdate) {
-            qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": save location: " << m_currentLocationUpdate->searchString();
-            m_locationQueue.enqueue(m_currentLocationUpdate);
-        }
-        if (m_currentWeatherUpdate) {
-            qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": save weather";
-            m_weatherQueue.enqueue(m_currentWeatherUpdate);
-        }
-        m_currentWeatherUpdate.reset();
-        m_currentLocationUpdate.reset();
-        m_isBusy = false;
+        return;
     }
+
+    qCDebug(WEATHER::CONTROLLER) << "IonControl " << m_ionName << ": Network connection is unavailable. Stop fetch thread";
+
+    m_reconnectTimer->stop();
+
+    if (m_fetchThread && m_fetchThread->isRunning()) {
+        m_fetchThread->quit();
+    }
+
+    if (m_currentLocationUpdate) {
+        m_locationQueue.enqueue(m_currentLocationUpdate);
+        m_currentLocationUpdate.reset();
+    }
+
+    if (m_currentPositionUpdate) {
+        m_positionQueue.enqueue(m_currentPositionUpdate);
+        m_currentPositionUpdate.reset();
+    }
+
+    if (m_currentWeatherUpdate) {
+        m_weatherQueue.enqueue(m_currentWeatherUpdate);
+        m_currentWeatherUpdate.reset();
+    }
+
+    m_isBusy = false;
 }

@@ -7,6 +7,7 @@
 #pragma once
 
 #include "locationsdata.h"
+#include "positiondata.h"
 #include "weatherdata.h"
 
 #include <QGeoCoordinate>
@@ -29,6 +30,7 @@ class WeatherDataMonitor : public QObject
     Q_OBJECT
 
     using WeatherDataList = QList<std::pair<WeatherData::WeatherLocation, std::weak_ptr<WeatherData>>>;
+    using PositionDataList = QList<std::pair<QGeoCoordinate, std::weak_ptr<PositionData>>>;
 
 public:
     /*!
@@ -48,6 +50,15 @@ public:
      * \a providerName The name of the provider.
      */
     int spatialResolution(const QString &providerName) const;
+
+    /*!
+     * Returns the approximate spatial resolution of the provider's position data,
+     * in meters. Used to determine whether an existing position lookup can be
+     * reused for nearby coordinates.
+     *
+     * \a providerName The name of a provider.
+     */
+    int positionResolution(const QString &providerName) const;
 
     /*!
      * Returns whether the provider supports retrieving weather data using
@@ -95,7 +106,7 @@ public:
      *
      * \a providerName The name of the provider.
      * \a placeInfo The provider-specific \c QString used to retrieve weather data.
-     *              Can be obtained from \c LocationsData.
+     * Can be obtained from \c LocationsData.
      */
     std::shared_ptr<WeatherData> getWeatherData(const QString &providerName, const QString &placeInfo);
 
@@ -118,6 +129,26 @@ public:
      */
     void updateWeatherData(const std::shared_ptr<WeatherData> &weatherData);
 
+    /*!
+     * Return the \c std::shared_ptr to \c PositionData associated with the given
+     * provider and coordinates.
+     * If no provider with such a name exists, return a shared pointer containing
+     * \c nullptr.
+     *
+     * \a providerName The name of a provider.
+     * \a coordinates The geographic coordinates used by the provider to request
+     * position data.
+     */
+    std::shared_ptr<PositionData> getPositionData(const QString &providerName, const QGeoCoordinate &coordinates);
+
+    /*!
+     * Updates \c positionData with new position data.
+     *
+     * \a positionData The \c std::shared_ptr pointing to the \c PositionData
+     * instance to update.
+     */
+    void updatePositionData(const std::shared_ptr<PositionData> &positionData);
+
     ~WeatherDataMonitor() override;
 
 private:
@@ -133,7 +164,7 @@ private:
      */
     bool createIonControl(const QString &providerName);
 
-    /**
+    /*!
      * Returns the existing WeatherData for the given provider and location,
      * or creates a new one if none exists.
      */
@@ -150,6 +181,11 @@ public Q_SLOTS:
      */
     void onLocationDataRemoved(const QString &provider);
 
+    /*!
+     * Called whenever \c PositionData is destroyed to manage the usages of the plugin
+     */
+    void onPositionDataRemoved(const QString &provider, const QGeoCoordinate &coordinates);
+
 private:
     /*!
      * \class IonInfo
@@ -161,6 +197,7 @@ private:
         std::shared_ptr<IonControl> ionControl;
         int locationCount = 0;
         WeatherDataList weatherDataList;
+        PositionDataList positionDataList;
     };
 
     QHash<QString, IonInfo> m_ionControls;
