@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-10 00:59+0000\n"
+"POT-Creation-Date: 2026-12-30 01:13+0000\n"
 "PO-Revision-Date: 2024-04-22 15:58\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -18,61 +18,61 @@ msgstr ""
 "kde.potd.pot\n"
 "X-Crowdin-File-ID: 43667\n"
 
-#: package/contents/ui/config.qml:59
+#: package/contents/ui/config.qml:63
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Positioning:"
 msgstr "位置："
 
-#: package/contents/ui/config.qml:62
+#: package/contents/ui/config.qml:68
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Scaled and cropped"
 msgstr "缩放并裁剪"
 
-#: package/contents/ui/config.qml:66
+#: package/contents/ui/config.qml:72
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Scaled"
 msgstr "缩放"
 
-#: package/contents/ui/config.qml:70
+#: package/contents/ui/config.qml:76
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Scaled, keep proportions"
 msgstr "缩放，保持比例"
 
-#: package/contents/ui/config.qml:74
+#: package/contents/ui/config.qml:80
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Centered"
 msgstr "居中"
 
-#: package/contents/ui/config.qml:78
+#: package/contents/ui/config.qml:84
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Tiled"
 msgstr "平铺"
 
-#: package/contents/ui/config.qml:99
+#: package/contents/ui/config.qml:104
 #, kde-format
 msgctxt "@label:chooser"
 msgid "Background color:"
 msgstr "背景色："
 
-#: package/contents/ui/config.qml:100
+#: package/contents/ui/config.qml:107
 #, kde-format
 msgctxt "@title:window"
 msgid "Select Background Color"
 msgstr "选择背景色"
 
-#: package/contents/ui/config.qml:104
+#: package/contents/ui/config.qml:111
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Provider:"
 msgstr "提供："
 
-#: package/contents/ui/config.qml:123
+#: package/contents/ui/config.qml:130
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -82,41 +82,47 @@ msgstr ""
 "此壁纸提供者不会过滤敏感的或令人反感的图像。如果这些图像将在公共场所展示，请"
 "小心使用。"
 
-#: package/contents/ui/config.qml:132
+#: package/contents/ui/config.qml:140
 #, kde-format
 msgctxt "@option:check"
 msgid "Update when using metered network connection"
 msgstr "使用按流量计费网络连接时更新"
 
-#: package/contents/ui/config.qml:147
+#: package/contents/ui/config.qml:150
+#, kde-format
+msgctxt "@title:group preview group"
+msgid "Preview"
+msgstr ""
+
+#: package/contents/ui/config.qml:153
 #, kde-format
 msgctxt "@label"
 msgid "Today's picture:"
 msgstr "今日图片："
 
-#: package/contents/ui/config.qml:166
-#, kde-format
-msgctxt "@label"
-msgid "Title:"
-msgstr "标题："
-
-#: package/contents/ui/config.qml:181
-#, kde-format
-msgctxt "@label"
-msgid "Author:"
-msgstr "作者："
-
-#: package/contents/ui/config.qml:200
+#: package/contents/ui/config.qml:179
 #, kde-format
 msgctxt "@action:button"
 msgid "Open Containing Folder"
 msgstr "打开所在文件夹"
 
-#: package/contents/ui/config.qml:204
+#: package/contents/ui/config.qml:183
 #, kde-format
 msgctxt "@info:whatsthis for a button"
 msgid "Open the destination folder where the wallpaper image was saved."
 msgstr "打开壁纸图像所在的目标文件夹。"
+
+#: package/contents/ui/config.qml:214
+#, kde-format
+msgctxt "@label"
+msgid "Title:"
+msgstr "标题："
+
+#: package/contents/ui/config.qml:227
+#, kde-format
+msgctxt "@label"
+msgid "Author:"
+msgstr "作者："
 
 #: package/contents/ui/main.qml:23
 #, kde-format

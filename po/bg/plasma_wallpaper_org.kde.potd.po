@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeplasma-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-10 00:59+0000\n"
+"POT-Creation-Date: 2026-12-30 01:13+0000\n"
 "PO-Revision-Date: 2026-05-28 13:28+0200\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
@@ -17,61 +17,61 @@ msgstr ""
 "X-Generator: Lokalize 26.04.1\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
-#: package/contents/ui/config.qml:59
+#: package/contents/ui/config.qml:63
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Positioning:"
 msgstr "Позициониране:"
 
-#: package/contents/ui/config.qml:62
+#: package/contents/ui/config.qml:68
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Scaled and cropped"
 msgstr "Мащабирано и изрязано"
 
-#: package/contents/ui/config.qml:66
+#: package/contents/ui/config.qml:72
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Scaled"
 msgstr "Мащабиран"
 
-#: package/contents/ui/config.qml:70
+#: package/contents/ui/config.qml:76
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Scaled, keep proportions"
 msgstr "Мащабирано, запазени пропорции"
 
-#: package/contents/ui/config.qml:74
+#: package/contents/ui/config.qml:80
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Centered"
 msgstr "Центрирано"
 
-#: package/contents/ui/config.qml:78
+#: package/contents/ui/config.qml:84
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Tiled"
 msgstr "Плочки"
 
-#: package/contents/ui/config.qml:99
+#: package/contents/ui/config.qml:104
 #, kde-format
 msgctxt "@label:chooser"
 msgid "Background color:"
 msgstr "Цвят на фона:"
 
-#: package/contents/ui/config.qml:100
+#: package/contents/ui/config.qml:107
 #, kde-format
 msgctxt "@title:window"
 msgid "Select Background Color"
 msgstr "Избиране на цвят на фона"
 
-#: package/contents/ui/config.qml:104
+#: package/contents/ui/config.qml:111
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Provider:"
 msgstr "Доставчик:"
 
-#: package/contents/ui/config.qml:123
+#: package/contents/ui/config.qml:130
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -82,43 +82,49 @@ msgstr ""
 "чувствителни или неприемливи. Бъдете внимателни, ако тези изображения ще "
 "бъдат показвани публично."
 
-#: package/contents/ui/config.qml:132
+#: package/contents/ui/config.qml:140
 #, kde-format
 msgctxt "@option:check"
 msgid "Update when using metered network connection"
 msgstr "Актуализиране при използване на измервана мрежова връзка"
 
-#: package/contents/ui/config.qml:147
+#: package/contents/ui/config.qml:150
+#, kde-format
+msgctxt "@title:group preview group"
+msgid "Preview"
+msgstr ""
+
+#: package/contents/ui/config.qml:153
 #, kde-format
 msgctxt "@label"
 msgid "Today's picture:"
 msgstr "Снимка на деня"
 
-#: package/contents/ui/config.qml:166
-#, kde-format
-msgctxt "@label"
-msgid "Title:"
-msgstr "Заглавие:"
-
-#: package/contents/ui/config.qml:181
-#, kde-format
-msgctxt "@label"
-msgid "Author:"
-msgstr "Автор:"
-
-#: package/contents/ui/config.qml:200
+#: package/contents/ui/config.qml:179
 #, kde-format
 msgctxt "@action:button"
 msgid "Open Containing Folder"
 msgstr "Отваряне на съдържащата папка"
 
-#: package/contents/ui/config.qml:204
+#: package/contents/ui/config.qml:183
 #, kde-format
 msgctxt "@info:whatsthis for a button"
 msgid "Open the destination folder where the wallpaper image was saved."
 msgstr ""
 "Отворете папката за местоназначение, в която е записано изображението на "
 "тапета."
+
+#: package/contents/ui/config.qml:214
+#, kde-format
+msgctxt "@label"
+msgid "Title:"
+msgstr "Заглавие:"
+
+#: package/contents/ui/config.qml:227
+#, kde-format
+msgctxt "@label"
+msgid "Author:"
+msgstr "Автор:"
 
 #: package/contents/ui/main.qml:23
 #, kde-format

@@ -21,7 +21,7 @@ msgstr ""
 #, kde-format
 msgctxt "Trigger word before word to define"
 msgid "define"
-msgstr "taʼrif (define)"
+msgstr "taʼrif"
 
 #: dictionaryrunner.cpp:41
 #, kde-format

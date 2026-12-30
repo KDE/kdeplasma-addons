@@ -289,7 +289,7 @@ msgstr "Dökon &veb-saytiga taşrif buyuriş"
 #, kde-format
 msgctxt "@action"
 msgid "&Save Comic As…"
-msgstr "&Komiksni saqlaş…"
+msgstr "&Komiksni boşqaça saqlaş…"
 
 #: qml/main.qml:131
 #, kde-format

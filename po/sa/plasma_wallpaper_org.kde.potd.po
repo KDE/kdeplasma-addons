@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeplasma-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-10 00:59+0000\n"
+"POT-Creation-Date: 2026-12-30 01:13+0000\n"
 "PO-Revision-Date: 2024-12-20 21:52+0530\n"
 "Last-Translator: kali <skkalwar999@gmail.com>\n"
 "Language-Team: Sanskrit <kde-i18n-doc@kde.org>\n"
@@ -19,61 +19,61 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n>2);\n"
 "X-Generator: Lokalize 24.08.2\n"
 
-#: package/contents/ui/config.qml:59
+#: package/contents/ui/config.qml:63
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Positioning:"
 msgstr "स्थितिः :"
 
-#: package/contents/ui/config.qml:62
+#: package/contents/ui/config.qml:68
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Scaled and cropped"
 msgstr "स्केल कृत्वा क्रॉप् कृतम्"
 
-#: package/contents/ui/config.qml:66
+#: package/contents/ui/config.qml:72
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Scaled"
 msgstr "स्केल कृतम्"
 
-#: package/contents/ui/config.qml:70
+#: package/contents/ui/config.qml:76
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Scaled, keep proportions"
 msgstr "स्केल कृत्वा, अनुपातं रक्षन्तु"
 
-#: package/contents/ui/config.qml:74
+#: package/contents/ui/config.qml:80
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Centered"
 msgstr "केन्द्रित"
 
-#: package/contents/ui/config.qml:78
+#: package/contents/ui/config.qml:84
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Tiled"
 msgstr "टाइल्युक्तम्"
 
-#: package/contents/ui/config.qml:99
+#: package/contents/ui/config.qml:104
 #, kde-format
 msgctxt "@label:chooser"
 msgid "Background color:"
 msgstr "पृष्ठभूमिवर्णः :"
 
-#: package/contents/ui/config.qml:100
+#: package/contents/ui/config.qml:107
 #, kde-format
 msgctxt "@title:window"
 msgid "Select Background Color"
 msgstr "Background Color इति चिनोतु"
 
-#: package/contents/ui/config.qml:104
+#: package/contents/ui/config.qml:111
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Provider:"
 msgstr "प्रदाता :"
 
-#: package/contents/ui/config.qml:123
+#: package/contents/ui/config.qml:130
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -83,41 +83,47 @@ msgstr ""
 "अयं वॉलपेपरप्रदाता संवेदनशीलाः आक्षेपार्हाः वा चित्राणि न छानति । यदि एतानि चित्राणि "
 "सार्वजनिकरूपेण प्रदर्शितानि भविष्यन्ति तर्हि सावधानतां कुर्वन्तु।"
 
-#: package/contents/ui/config.qml:132
+#: package/contents/ui/config.qml:140
 #, kde-format
 msgctxt "@option:check"
 msgid "Update when using metered network connection"
 msgstr "मीटर् कृते संजालसंयोजनस्य उपयोगं कुर्वन् अद्यतनं कुर्वन्तु"
 
-#: package/contents/ui/config.qml:147
+#: package/contents/ui/config.qml:150
+#, kde-format
+msgctxt "@title:group preview group"
+msgid "Preview"
+msgstr ""
+
+#: package/contents/ui/config.qml:153
 #, kde-format
 msgctxt "@label"
 msgid "Today's picture:"
 msgstr "अद्यतनं चित्रम् :"
 
-#: package/contents/ui/config.qml:166
-#, kde-format
-msgctxt "@label"
-msgid "Title:"
-msgstr "शीर्षक:"
-
-#: package/contents/ui/config.qml:181
-#, kde-format
-msgctxt "@label"
-msgid "Author:"
-msgstr "लेखकः:"
-
-#: package/contents/ui/config.qml:200
+#: package/contents/ui/config.qml:179
 #, kde-format
 msgctxt "@action:button"
 msgid "Open Containing Folder"
 msgstr "Containing Folder उद्घाटयन्तु"
 
-#: package/contents/ui/config.qml:204
+#: package/contents/ui/config.qml:183
 #, kde-format
 msgctxt "@info:whatsthis for a button"
 msgid "Open the destination folder where the wallpaper image was saved."
 msgstr "गन्तव्यपुटं उद्घाटयन्तु यत्र वॉलपेपरप्रतिबिम्बं रक्षितम् आसीत् ।"
+
+#: package/contents/ui/config.qml:214
+#, kde-format
+msgctxt "@label"
+msgid "Title:"
+msgstr "शीर्षक:"
+
+#: package/contents/ui/config.qml:227
+#, kde-format
+msgctxt "@label"
+msgid "Author:"
+msgstr "लेखकः:"
 
 #: package/contents/ui/main.qml:23
 #, kde-format

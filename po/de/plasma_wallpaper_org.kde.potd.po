@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_wallpaper_org.kde.potd\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-10 00:59+0000\n"
+"POT-Creation-Date: 2026-12-30 01:13+0000\n"
 "PO-Revision-Date: 2026-04-23 20:15+0200\n"
 "Last-Translator: Philipp Kiemle <l10n.daphipz@fastmail.de>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
@@ -20,61 +20,61 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Lokalize 25.12.3\n"
 
-#: package/contents/ui/config.qml:59
+#: package/contents/ui/config.qml:63
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Positioning:"
 msgstr "Positionierung:"
 
-#: package/contents/ui/config.qml:62
+#: package/contents/ui/config.qml:68
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Scaled and cropped"
 msgstr "Skaliert und beschnitten"
 
-#: package/contents/ui/config.qml:66
+#: package/contents/ui/config.qml:72
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Scaled"
 msgstr "Skaliert"
 
-#: package/contents/ui/config.qml:70
+#: package/contents/ui/config.qml:76
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Scaled, keep proportions"
 msgstr "Skaliert, Proportionen beibehalten"
 
-#: package/contents/ui/config.qml:74
+#: package/contents/ui/config.qml:80
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Centered"
 msgstr "Zentriert"
 
-#: package/contents/ui/config.qml:78
+#: package/contents/ui/config.qml:84
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Tiled"
 msgstr "Gekachelt"
 
-#: package/contents/ui/config.qml:99
+#: package/contents/ui/config.qml:104
 #, kde-format
 msgctxt "@label:chooser"
 msgid "Background color:"
 msgstr "Hintergrundfarbe:"
 
-#: package/contents/ui/config.qml:100
+#: package/contents/ui/config.qml:107
 #, kde-format
 msgctxt "@title:window"
 msgid "Select Background Color"
 msgstr "Hintergrundfarbe auswählen"
 
-#: package/contents/ui/config.qml:104
+#: package/contents/ui/config.qml:111
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Provider:"
 msgstr "Anbieter:"
 
-#: package/contents/ui/config.qml:123
+#: package/contents/ui/config.qml:130
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -85,41 +85,47 @@ msgstr ""
 "empfunden werden könnten, nicht heraus. Seien Sie entsprechend vorsichtig, "
 "wenn diese Bilder in der Öffentlichkeit gezeigt werden."
 
-#: package/contents/ui/config.qml:132
+#: package/contents/ui/config.qml:140
 #, kde-format
 msgctxt "@option:check"
 msgid "Update when using metered network connection"
 msgstr "Bei Verwendung einer gebührenpflichtigen Verbindung aktualisieren"
 
-#: package/contents/ui/config.qml:147
+#: package/contents/ui/config.qml:150
+#, kde-format
+msgctxt "@title:group preview group"
+msgid "Preview"
+msgstr ""
+
+#: package/contents/ui/config.qml:153
 #, kde-format
 msgctxt "@label"
 msgid "Today's picture:"
 msgstr "Heutiges Bild:"
 
-#: package/contents/ui/config.qml:166
-#, kde-format
-msgctxt "@label"
-msgid "Title:"
-msgstr "Titel:"
-
-#: package/contents/ui/config.qml:181
-#, kde-format
-msgctxt "@label"
-msgid "Author:"
-msgstr "Autor:"
-
-#: package/contents/ui/config.qml:200
+#: package/contents/ui/config.qml:179
 #, kde-format
 msgctxt "@action:button"
 msgid "Open Containing Folder"
 msgstr "Ordner mit diesem Inhalt öffnen"
 
-#: package/contents/ui/config.qml:204
+#: package/contents/ui/config.qml:183
 #, kde-format
 msgctxt "@info:whatsthis for a button"
 msgid "Open the destination folder where the wallpaper image was saved."
 msgstr "Den Zielordner öffnen, in dem das Hintergrundbild gespeichert wurde."
+
+#: package/contents/ui/config.qml:214
+#, kde-format
+msgctxt "@label"
+msgid "Title:"
+msgstr "Titel:"
+
+#: package/contents/ui/config.qml:227
+#, kde-format
+msgctxt "@label"
+msgid "Author:"
+msgstr "Autor:"
 
 #: package/contents/ui/main.qml:23
 #, kde-format

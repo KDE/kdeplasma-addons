@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_weather\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-19 01:02+0000\n"
+"POT-Creation-Date: 2026-12-30 01:13+0000\n"
 "PO-Revision-Date: 2024-01-28 18:58-0600\n"
 "Last-Translator: A S Alam <aalam@punlinux.org>\n"
 "Language-Team: Punjabi <kde-i18n-doc@kde.org>\n"
@@ -586,74 +586,74 @@ msgctxt "@label:listbox"
 msgid "Precipitation:"
 msgstr "ਟਿਕਾਣਾ:"
 
-#: qml/config/ConfigWeatherStation.qml:67
+#: qml/config/ConfigWeatherStation.qml:68
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Update every:"
 msgstr "ਅੱਪਡੇਟ ਕਰੋ ਹਰ:"
 
-#: qml/config/ConfigWeatherStation.qml:73
+#: qml/config/ConfigWeatherStation.qml:74
 #, kde-format
 msgid "%1 minute"
 msgid_plural "%1 minutes"
 msgstr[0] "%1 ਮਿੰਟ"
 msgstr[1] "%1 ਮਿੰਟ"
 
-#: qml/config/ConfigWeatherStation.qml:86
+#: qml/config/ConfigWeatherStation.qml:87
 #, kde-format
 msgctxt "@label"
 msgid "Location:"
 msgstr "ਟਿਕਾਣਾ:"
 
-#: qml/config/ConfigWeatherStation.qml:99
+#: qml/config/ConfigWeatherStation.qml:100
 #, kde-format
 msgctxt "No location is currently selected"
 msgid "None selected"
 msgstr "ਕੋਈ ਨਹੀਂ ਚੁਣੇ"
 
-#: qml/config/ConfigWeatherStation.qml:106
+#: qml/config/ConfigWeatherStation.qml:107
 #, kde-format
 msgctxt "@label"
 msgid "Provider:"
 msgstr "ਪੂਰਕ:"
 
-#: qml/config/ConfigWeatherStation.qml:147
+#: qml/config/ConfigWeatherStation.qml:148
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Enter new location"
 msgstr "ਨਵਾਂ ਟਿਕਾਣਾ ਦਿਓ"
 
-#: qml/config/ConfigWeatherStation.qml:147
+#: qml/config/ConfigWeatherStation.qml:148
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Enter location"
 msgstr "ਟਿਕਾਣਾ ਦਿਓ"
 
-#: qml/config/ConfigWeatherStation.qml:225
+#: qml/config/ConfigWeatherStation.qml:226
 #, kde-format
 msgctxt "A weather station location and the weather service it comes from"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
-#: qml/config/ConfigWeatherStation.qml:256
+#: qml/config/ConfigWeatherStation.qml:257
 #, kde-format
 msgctxt "@info"
 msgid "No weather stations found for '%1'"
 msgstr "'%1' ਲਈ ਕੋਈ ਮੌਸਮੀ ਸਟੇਸ਼ਨ ਨਹੀਂ ਲੱਭਿਆ"
 
-#: qml/config/ConfigWeatherStation.qml:258
+#: qml/config/ConfigWeatherStation.qml:259
 #, kde-format
 msgctxt "@info"
 msgid "Search for a weather station to change your location"
 msgstr "ਆਪਣੇ ਟਿਕਾਣੇ ਨੂੰ ਬਦਲਣ ਲਈ ਮੌਸਮੀ ਸਟੇਸ਼ਨ ਲਈ ਖੋਜ ਕਰੋ"
 
-#: qml/config/ConfigWeatherStation.qml:260
+#: qml/config/ConfigWeatherStation.qml:261
 #, kde-format
 msgctxt "@info"
 msgid "Search for a weather station to set your location"
 msgstr "ਆਪਣੇ ਟਿਕਾਣਾ ਸੈੱਟ ਕਰਨ ਲਈ ਮੌਸਮੀ ਸਟੇਸ਼ਨ ਲਈ ਖੋਜ ਕਰੋ"
 
-#: qml/config/ConfigWeatherStation.qml:263
+#: qml/config/ConfigWeatherStation.qml:264
 #, kde-format
 msgctxt "@info:usagetip"
 msgid ""

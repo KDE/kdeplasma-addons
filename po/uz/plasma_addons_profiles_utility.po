@@ -19,7 +19,7 @@ msgstr ""
 #: profilesmodel.cpp:59
 #, kde-format
 msgid "Start Kate (no arguments)"
-msgstr "Kate-ni boşlaş (argumentsiz)"
+msgstr "Kateni boşlaş (argumentsiz)"
 
 #: profilesmodel.cpp:60
 #, kde-format

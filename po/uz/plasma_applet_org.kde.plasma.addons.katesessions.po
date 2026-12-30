@@ -26,7 +26,7 @@ msgstr "Seans nomi"
 #, kde-format
 msgctxt "@action:button tooltip/accessible for icon only button"
 msgid "Create new session and start Kate"
-msgstr "Yangi seans yaratiş va Kateʼni işga tuşiriş"
+msgstr "Yangi seans yaratiş va Kateni işga tuşiriş"
 
 #: qml/KateSessionsItemDelegate.qml:84
 #, kde-format

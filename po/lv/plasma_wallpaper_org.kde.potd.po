@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeplasma-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-10 00:59+0000\n"
+"POT-Creation-Date: 2026-12-30 01:13+0000\n"
 "PO-Revision-Date: 2026-12-27 16:52+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
@@ -19,61 +19,61 @@ msgstr ""
 "2);\n"
 "X-Generator: Poedit 3.10\n"
 
-#: package/contents/ui/config.qml:59
+#: package/contents/ui/config.qml:63
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Positioning:"
 msgstr "Novietojums:"
 
-#: package/contents/ui/config.qml:62
+#: package/contents/ui/config.qml:68
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Scaled and cropped"
 msgstr "Mērogota un apgriezta"
 
-#: package/contents/ui/config.qml:66
+#: package/contents/ui/config.qml:72
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Scaled"
 msgstr "Mērogota"
 
-#: package/contents/ui/config.qml:70
+#: package/contents/ui/config.qml:76
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Scaled, keep proportions"
 msgstr "Mērogota, paturēt proporcijas"
 
-#: package/contents/ui/config.qml:74
+#: package/contents/ui/config.qml:80
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Centered"
 msgstr "Centrēta"
 
-#: package/contents/ui/config.qml:78
+#: package/contents/ui/config.qml:84
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Tiled"
 msgstr "Mozaīkā"
 
-#: package/contents/ui/config.qml:99
+#: package/contents/ui/config.qml:104
 #, kde-format
 msgctxt "@label:chooser"
 msgid "Background color:"
 msgstr "Fona krāsa:"
 
-#: package/contents/ui/config.qml:100
+#: package/contents/ui/config.qml:107
 #, kde-format
 msgctxt "@title:window"
 msgid "Select Background Color"
 msgstr "Atlasiet fona krāsu"
 
-#: package/contents/ui/config.qml:104
+#: package/contents/ui/config.qml:111
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Provider:"
 msgstr "Sniedzējs:"
 
-#: package/contents/ui/config.qml:123
+#: package/contents/ui/config.qml:130
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -83,41 +83,47 @@ msgstr ""
 "Šis fona attēlu sniedzējs nefiltrē attēlus, kas var būt sensitīvi vai "
 "nepatīkami. Izmantojiet piesardzīgi, ja šos attēlus grasāties rādīt publiski."
 
-#: package/contents/ui/config.qml:132
+#: package/contents/ui/config.qml:140
 #, kde-format
 msgctxt "@option:check"
 msgid "Update when using metered network connection"
 msgstr "Lejupielādēt arī tad, ja izmantojat mērītu tīkla savienojumu"
 
-#: package/contents/ui/config.qml:147
+#: package/contents/ui/config.qml:150
+#, kde-format
+msgctxt "@title:group preview group"
+msgid "Preview"
+msgstr ""
+
+#: package/contents/ui/config.qml:153
 #, kde-format
 msgctxt "@label"
 msgid "Today's picture:"
 msgstr "Šodienas attēls:"
 
-#: package/contents/ui/config.qml:166
-#, kde-format
-msgctxt "@label"
-msgid "Title:"
-msgstr "Nosaukums:"
-
-#: package/contents/ui/config.qml:181
-#, kde-format
-msgctxt "@label"
-msgid "Author:"
-msgstr "Autors:"
-
-#: package/contents/ui/config.qml:200
+#: package/contents/ui/config.qml:179
 #, kde-format
 msgctxt "@action:button"
 msgid "Open Containing Folder"
 msgstr "Atvērt saturošo mapi"
 
-#: package/contents/ui/config.qml:204
+#: package/contents/ui/config.qml:183
 #, kde-format
 msgctxt "@info:whatsthis for a button"
 msgid "Open the destination folder where the wallpaper image was saved."
 msgstr "Atvērt galamērķa mapi, kur fona attēls ir saglabāts."
+
+#: package/contents/ui/config.qml:214
+#, kde-format
+msgctxt "@label"
+msgid "Title:"
+msgstr "Nosaukums:"
+
+#: package/contents/ui/config.qml:227
+#, kde-format
+msgctxt "@label"
+msgid "Author:"
+msgstr "Autors:"
 
 #: package/contents/ui/main.qml:23
 #, kde-format

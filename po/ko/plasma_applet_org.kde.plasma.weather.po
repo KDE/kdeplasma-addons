@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-19 01:02+0000\n"
+"POT-Creation-Date: 2026-12-30 01:13+0000\n"
 "PO-Revision-Date: 2026-11-22 00:09+0100\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -561,73 +561,73 @@ msgctxt "@label:listbox"
 msgid "Precipitation:"
 msgstr "비 올 확률"
 
-#: qml/config/ConfigWeatherStation.qml:67
+#: qml/config/ConfigWeatherStation.qml:68
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Update every:"
 msgstr "업데이트 주기:"
 
-#: qml/config/ConfigWeatherStation.qml:73
+#: qml/config/ConfigWeatherStation.qml:74
 #, kde-format
 msgid "%1 minute"
 msgid_plural "%1 minutes"
 msgstr[0] "%1분"
 
-#: qml/config/ConfigWeatherStation.qml:86
+#: qml/config/ConfigWeatherStation.qml:87
 #, kde-format
 msgctxt "@label"
 msgid "Location:"
 msgstr "위치:"
 
-#: qml/config/ConfigWeatherStation.qml:99
+#: qml/config/ConfigWeatherStation.qml:100
 #, kde-format
 msgctxt "No location is currently selected"
 msgid "None selected"
 msgstr "선택 없음"
 
-#: qml/config/ConfigWeatherStation.qml:106
+#: qml/config/ConfigWeatherStation.qml:107
 #, kde-format
 msgctxt "@label"
 msgid "Provider:"
 msgstr "공급자:"
 
-#: qml/config/ConfigWeatherStation.qml:147
+#: qml/config/ConfigWeatherStation.qml:148
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Enter new location"
 msgstr "새 위치 입력"
 
-#: qml/config/ConfigWeatherStation.qml:147
+#: qml/config/ConfigWeatherStation.qml:148
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Enter location"
 msgstr "위치 입력"
 
-#: qml/config/ConfigWeatherStation.qml:225
+#: qml/config/ConfigWeatherStation.qml:226
 #, kde-format
 msgctxt "A weather station location and the weather service it comes from"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
-#: qml/config/ConfigWeatherStation.qml:256
+#: qml/config/ConfigWeatherStation.qml:257
 #, kde-format
 msgctxt "@info"
 msgid "No weather stations found for '%1'"
 msgstr "'%1'의 기상대를 찾을 수 없습니다"
 
-#: qml/config/ConfigWeatherStation.qml:258
+#: qml/config/ConfigWeatherStation.qml:259
 #, kde-format
 msgctxt "@info"
 msgid "Search for a weather station to change your location"
 msgstr "현재 위치를 변경하기 위하여 기상대 검색"
 
-#: qml/config/ConfigWeatherStation.qml:260
+#: qml/config/ConfigWeatherStation.qml:261
 #, kde-format
 msgctxt "@info"
 msgid "Search for a weather station to set your location"
 msgstr "현재 위치를 설정하기 위하여 기상대 검색"
 
-#: qml/config/ConfigWeatherStation.qml:263
+#: qml/config/ConfigWeatherStation.qml:264
 #, kde-format
 msgctxt "@info:usagetip"
 msgid ""

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_org.kde.plasma.weather\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-19 01:02+0000\n"
+"POT-Creation-Date: 2026-12-30 01:13+0000\n"
 "PO-Revision-Date: 2026-12-19 09:52+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -562,13 +562,13 @@ msgctxt "@label:listbox"
 msgid "Precipitation:"
 msgstr "Опади:"
 
-#: qml/config/ConfigWeatherStation.qml:67
+#: qml/config/ConfigWeatherStation.qml:68
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Update every:"
 msgstr "Інтервал оновлення:"
 
-#: qml/config/ConfigWeatherStation.qml:73
+#: qml/config/ConfigWeatherStation.qml:74
 #, kde-format
 msgid "%1 minute"
 msgid_plural "%1 minutes"
@@ -577,61 +577,61 @@ msgstr[1] "%1 хв."
 msgstr[2] "%1 хв."
 msgstr[3] "%1 хв."
 
-#: qml/config/ConfigWeatherStation.qml:86
+#: qml/config/ConfigWeatherStation.qml:87
 #, kde-format
 msgctxt "@label"
 msgid "Location:"
 msgstr "Місце:"
 
-#: qml/config/ConfigWeatherStation.qml:99
+#: qml/config/ConfigWeatherStation.qml:100
 #, kde-format
 msgctxt "No location is currently selected"
 msgid "None selected"
 msgstr "Нічого не вибрано"
 
-#: qml/config/ConfigWeatherStation.qml:106
+#: qml/config/ConfigWeatherStation.qml:107
 #, kde-format
 msgctxt "@label"
 msgid "Provider:"
 msgstr "Надавач:"
 
-#: qml/config/ConfigWeatherStation.qml:147
+#: qml/config/ConfigWeatherStation.qml:148
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Enter new location"
 msgstr "Введіть нове розташування"
 
-#: qml/config/ConfigWeatherStation.qml:147
+#: qml/config/ConfigWeatherStation.qml:148
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Enter location"
 msgstr "Введіть розташування"
 
-#: qml/config/ConfigWeatherStation.qml:225
+#: qml/config/ConfigWeatherStation.qml:226
 #, kde-format
 msgctxt "A weather station location and the weather service it comes from"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
-#: qml/config/ConfigWeatherStation.qml:256
+#: qml/config/ConfigWeatherStation.qml:257
 #, kde-format
 msgctxt "@info"
 msgid "No weather stations found for '%1'"
 msgstr "Для «%1» не знайдено метеорологічних станцій"
 
-#: qml/config/ConfigWeatherStation.qml:258
+#: qml/config/ConfigWeatherStation.qml:259
 #, kde-format
 msgctxt "@info"
 msgid "Search for a weather station to change your location"
 msgstr "Шукати метеостанцію для зміни місця, для якого буде надано дані"
 
-#: qml/config/ConfigWeatherStation.qml:260
+#: qml/config/ConfigWeatherStation.qml:261
 #, kde-format
 msgctxt "@info"
 msgid "Search for a weather station to set your location"
 msgstr "Шукати метеостанцію для встановлення місця, для якого буде надано дані"
 
-#: qml/config/ConfigWeatherStation.qml:263
+#: qml/config/ConfigWeatherStation.qml:264
 #, kde-format
 msgctxt "@info:usagetip"
 msgid ""

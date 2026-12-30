@@ -28,7 +28,7 @@ msgctxt ""
 "Abbreviation for result (undefined) of division by zero, max. six to nine "
 "characters."
 msgid "undef"
-msgstr "aniqlanmagan"
+msgstr "aniqmas"
 
 #: main.qml:348
 #, kde-format
