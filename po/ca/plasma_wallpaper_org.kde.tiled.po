@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: kdeplasma-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-30 01:13+0000\n"
-"PO-Revision-Date: 2026-04-24 09:45+0200\n"
+"PO-Revision-Date: 2026-12-30 17:33+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -41,13 +41,13 @@ msgstr "Seleccioneu una imatge de mosaic"
 #, kde-format
 msgctxt "@info"
 msgid "No image selected"
-msgstr ""
+msgstr "No s'ha seleccionat cap imatge"
 
 #: package/contents/ui/config.qml:42
 #, kde-format
 msgctxt "@info"
 msgid "Currently selected: %1"
-msgstr ""
+msgstr "Seleccionada actualment: %1"
 
 #: package/contents/ui/config.qml:64
 #, kde-format

@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kdeplasma-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-30 01:13+0000\n"
-"PO-Revision-Date: 2026-04-24 08:57-0300\n"
+"PO-Revision-Date: 2026-12-30 03:29-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
 "Language: pt_BR\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.04.0\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: package/contents/ui/config.qml:28 package/contents/ui/config.qml:38
 #, kde-format
@@ -39,13 +39,13 @@ msgstr "Selecionar uma imagem do mosaico"
 #, kde-format
 msgctxt "@info"
 msgid "No image selected"
-msgstr ""
+msgstr "Nenhuma imagem selecionada"
 
 #: package/contents/ui/config.qml:42
 #, kde-format
 msgctxt "@info"
 msgid "Currently selected: %1"
-msgstr ""
+msgstr "Atualmente selecionada: %1"
 
 #: package/contents/ui/config.qml:64
 #, kde-format
