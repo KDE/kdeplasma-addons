@@ -41,3 +41,4 @@ Options:
  require-passing-tests-on: ['@all']
  cppcheck-ignore-files: ['templates/']
  run-qmllint: true
+ enable-ubsan: true
