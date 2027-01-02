@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-30 01:13+0000\n"
-"PO-Revision-Date: 2026-07-19 21:15+0200\n"
+"PO-Revision-Date: 2026-12-30 10:42+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -92,7 +92,7 @@ msgstr "Aktualizovat při použití měřeného síťového připojení"
 #, kde-format
 msgctxt "@title:group preview group"
 msgid "Preview"
-msgstr ""
+msgstr "Náhled"
 
 #: package/contents/ui/config.qml:153
 #, kde-format

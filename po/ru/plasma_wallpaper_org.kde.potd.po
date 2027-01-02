@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-30 01:13+0000\n"
-"PO-Revision-Date: 2026-06-18 19:46+0200\n"
-"Last-Translator: Alexander Yavorskiy <kekcuha@gmail.com>\n"
+"PO-Revision-Date: 2026-12-30 07:49+0200\n"
+"Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
@@ -94,7 +94,7 @@ msgstr "Обновлять при использовании тарифицир�
 #, kde-format
 msgctxt "@title:group preview group"
 msgid "Preview"
-msgstr ""
+msgstr "Предварительный просмотр"
 
 #: package/contents/ui/config.qml:153
 #, kde-format
