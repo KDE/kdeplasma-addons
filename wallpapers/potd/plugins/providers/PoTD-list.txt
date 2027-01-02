@@ -5,10 +5,6 @@ LIST OF POSSIBLE PROVIDERS
 https://apod.nasa.gov/apod/
 Note: sometimes, the webpage shows a YouTube video and picture cannot be fetched.
 
-* Flickr Interestingness  ----------------------------  DONE
-http://www.flickr.com/explore/interesting/
-API http://www.flickr.com/services/api/flickr.interestingness.getList.html
-
 * WCPoTD Wikimedia Commons Picture of The Day --------  DONE
 https://commons.wikimedia.org/wiki/Commons:Picture_of_the_day
 
